@@ -24,3 +24,4 @@ start.bat
 # Python 缓存
 __pycache__/
 *.pyc
+打开网站.url

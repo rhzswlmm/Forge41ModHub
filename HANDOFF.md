@@ -1,6 +1,6 @@
 # Forge 4.1 Mod Hub 交接文档
 
-更新时间：2026-12-08 00:42（北京时间）
+更新时间：2026-12-08 00:52（北京时间）
 工作目录：`d:\tkfmodtool`
 
 > 下一个对话先读完本文件再动手。不要重新抓数据、不要重新翻译、不要重置用户队列。
@@ -14,13 +14,13 @@
 - 线上服务：**只允许一个实例**，当前运行在 `http://127.0.0.1:8899`，工作目录是发布包解压目录：
   `d:\tkfmodtool\release\Forge41ModHub_v1.0_20261207\网站本地服务器`
 - 启动方式：在该目录执行 `python server.py --no-browser`。
-- 发布 zip：`release\Forge41ModHub_v1.0_20261207.zip`，**已重建为 y62，1,715,514 字节，sha256 `28535c3c6abbcf6e8c0c168c4811286fc18a983531eca5118b5cb2b47833fc81`**（2026-12-08 00:40，含软件更新功能）。解包后 11 个文件与源码 sha256 全一致。
+- 发布 zip：`release\Forge41ModHub_v1.0_20261207.zip`，**已重建为 y62，1,715,528 字节，sha256 `a39d15cdfbf58546a28b55f6dce5f203d61355b5e74cb88159a67feeedd1308c`**（2026-12-08 00:40，含软件更新功能）。解包后 11 个文件与源码 sha256 全一致。
 
 ### y62（最新）：软件自动更新（GitHub Releases）
-用户要求：加更新功能 + 更新程序，更新源是自己的 GitHub 仓库（**仓库还没建**）。
+用户要求：加更新功能 + 更新程序，更新源是自己的 GitHub 仓库（**已建好并发布 v1.0.0**）。
 
 做法（全部 Python 标准库，不引入 git/第三方库）：
-- `version.json`：`version`（当前 1.0.0）、`repo`（owner/name，**现在是空的**）、`asset`、`api_base`。
+- `version.json`：`version`（当前 1.0.0）、`repo`（**rhzswlmm/Forge41ModHub**）、`asset`、`api_base`。
 - `updater.py`：查 GitHub `releases/latest` → 比版本号（数字分段）→ 下载更新包 → 校验 sha256（GitHub 的 `digest`，或同发的 `SHA256SUMS.txt`）→ 安全解压（路径白名单，挡 `..`/绝对路径）→ 备份旧文件 `cache/update/backup-<时间>/` → 逐个替换 8 个程序文件 → 拉起新 `server.py`。
 - 服务端接口：`GET /api/app/check`、`POST /api/app/apply`（下载并暂存，然后退出交给 updater）、`POST /api/app/shutdown`。
 - 前端：标题栏新增「检查软件更新」按钮（云下载图标，位于主题按钮和「更新数据」之间），弹窗显示版本/大小/校验方式/更新说明；安装后自动轮询 `/api/status`，服务回来就刷新页面。
@@ -34,7 +34,11 @@
 
 上线核验（00:40 重启正式服务）：队列 92 项顺序与已完成数（79）完全一致；`/api/app/check` 正常返回 `configured:false`（仓库未填）；页面 y62，标题栏三个按钮在 390 窄屏也不溢出；点更新按钮弹窗正确提示「尚未配置更新仓库」。
 
-**用户待办（功能才会真正可用）**：① 在 GitHub 建**公开**仓库；② 把 `version.json` 的 `repo` 改成 `owner/name`；③ 按 `发布与更新.md` 发第一个 Release（tag `v1.0.0`，上传 `dist/Forge41ModHub-update.zip`）。
+**仓库与首个发布（2026-12-08 00:39 完成）**：
+- 仓库：https://github.com/rhzswlmm/Forge41ModHub（public，默认分支 main，commit 9621def，46 个文件）
+- Release v1.0.0：https://github.com/rhzswlmm/Forge41ModHub/releases/tag/v1.0.0 ，资产 `Forge41ModHub-update.zip`（79,001 字节，sha256 `3688082ac060e611d8b0d4f3981a3681d869647c84a9a9204864c9568cefcfa3`，GitHub 已带 digest）+ `SHA256SUMS.txt`
+- 线上实测 `/api/app/check`：`configured=true, latest=v1.0.0, update_available=false`（本地也是 1.0.0），digest 正常返回
+- 以后发版：改代码 → 升 `version.json` 版本（如 1.0.1）→ `python scripts\build_update_zip.py` → commit/`git tag v1.0.1`/push → GitHub Release 上传新包；细则见 `发布与更新.md`
 
 ### 下载器改造（服务端，无前端版本号变化；**2026-12-08 00:13 已重启生效**）
 背景：抽样 30 条 Forge 下载链接（最大 15 + 随机 15）：最终托管 GitHub 15、welcometotarkov 9、pixeldrain 3、Cloudflare Workers 3；**6 条已 404 死链**；21 条支持 Range；3 条 workers.dev 本机连不上。结论是瓶颈在“托管商各异 + 死链 + 不可达”，不在分片算法。
@@ -162,7 +166,7 @@ curl.exe http://127.0.0.1:8899/api/status   # running/paused/boost/concurrency/s
 | `data/descriptions.json` | spmod 作者原文（约 2.8 MB） |
 | `cache/queue.json` | 下载队列状态（**用户数据，不要重置**） |
 | `release/Forge41ModHub_v1.0_20261207/` | 当前线上解压目录（服务从这里运行） |
-| `release/Forge41ModHub_v1.0_20261207.zip` | 发布包（当前 y62，1,715,514 字节） |
+| `release/Forge41ModHub_v1.0_20261207.zip` | 发布包（当前 y62，1,715,528 字节） |
 | `updater.py` | 更新器：查 GitHub Release、校验、替换程序文件、重启 |
 | `version.json` | 当前版本 + GitHub 仓库配置（`repo` 需填写） |
 | `检查更新.bat` | 命令行版更新程序入口 |
@@ -240,7 +244,7 @@ curl.exe http://127.0.0.1:8899/api/status   # running/paused/boost/concurrency/s
 
 ## 7. 发布包
 
-当前 zip：`release\Forge41ModHub_v1.0_20261207.zip`（已重建为 y62，1,715,514 字节，sha256 `28535c3c6abbcf6e8c0c168c4811286fc18a983531eca5118b5cb2b47833fc81`）
+当前 zip：`release\Forge41ModHub_v1.0_20261207.zip`（已重建为 y62，1,715,528 字节，sha256 `a39d15cdfbf58546a28b55f6dce5f203d61355b5e74cb88159a67feeedd1308c`）
 
 结构：
 
@@ -301,4 +305,4 @@ curl.exe http://127.0.0.1:8899/api/status   # running/paused/boost/concurrency/s
 
 ## 10. 下一对话提示词（可直接复制）
 
-读 `d:\tkfmodtool\HANDOFF.md`，按第 0 节继续。当前 y62（软件自动更新已做，GitHub 仓库还没建/没填 repo）；y59–y62 都已验收并打进发布 zip。先问用户这轮要做什么，再按第 2 节流程改。当前服务 http://127.0.0.1:8899（只能有一个实例），不要动用户队列。
+读 `d:\tkfmodtool\HANDOFF.md`，按第 0 节继续。当前 y62（软件自动更新已做；仓库 rhzswlmm/Forge41ModHub 已建、v1.0.0 已发布）；y59–y62 都已验收并打进发布 zip。先问用户这轮要做什么，再按第 2 节流程改。当前服务 http://127.0.0.1:8899（只能有一个实例），不要动用户队列。
