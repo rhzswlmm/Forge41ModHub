@@ -1,0 +1,10 @@
+# 文本统一 LF；Windows 批处理保留 CRLF；数据与提示词按原样存储
+* text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+data/** -text
+prompts/** -text
+*.zip binary
+*.7z binary
+*.png binary
+*.jpg binary
