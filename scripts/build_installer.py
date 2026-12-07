@@ -21,7 +21,7 @@ import zipfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from project_meta import RELEASE_DIR, ROOT, load_cfg  # noqa: E402
+from project_meta import ROOT, load_cfg  # noqa: E402
 
 DIST = ROOT / "dist" / "installer"
 LANG_NAME = "ChineseSimplified.isl"
@@ -62,12 +62,12 @@ def main() -> int:
     ensure_language()
     iscc = find_iscc()
     iss = ROOT / "installer" / "Forge41ModHub.iss"
-    cmd = [
-        str(iscc),
-        f"/DAppVersion={version}",
-        f'/DSourceRoot={RELEASE_DIR}',
-        str(iss),
-    ]
+    # Inno 6 读取含中文的 .iss/.ps1 需要 UTF-8 BOM
+    for f in (iss, ROOT / "installer" / "bootstrap.ps1"):
+        raw = f.read_bytes()
+        if not raw.startswith(b"\xef\xbb\xbf"):
+            f.write_bytes(b"\xef\xbb\xbf" + raw)
+    cmd = [str(iscc), f"/DAppVersion={version}", str(iss)]
     print("ISCC:", " ".join(cmd))
     proc = subprocess.run(cmd, cwd=str(ROOT), capture_output=True, text=True,
                           encoding="utf-8", errors="replace")
