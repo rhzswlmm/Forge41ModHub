@@ -58,10 +58,10 @@ PORT = 8899
 
 USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Forge41ModHub/1.0"
 SEG_MIN_SIZE = 1024 * 1024      # 小于 1MB 不拆段
-SEG_MAX_THREADS = 4             # 普通模式单文件连接数
-SEG_BOOST_THREADS = 16          # 极速模式单文件连接数
+SEG_MAX_THREADS = 8             # 普通模式单文件连接数
+SEG_BOOST_THREADS = 32          # 极速模式单文件连接数（实测 32 连接可达 20+MB/s）
 SEG_CHUNK = 512 * 1024
-BASE_CONNS = 16                 # 全局同时连接上限（实测可达 ~110MB/s）
+BASE_CONNS = 64                 # 全局同时连接上限
 MIN_CONNS = 2
 REQ_BURST = 4                   # 每秒最多新建 4 条请求，避免触发 429
 REQ_WINDOW = 1.0
@@ -74,11 +74,11 @@ MIN_SPEED_CAP = 2 * 1024 * 1024
 # Cloudflare Workers 在本机网络常不可达，探测失败时直接给明确原因，不要无谓重试。
 HOST_POLICIES = (
     ("pixeldrain.com", {"conns": 2}),
-    ("githubusercontent.com", {"conns": 12}),
-    ("github.com", {"conns": 12}),
-    ("welcometotarkov.com", {"conns": 8}),
-    ("dropbox.com", {"conns": 4}),
-    ("dropboxusercontent.com", {"conns": 4}),
+    ("githubusercontent.com", {"conns": 16}),
+    ("github.com", {"conns": 16}),
+    ("welcometotarkov.com", {"conns": 32}),
+    ("dropbox.com", {"conns": 8}),
+    ("dropboxusercontent.com", {"conns": 8}),
     ("workers.dev", {"conns": 2, "blocked": True}),
 )
 HOST_POLICY_DEFAULT = {"conns": None}
@@ -176,6 +176,53 @@ ODDBA_UNLOCK_LOCK = threading.RLock()
 ODDBA_UNLOCKED: set[int] | None = None
 ODDBA_LOGIN_LOCK = threading.RLock()
 ODDBA_LOGIN: dict = {"ts": 0.0, "value": None}
+
+SEG_LAYOUT_MIN = 4 * 1024 * 1024
+SEG_LAYOUT_MAX = 256 * 1024 * 1024
+LEGACY_SEG_COUNT = 256
+
+
+def _layout_path(part: Path) -> Path:
+    return part.with_name(part.name + ".layout.json")
+
+
+def _write_layout(path: Path, meta: dict) -> None:
+    try:
+        tmp = path.with_name(path.name + ".tmp")
+        tmp.write_text(json.dumps(meta), encoding="utf-8")
+        tmp.replace(path)
+    except OSError:
+        pass
+
+
+def _load_layout(part: Path, total: int, conns: int) -> tuple[int, int, bool]:
+    """确定分片布局，返回 (seg_size, count, legacy)。
+
+    旧版本固定 256 片，已下载一半的文件不能换布局，否则分片编号对不上会写坏文件；
+    有残留 .seg 且没有 .layout.json 时沿用旧公式，并把布局落盘，后续重启用同一套。
+    新下载按“每个连接 4 片”取分片大小，连接可以长时间保持，避免每片重连。
+    """
+    path = _layout_path(part)
+    try:
+        meta = json.loads(path.read_text(encoding="utf-8"))
+        seg_size = int(meta["seg_size"])
+        count = int(meta["count"])
+        if seg_size > 0 and count > 0 and seg_size * (count - 1) < total <= seg_size * count:
+            return seg_size, count, bool(meta.get("legacy"))
+    except (OSError, ValueError, KeyError, TypeError):
+        pass
+    if any(part.parent.glob(part.name + ".seg*")):
+        seg_size = max(2 * 1024 * 1024, (total + LEGACY_SEG_COUNT - 1) // LEGACY_SEG_COUNT)
+        count = max(1, (total + seg_size - 1) // seg_size)
+        _write_layout(path, {"seg_size": seg_size, "count": count, "legacy": True, "total": total})
+        return seg_size, count, True
+    per = max(1, conns) * 4
+    seg_size = (total + per - 1) // per
+    seg_size = max(SEG_LAYOUT_MIN, min(SEG_LAYOUT_MAX, seg_size))
+    count = max(1, (total + seg_size - 1) // seg_size)
+    _write_layout(path, {"seg_size": seg_size, "count": count, "legacy": False, "total": total})
+    return seg_size, count, False
+
 
 
 def log(msg: str) -> None:
@@ -1593,10 +1640,11 @@ class Downloader:
             base = SEG_BOOST_THREADS if self.boost else SEG_MAX_THREADS
             return min(base, conn_cap) if conn_cap else base
 
-        if conn_cap and conn_cap < (SEG_BOOST_THREADS if self.boost else SEG_MAX_THREADS):
-            log(f"托管 {policy.get('host') or final_url} 策略：单文件连接数 {conn_target()}")
-        seg_size = max(2 * 1024 * 1024, (total + 255) // 256)
-        count = max(1, (total + seg_size - 1) // seg_size)
+        conns = conn_target()
+        seg_size, count, legacy = _load_layout(part, total, conns)
+        log(f"托管 {policy.get('host') or final_url}：连接 {conns}，"
+            f"分片 {count} × {seg_size / 1048576:.0f}MB"
+            + ("（沿用旧布局）" if legacy else ""))
         spans: list[tuple[int, int]] = []
         for i in range(count):
             start = i * seg_size
@@ -1746,6 +1794,7 @@ class Downloader:
             if isinstance(err, _RangeUnsupported):
                 for p in seg_paths:
                     p.unlink(missing_ok=True)
+                _layout_path(part).unlink(missing_ok=True)
                 return None
             if not isinstance(err, _Cancelled):
                 got_now = sum(p.stat().st_size for p in seg_paths if p.exists())
@@ -1763,6 +1812,7 @@ class Downloader:
                 got += p.stat().st_size
         for p in seg_paths:
             p.unlink(missing_ok=True)
+        _layout_path(part).unlink(missing_ok=True)
         if total and got != total:
             raise IOError(f"文件不完整：{got}/{total} 字节")
         return self._finish(part, mod, item, total, resp_headers, final_url)

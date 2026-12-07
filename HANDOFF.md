@@ -17,6 +17,20 @@
 - 当前版本号：`version.json` = **1.0.1**；线上仓库 https://github.com/rhzswlmm/Forge41ModHub（v1.0.0、v1.0.1 均已发布）。
 - 发布 zip：`release\Forge41ModHub_v1.0_20261207.zip`，**已重建为 y63，1,716,118 字节，sha256 `7edc98cddc8cd934314047a12c060a372c62f120336ce8a565912ba3f0a8eca3`**（2026-12-08 01:35，可复现构建）。解包后 11 个文件与源码 sha256 全一致。
 
+### 下载器提速与安装包（2026-12-08）
+
+**提速诊断**（同一个 WTT 文件，Cloudflare 托管）：单连接要 5–10 秒才爬升，20 秒内从 0.6 爬到 2.7 MB/s；8 连接约 6 MB/s，16 连接 13 MB/s，32 连接 22 MB/s。旧实现两个瓶颈：全局连接上限 16、单文件上限 8；以及 6GB 文件固定 256 片（每片 26MB），每片下完就重连，反复吃 TCP 慢启动。
+
+**改动**（`server.py`）：
+- `BASE_CONNS` 16 → 64；`SEG_MAX_THREADS` 4 → 8；`SEG_BOOST_THREADS` 16 → 32。
+- `HOST_POLICIES`：welcometotarkov 32、github/githubusercontent 16、Dropbox 8、pixeldrain 2。
+- 分片改为动态：每个连接 4 片，片大小 4–256MB（6GB 文件约 46–50MB/片），连接活得久、少重连。
+- 旧布局兼容：已下载一半的文件不能换分片，检测到残留 `.seg` 且无 `.layout.json` 时沿用旧 256 片公式，并把布局写入 `.part-*.layout.json`；成功合并后清理布局文件。
+
+**实测**：隔离实例 2512 v2.0.5（boost 开）20–35 MB/s；线上 2512 v2.0.7 重启后 12–38 MB/s（重启前 1.1 MB/s），队列 92 项无损。另发现旧版进度虚高（显示 70%，磁盘实际约 45%）：新代码按分片文件实际大小统计，重启后显示 49% 并继续，属修正而非丢数据。
+
+**安装包**：Inno Setup 6（winget 安装）；`installer/Forge41ModHub.iss` + `scripts/build_installer.py`，产出 `dist/installer/Forge41ModHub-Setup-<version>.exe`，安装到 `%LOCALAPPDATA%\Programs\Forge41ModHub`，带开始菜单/可选桌面快捷方式与卸载器。**安装包不进 git，也不上传 GitHub Release**（更新通道只发更新包 zip）。
+
 ### 维护性改造（2026-12-08，无前端/接口变化）
 用户要求：让项目以后更易维护、更易更新。盘点出的问题与改法：
 
