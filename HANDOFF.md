@@ -29,7 +29,9 @@
 
 **实测**：隔离实例 2512 v2.0.5（boost 开）20–35 MB/s；线上 2512 v2.0.7 重启后 12–38 MB/s（重启前 1.1 MB/s），队列 92 项无损。另发现旧版进度虚高（显示 70%，磁盘实际约 45%）：新代码按分片文件实际大小统计，重启后显示 49% 并继续，属修正而非丢数据。
 
-**安装包**：Inno Setup 6（winget 安装）；`installer/Forge41ModHub.iss` + `scripts/build_installer.py`，产出 `dist/installer/Forge41ModHub-Setup-<version>.exe`，安装到 `%LOCALAPPDATA%\Programs\Forge41ModHub`，带开始菜单/可选桌面快捷方式与卸载器。**安装包不进 git，也不上传 GitHub Release**（更新通道只发更新包 zip）。
+**安装包**：方案改为**在线安装**——`installer/bootstrap.ps1` 在安装时查询 GitHub 最新 Release，下载 `Forge41ModHub-update.zip`（校验 sha256）并解压，再从 `main` 拉取 `data/*.json` 快照；Inno Setup 只负责向导、快捷方式、卸载器与 Python 检查。安装到 `%LOCALAPPDATA%\Programs\Forge41ModHub`；重复运行即更新（保留 downloads/cache/配置）。**安装包不进 git，也不上传 GitHub Release**。
+
+**发布状态（2026-12-08 修订）**：v1.1.0 曾按早期「完成后发布」指令发布，用户随后要求**删除并等待明确发布指令**。已删除 v1.1.0 Release 与远端/本地 tag，`version.json` 与前端 `?v=` 回退到 **1.0.1 / y63**；仓库最新 Release 恢复为 v1.0.1。以后只有用户当次明确说「发布」才发版，任务说明里的「完成后发布」不算授权。
 
 ### 维护性改造（2026-12-08，无前端/接口变化）
 用户要求：让项目以后更易维护、更易更新。盘点出的问题与改法：
