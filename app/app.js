@@ -1854,9 +1854,9 @@
         : item.status === "cancelled" ? '<span class="err">已取消</span>' : '<span>等待</span>';
       const pct = Math.max(0, Math.min(100, item.progress || 0));
       const received = Number(item.received || 0) || (item.size ? item.size * pct / 100 : 0);
-      const remaining = Math.max(0, (item.size || 0) - received);
+      const totalSize = Number(item.size || item.total || 0) || 0;
       const sizeInfo = item.status === "downloading"
-        ? `<span class="q-dl">已下载 ${fmtSize(received)} / 剩余 ${fmtSize(remaining)}</span>` : "";
+        ? `<span class="q-dl">已下载 ${fmtSize(received)} / 文件大小 ${fmtSize(totalSize)}</span>` : "";
       const draggable = item.status !== "done";
       const thumb = m?.thumbnail ? `<img src="/api/thumb/${m.id}" alt="" loading="lazy">` : `<span class="ph">${esc((m?.name || "?")[0])}</span>`;
       return `<div class="q-item ${bad ? "bad" : ""}" data-qi="${i}" draggable="${draggable}">

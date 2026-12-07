@@ -1,6 +1,6 @@
 # Forge 4.1 Mod Hub 交接文档
 
-更新时间：2026-12-08 00:52（北京时间）
+更新时间：2026-12-08 01:05（北京时间）
 工作目录：`d:\tkfmodtool`
 
 > 下一个对话先读完本文件再动手。不要重新抓数据、不要重新翻译、不要重置用户队列。
@@ -10,13 +10,21 @@
 ## 0. 当前状态与下一步（最重要）
 
 ### 当前版本
-- 前端版本：`?v=20261207y62`（`app/index.html` 的 CSS/JS 两处一致）。
+- 前端版本：`?v=20261207y63`（`app/index.html` 的 CSS/JS 两处一致）。
 - 线上服务：**只允许一个实例**，当前运行在 `http://127.0.0.1:8899`，工作目录是发布包解压目录：
   `d:\tkfmodtool\release\Forge41ModHub_v1.0_20261207\网站本地服务器`
 - 启动方式：在该目录执行 `python server.py --no-browser`。
-- 发布 zip：`release\Forge41ModHub_v1.0_20261207.zip`，**已重建为 y62，1,715,528 字节，sha256 `a39d15cdfbf58546a28b55f6dce5f203d61355b5e74cb88159a67feeedd1308c`**（2026-12-08 00:40，含软件更新功能）。解包后 11 个文件与源码 sha256 全一致。
+- 当前版本号：`version.json` = **1.0.1**；线上仓库 https://github.com/rhzswlmm/Forge41ModHub（v1.0.0 已发布，v1.0.1 待发）。
+- 发布 zip：`release\Forge41ModHub_v1.0_20261207.zip`，**已重建为 y63，1,715,522 字节，sha256 `a3ed84244e11e0a3cfc443809a091ee733e01694f841a06a49567734e9e1464b`**（2026-12-08 01:00）。解包后 11 个文件与源码 sha256 全一致。
 
-### y62（最新）：软件自动更新（GitHub Releases）
+### y63（最新）：下载队列行文案「已下载 X / 文件大小 Y」
+用户要求：队列里下载中的条目原来显示「已下载 X / 剩余 Y」，改成「已下载 X / 文件大小 Y」。
+
+改动：`app/app.js` 里 `sizeInfo` 一行，剩余量改为总大小（`item.size || item.total`），去掉不再用的 `remaining` 变量。
+
+验收：线上页面（y63）队列前几行实测为「已下载 1.53 GB / 文件大小 4.53 GB」「已下载 1.78 GB / 文件大小 2.29 GB」「已下载 958.9 MB / 文件大小 1.43 GB」；页面里含「剩余」的条目数 = 0。
+
+### y62：软件自动更新（GitHub Releases）
 用户要求：加更新功能 + 更新程序，更新源是自己的 GitHub 仓库（**已建好并发布 v1.0.0**）。
 
 做法（全部 Python 标准库，不引入 git/第三方库）：
@@ -166,7 +174,7 @@ curl.exe http://127.0.0.1:8899/api/status   # running/paused/boost/concurrency/s
 | `data/descriptions.json` | spmod 作者原文（约 2.8 MB） |
 | `cache/queue.json` | 下载队列状态（**用户数据，不要重置**） |
 | `release/Forge41ModHub_v1.0_20261207/` | 当前线上解压目录（服务从这里运行） |
-| `release/Forge41ModHub_v1.0_20261207.zip` | 发布包（当前 y62，1,715,528 字节） |
+| `release/Forge41ModHub_v1.0_20261207.zip` | 发布包（当前 y63，1,715,522 字节） |
 | `updater.py` | 更新器：查 GitHub Release、校验、替换程序文件、重启 |
 | `version.json` | 当前版本 + GitHub 仓库配置（`repo` 需填写） |
 | `检查更新.bat` | 命令行版更新程序入口 |
@@ -244,7 +252,7 @@ curl.exe http://127.0.0.1:8899/api/status   # running/paused/boost/concurrency/s
 
 ## 7. 发布包
 
-当前 zip：`release\Forge41ModHub_v1.0_20261207.zip`（已重建为 y62，1,715,528 字节，sha256 `a39d15cdfbf58546a28b55f6dce5f203d61355b5e74cb88159a67feeedd1308c`）
+当前 zip：`release\Forge41ModHub_v1.0_20261207.zip`（已重建为 y63，1,715,522 字节，sha256 `a3ed84244e11e0a3cfc443809a091ee733e01694f841a06a49567734e9e1464b`）
 
 结构：
 
@@ -305,4 +313,4 @@ curl.exe http://127.0.0.1:8899/api/status   # running/paused/boost/concurrency/s
 
 ## 10. 下一对话提示词（可直接复制）
 
-读 `d:\tkfmodtool\HANDOFF.md`，按第 0 节继续。当前 y62（软件自动更新已做；仓库 rhzswlmm/Forge41ModHub 已建、v1.0.0 已发布）；y59–y62 都已验收并打进发布 zip。先问用户这轮要做什么，再按第 2 节流程改。当前服务 http://127.0.0.1:8899（只能有一个实例），不要动用户队列。
+读 `d:\tkfmodtool\HANDOFF.md`，按第 0 节继续。当前 y63 / 版本 1.0.1（队列文案修改；仓库 rhzswlmm/Forge41ModHub，v1.0.0 已发布）；y59–y63 都已验收并打进发布 zip。先问用户这轮要做什么，再按第 2 节流程改。当前服务 http://127.0.0.1:8899（只能有一个实例），不要动用户队列。
