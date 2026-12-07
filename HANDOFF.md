@@ -1,6 +1,6 @@
 # Forge 4.1 Mod Hub 交接文档
 
-更新时间：2026-12-08 01:15（北京时间）
+更新时间：2026-12-08 01:40（北京时间）
 工作目录：`d:\tkfmodtool`
 
 > 下一个对话先读完本文件再动手。不要重新抓数据、不要重新翻译、不要重置用户队列。
@@ -15,9 +15,22 @@
   `d:\tkfmodtool\release\Forge41ModHub_v1.0_20261207\网站本地服务器`
 - 启动方式：在该目录执行 `python server.py --no-browser`。
 - 当前版本号：`version.json` = **1.0.1**；线上仓库 https://github.com/rhzswlmm/Forge41ModHub（v1.0.0、v1.0.1 均已发布）。
-- 发布 zip：`release\Forge41ModHub_v1.0_20261207.zip`，**已重建为 y63，1,716,302 字节，sha256 `d0ff9cd0733bef2998021f803caa7e68a04ca9ca78ce5ed5a39633d067951c25`**（2026-12-08 01:14，已含 LICENSE）。解包后 11 个文件与源码 sha256 全一致。
+- 发布 zip：`release\Forge41ModHub_v1.0_20261207.zip`，**已重建为 y63，1,716,118 字节，sha256 `7edc98cddc8cd934314047a12c060a372c62f120336ce8a565912ba3f0a8eca3`**（2026-12-08 01:35，可复现构建）。解包后 11 个文件与源码 sha256 全一致。
 
-### y63（最新）：下载队列行文案「已下载 X / 文件大小 Y」
+### 维护性改造（2026-12-08，无前端/接口变化）
+用户要求：让项目以后更易维护、更易更新。盘点出的问题与改法：
+
+- **程序文件清单 3 处重复**（`updater.PROGRAM_FILES`、`scripts/build_update_zip.py`、`scripts/build_release.py`）→ 新增 `scripts/project_meta.py` 作为打包路径/清单唯一来源，两个打包脚本改为 import 它；清单本身仍只在 `updater.py` 维护。
+- **版本号要手改两处**（`version.json` + `app/index.html` 的 `?v=`）→ 新增 `scripts/bump_version.py`（`--version` 自动把 yNN 加 1，支持 `--show` / `--dry-run`）。
+- **没有自检/CI** → 新增 `scripts/check_project.py`（版本/`?v=` 一致/程序清单/语法/`.gitignore`/可选包一致性），加 `.github/workflows/check.yml` 在 push/PR 自动跑。
+- **没有维护文档** → 新增 `docs/维护指南.md`（架构图、改哪里对照表、三条硬规则、日常命令、常见坑）；`发布与更新.md` 改成用 bump/check 的新流程。
+- **构建不可复现** → `project_meta.write_zip()` 固定条目时间戳（2020-01-01）并固定排序，同样源码 → 同样字节；连续两次构建 sha256 相同（完整包 `7edc98cd…`、更新包 `e9a2052c…`）。
+
+验证：`python scripts/check_project.py` 全通过；`--packages` 通过（完整包 12 条目、更新包 9 条目，逐条 sha256 与源码一致）。
+
+影响：版本仍 1.0.1 / 前端 y63，**未发版**；运行目录程序文件未改，**不需要重启服务**；本地两个包已按新构建重建（GitHub v1.0.1 资产未动）。
+
+### y63：下载队列行文案「已下载 X / 文件大小 Y」
 用户要求：队列里下载中的条目原来显示「已下载 X / 剩余 Y」，改成「已下载 X / 文件大小 Y」。
 
 改动：`app/app.js` 里 `sizeInfo` 一行，剩余量改为总大小（`item.size || item.total`），去掉不再用的 `remaining` 变量。
@@ -182,7 +195,12 @@ curl.exe http://127.0.0.1:8899/api/status   # running/paused/boost/concurrency/s
 | `data/descriptions.json` | spmod 作者原文（约 2.8 MB） |
 | `cache/queue.json` | 下载队列状态（**用户数据，不要重置**） |
 | `release/Forge41ModHub_v1.0_20261207/` | 当前线上解压目录（服务从这里运行） |
-| `release/Forge41ModHub_v1.0_20261207.zip` | 发布包（当前 y63，1,716,302 字节） |
+| `release/Forge41ModHub_v1.0_20261207.zip` | 发布包（当前 y63，1,716,118 字节） |
+| `scripts/project_meta.py` | 打包路径/清单唯一来源；固定时间戳，可复现 zip |
+| `scripts/bump_version.py` | 一键改版本号（version.json + 前端 ?v=） |
+| `scripts/check_project.py` | 项目自检（CI 同一份） |
+| `docs/维护指南.md` | 维护入口：改哪里、加文件、发版、常见坑 |
+| `.github/workflows/check.yml` | push/PR 自动跑自检 |
 | `updater.py` | 更新器：查 GitHub Release、校验、替换程序文件、重启 |
 | `version.json` | 当前版本 + GitHub 仓库配置（`repo` 需填写） |
 | `检查更新.bat` | 命令行版更新程序入口 |
@@ -260,7 +278,7 @@ curl.exe http://127.0.0.1:8899/api/status   # running/paused/boost/concurrency/s
 
 ## 7. 发布包
 
-当前 zip：`release\Forge41ModHub_v1.0_20261207.zip`（已重建为 y63，1,716,302 字节，sha256 `d0ff9cd0733bef2998021f803caa7e68a04ca9ca78ce5ed5a39633d067951c25`）
+当前 zip：`release\Forge41ModHub_v1.0_20261207.zip`（已重建为 y63，1,716,118 字节，sha256 `7edc98cddc8cd934314047a12c060a372c62f120336ce8a565912ba3f0a8eca3`，可复现构建）
 
 结构：
 
@@ -321,4 +339,4 @@ curl.exe http://127.0.0.1:8899/api/status   # running/paused/boost/concurrency/s
 
 ## 10. 下一对话提示词（可直接复制）
 
-读 `d:\tkfmodtool\HANDOFF.md`，按第 0 节继续。当前 y63 / 版本 1.0.1（队列文案修改；仓库 rhzswlmm/Forge41ModHub，v1.0.0 与 v1.0.1 均已发布）；y59–y63 都已验收并打进发布 zip。先问用户这轮要做什么，再按第 2 节流程改。当前服务 http://127.0.0.1:8899（只能有一个实例），不要动用户队列。
+读 `d:\tkfmodtool\HANDOFF.md`，按第 0 节继续。当前 y63 / 版本 1.0.1（维护性改造完成：清单/版本/自检/CI/维护指南；仓库 rhzswlmm/Forge41ModHub，v1.0.0 与 v1.0.1 均已发布）；y59–y63 都已验收并打进发布 zip。先问用户这轮要做什么，再按第 2 节流程改。当前服务 http://127.0.0.1:8899（只能有一个实例），不要动用户队列。

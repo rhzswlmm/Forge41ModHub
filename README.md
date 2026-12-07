@@ -33,9 +33,18 @@ python server.py --no-browser
 - `data/descriptions.json`：The Forge 作者原文说明。
 - 页面里的「更新数据」会调用 `scripts/fetch_data.py` 等脚本重新抓取（需要能访问对应站点）。
 
+## 自检
+
+```powershell
+python scripts\check_project.py            # 语法 + 版本一致 + 程序清单
+python scripts\check_project.py --packages  # 再加：本地包是否落后于源码
+```
+
+push/PR 时 GitHub Actions 会自动跑同一份自检（`.github/workflows/check.yml`）。
+
 ## 更新
 
-- 当前版本写在 `version.json`。
+- 当前版本写在 `version.json`（改版本用 `python scripts\bump_version.py --version x.y.z`）。
 - 网页标题栏的「检查软件更新」（云下载图标）或 `检查更新.bat` 检查本仓库 Releases。
 - 发版流程见 [`发布与更新.md`](发布与更新.md)。
 
@@ -48,7 +57,8 @@ updater.py           更新器（GitHub Releases）
 version.json         当前版本 + 更新仓库配置
 发布与更新.md         发版与回滚说明
 data/                mod 快照数据
-scripts/             抓取、构建、打包脚本
+scripts/             抓取、打包、自检脚本（见 docs/维护指南.md）
+docs/维护指南.md      改代码/加文件/改版本/打包的唯一入口说明
 ```
 
 ## 开源协议
