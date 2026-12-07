@@ -14,7 +14,7 @@
 - 线上服务：**只允许一个实例**，当前运行在 `http://127.0.0.1:8899`，工作目录是发布包解压目录：
   `d:\tkfmodtool\release\Forge41ModHub_v1.0_20261207\网站本地服务器`
 - 启动方式：在该目录执行 `python server.py --no-browser`。
-- 当前版本号：`version.json` = **1.0.1**；线上仓库 https://github.com/rhzswlmm/Forge41ModHub（v1.0.0 已发布，v1.0.1 待发）。
+- 当前版本号：`version.json` = **1.0.1**；线上仓库 https://github.com/rhzswlmm/Forge41ModHub（v1.0.0、v1.0.1 均已发布）。
 - 发布 zip：`release\Forge41ModHub_v1.0_20261207.zip`，**已重建为 y63，1,715,522 字节，sha256 `a3ed84244e11e0a3cfc443809a091ee733e01694f841a06a49567734e9e1464b`**（2026-12-08 01:00）。解包后 11 个文件与源码 sha256 全一致。
 
 ### y63（最新）：下载队列行文案「已下载 X / 文件大小 Y」
@@ -23,6 +23,8 @@
 改动：`app/app.js` 里 `sizeInfo` 一行，剩余量改为总大小（`item.size || item.total`），去掉不再用的 `remaining` 变量。
 
 验收：线上页面（y63）队列前几行实测为「已下载 1.53 GB / 文件大小 4.53 GB」「已下载 1.78 GB / 文件大小 2.29 GB」「已下载 958.9 MB / 文件大小 1.43 GB」；页面里含「剩余」的条目数 = 0。
+
+已发布 **v1.0.1**：commit `36beb15`，tag `v1.0.1`，Release https://github.com/rhzswlmm/Forge41ModHub/releases/tag/v1.0.1 ，资产 `Forge41ModHub-update.zip`（78,995 字节，sha256 `f4ad1d4ef56ff1a8e014cdc518d84aefe79b1553052e92d880addaef28f5f633`）；线上 `/api/app/check` 已返回 current=1.0.1、latest=1.0.1、无更新。
 
 ### y62：软件自动更新（GitHub Releases）
 用户要求：加更新功能 + 更新程序，更新源是自己的 GitHub 仓库（**已建好并发布 v1.0.0**）。
@@ -313,4 +315,4 @@ curl.exe http://127.0.0.1:8899/api/status   # running/paused/boost/concurrency/s
 
 ## 10. 下一对话提示词（可直接复制）
 
-读 `d:\tkfmodtool\HANDOFF.md`，按第 0 节继续。当前 y63 / 版本 1.0.1（队列文案修改；仓库 rhzswlmm/Forge41ModHub，v1.0.0 已发布）；y59–y63 都已验收并打进发布 zip。先问用户这轮要做什么，再按第 2 节流程改。当前服务 http://127.0.0.1:8899（只能有一个实例），不要动用户队列。
+读 `d:\tkfmodtool\HANDOFF.md`，按第 0 节继续。当前 y63 / 版本 1.0.1（队列文案修改；仓库 rhzswlmm/Forge41ModHub，v1.0.0 与 v1.0.1 均已发布）；y59–y63 都已验收并打进发布 zip。先问用户这轮要做什么，再按第 2 节流程改。当前服务 http://127.0.0.1:8899（只能有一个实例），不要动用户队列。
