@@ -1,72 +1,65 @@
 # Forge 4.1 Mod Hub
 
-本地运行的 SPT 4.1.x mod 浏览器 + 批量下载器。原生 HTML/CSS/JS 前端 + Python 标准库后端，只监听本机。
+跑在本机的 SPT 4.1.x 模组浏览与批量下载工具。前端是原生 HTML/CSS/JS，后端只用 Python 标准库，服务只监听 `127.0.0.1:8899`，不对外网开放。
+
+数据来自 The Forge（sp-mod.com）和 ODDBA（sns.oddba.cn）：把两站的 4.1.x 模组汇总到一起，按分类和关键词找，看前置与冲突，选中后加入下载队列，多连接并行下到本地目录。工具只做索引和下载，不托管任何模组文件，也不改游戏本体。
 
 ## 功能
 
-- 同时浏览 **The Forge**（sp-mod.com）与 **ODDBA** 两个来源的 mod，按 SPT 版本筛出 4.1.x。
-- 分类、搜索、排序、Fika 兼容性三态筛选（兼容 / 不兼容 / 未知）、收藏、隐藏。
-- 批量勾选后加入下载队列：多连接分片下载、并行队列、限速、429 退避、暂停/继续、重启续传。
-- 按托管商自动调整策略（GitHub / Dropbox / pixeldrain 等），死链和不可达托管当场报明确原因。
-- 下载前检查冲突前置、已选 mod 清单（`.sptmodlist`）。
-- **自动更新**：从本仓库的 GitHub Releases 检查新版本，只替换程序文件，不动数据、缓存和下载目录。
+- 浏览两个数据源的模组，按 SPT 4.1.x 过滤，支持搜索、排序、收藏、隐藏。
+- Fika 兼容性分三档：兼容、不兼容、兼容性未知；未知单独统计，不并入不兼容。
+- 下载队列：多连接分片、并行调度、总速率上限、429 退避、失败重试、断点续传。
+- 按最终托管站点调整单文件连接数（GitHub、Dropbox、pixeldrain 等）；失效链接和连不上的站点在预检阶段直接报原因。
+- 前置依赖自动补全，冲突对提示，选择清单可导出/导入 `.sptmodlist`。
+- 从本仓库的 GitHub Release 检查更新，只替换程序文件，数据、缓存和下载目录不动。
 
 ## 运行
 
-要求 Windows + Python 3.10+（不需要安装任何第三方包）。
+需要 Windows 10/11 和 Python 3.10 及以上，不装任何第三方包。
 
-```text
-双击 启动服务器.bat
-```
+1. 解压发布包。
+2. 双击 `启动服务器.bat`，或在解压目录执行 `python server.py --no-browser`。
+3. 浏览器打开 <http://127.0.0.1:8899>。
 
-或命令行：
+同一端口只运行一个实例；端口被占时服务会自动递增端口，注意确认实际地址。
 
-```powershell
-python server.py --no-browser
-```
+## 配置
 
-然后打开 <http://127.0.0.1:8899>。只允许一个实例运行。
+- `version.json`：当前版本号、更新仓库（现为 `rhzswlmm/Forge41ModHub`）、更新资产名。
+- `data/config.json`：首次运行自动生成，保存下载目录、并发数、极速模式、总速率上限。
 
-## 数据
+## 数据与更新
 
-- `data/mods.json`、`data/oddba_mods.json`：4.1.x 的 mod 快照（The Forge 996 条 + ODDBA 391 条）。
-- `data/descriptions.json`：The Forge 作者原文说明。
-- 页面里的「更新数据」会调用 `scripts/fetch_data.py` 等脚本重新抓取（需要能访问对应站点）。
-
-## 自检
-
-```powershell
-python scripts\check_project.py            # 语法 + 版本一致 + 程序清单
-python scripts\check_project.py --packages  # 再加：本地包是否落后于源码
-```
-
-push/PR 时 GitHub Actions 会自动跑同一份自检（`.github/workflows/check.yml`）。
-
-## 更新
-
-- 当前版本写在 `version.json`（改版本用 `python scripts\bump_version.py --version x.y.z`）。
-- 网页标题栏的「检查软件更新」（云下载图标）或 `检查更新.bat` 检查本仓库 Releases。
-- 发版流程见 [`发布与更新.md`](发布与更新.md)。
+- 快照数据在 `data/`：`mods.json`（The Forge）、`oddba_mods.json`（ODDBA）、`descriptions.json`（作者原文）。页面「更新数据」会增量重新抓取。
+- 软件更新走 GitHub Releases；入口是标题栏的「检查软件更新」，或运行 `检查更新.bat`。
+- 更新包经 SHA-256 校验，替换前备份到 `cache/update/backup-<时间戳>/`。
+- 发版流程、资产规范和回滚方式见 [发布与更新.md](发布与更新.md)。
 
 ## 目录
 
 ```text
-app/                 前端（index.html / app.js / style.css）
-server.py            HTTP 服务、数据加载、下载器、更新接口
-updater.py           更新器（GitHub Releases）
-version.json         当前版本 + 更新仓库配置
-发布与更新.md         发版与回滚说明
-data/                mod 快照数据
-scripts/             抓取、打包、自检脚本（见 docs/维护指南.md）
-docs/维护指南.md      改代码/加文件/改版本/打包的唯一入口说明
+app/        前端页面（index.html / app.js / style.css）
+server.py   服务、数据加载、下载调度、更新接口
+updater.py  更新器
+version.json  版本与更新配置
+data/       模组快照
+scripts/    数据抓取、构建、自检
+docs/       维护和数据说明
 ```
 
-## 开源协议
+## 开发
 
-本项目代码以 [MIT 协议](LICENSE) 开源：可自由使用、修改、分发，保留版权与许可声明即可。
+```powershell
+python scripts\check_project.py              # 语法、版本一致性、程序清单
+python scripts\check_project.py --packages   # 再核对本地构建产物
+python scripts\build_release.py              # 完整发布包（含快照）
+python scripts\build_update_zip.py           # 更新包（仅程序文件）
+```
 
-注意：`data/` 里的 mod 说明文字、封面图链接等内容来自 The Forge / ODDBA 的各位原作者，版权归原作者，仅作为索引元数据收录；MIT 协议只覆盖本项目自己的代码与文档。如原作者要求下架，请开 issue 或联系仓库所有者。
+推送和合并请求会跑 `.github/workflows/check.yml` 里的同一份自检。构建产物可复现，相同源码生成相同的 ZIP 和 SHA-256。更多维护约定见 [docs/维护指南.md](docs/维护指南.md)，数据抓取和人工维护项见 [docs/更新mod数据.md](docs/更新mod数据.md)。
 
-## 免责声明
+## 许可
 
-个人项目，与 SPT 团队、Battlestate Games 无关。所有 mod 的版权归原作者，本项目只做索引与下载。
+代码和文档采用 [MIT 许可](LICENSE)。`data/` 里的模组名称、说明文字和封面链接版权归各原作者，仅作索引元数据收录，不在 MIT 许可范围内；如原作者要求移除，提交 issue 即可。
+
+本项目为个人维护，与 SPT 团队及 Battlestate Games 无关联。

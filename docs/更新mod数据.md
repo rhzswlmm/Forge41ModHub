@@ -1,14 +1,14 @@
-# Forge 4.1 Mod Hub 数据更新指南
+# 数据维护说明
 
-给之后的 AI / 维护者用。目标是：**知道哪些数据能自动抓、哪些必须人工维护、按什么顺序跑、改哪里**。
+本文档说明模组数据的来源、生成流程、人工维护项及更新后的校验要求，供维护者参考。
 
 ---
 
-## 0. 一句话原则
+## 0. 核心约定
 
 - 自动能拿到的：mod 列表、版本、作者、下载量、收藏量、推荐量、发布时间、前置（deps）、描述原文。
 - **必须人工 / AI 维护的：中文名与中文摘要、冲突对、术语表、前端版本号。**
-- **永远不要手改 `data/mods.json`**，它是 `scripts/build_final.py` 的生成物，改了下次构建会被覆盖。
+- `data/mods.json` 由 `scripts/build_final.py` 生成，禁止手工修改；手工修改会在下次构建时被覆盖。
 
 ---
 
@@ -41,9 +41,9 @@ cache/conflicts_debug.json  ← 冲突识别调试信息（查误判用）
 
 ---
 
-## 2. 必须手动维护的数据（重点）
+## 2. 人工维护项
 
-| 内容 | 文件 / 位置 | 何时需要改 | 怎么改 |
+| 内容 | 文件 / 位置 | 触发条件 | 变更方式 |
 | --- | --- | --- | --- |
 | 中文名、中文摘要 | `data/cn_batch_*.json` | 新增 mod 缺中文，或译文不准 | 每项固定格式 `{"id": 123, "name_cn": "…", "summary_cn": "…"}`；摘要 20–70 字，平实说明，不用宣传腔 |
 | 翻译术语 | `prompts/glossary.txt` | 出现新的游戏术语/译名不统一 | 按现有格式追加“英文 = 中文”，再让模型按新术语表重译 |
@@ -52,13 +52,13 @@ cache/conflicts_debug.json  ← 冲突识别调试信息（查误判用）
 | 前端资源版本号 | `app/index.html` 里 `?v=…` | 每次改 `app.js` / `style.css` 后 | 两处 `?v=` 同步 +1，防止浏览器缓存旧文件 |
 | 快照来源信息 | 自动（`snapshot` 字段） | 不需要手改 | 来自 `mods_raw.json` |
 
-> 前置（deps）、Fika 兼容、是否永久修改存档（`profile_notice`）都是抓取时自动带的，**不要手写**。
+> 前置（deps）、Fika 兼容性与 `profile_notice` 均由抓取流程生成，不应手工维护。
 
 ---
 
-## 3. 标准更新流程
+## 3. 更新流程
 
-### 3.1 只刷新数据（最常见）
+### 3.1 刷新数据
 
 ```powershell
 cd d:\tkfmodtool
@@ -89,7 +89,7 @@ python scripts\make_cn_prompts.py     # 默认 8 批，写到 prompts/cn_batch_1
 2. 误判 → 加到 `BLOCK_PAIRS`；漏判且作者明确写了 → 加到 `SEED_PAIRS`。
 3. 重跑 `python scripts\build_final.py`。
 
-### 3.4 改前端后
+### 3.4 前端资源变更
 
 ```powershell
 node --check app\app.js
@@ -99,7 +99,7 @@ node --check app\app.js
 
 ---
 
-## 4. 更新后必做的校验
+## 4. 更新后校验
 
 ```powershell
 python -m py_compile server.py
@@ -125,37 +125,31 @@ curl.exe http://127.0.0.1:8899/api/mods
 
 ---
 
-## 5. 禁区
+## 5. 禁止事项
 
-- 不要手改 `data/mods.json`、`data/mods_raw.json`、`data/descriptions.json`（都是生成物）。
-- 不要覆盖已有的 `data/cn_batch_*.json` 去“重译全部”，只补新增 id 或单独修正错误条目。
-- 不要改 `server.py` 的 `PORT = 8899`（`127.0.0.1:8770` 是别的项目）。
-- 中文字段名固定为 `name_cn` / `summary_cn`，改别的名字前端读不到。
-
----
-
-## 6. 常见问题
-
-**Q：新抓的 mod 没有中文怎么办？**
-A：`build_final.py` 会打印“缺中文 N 个”。跑 `make_cn_prompts.py` 只为缺的 id 生成提示词，结果存成新的 `cn_batch_*.json`，再构建。
-
-**Q：冲突数量暴涨 / 明显不对？**
-A：启发式基于作者原文关键词，容易把“不冲突”“报告 bug”误判。查 `cache/conflicts_debug.json`，把误判对加入 `BLOCK_PAIRS`。
-
-**Q：改了 `mods.json` 页面没变化？**
-A：不用重启服务，服务按 mtime 自动重载；浏览器要 Ctrl+F5 强刷。若仍不对，确认访问的是 `8899`。
-
-**Q：翻译批次 2 有几条摘要超 70 字？**
-A：历史上手动缩短过 15 条；以后再出现，直接改对应 id，不要让摘要超过 70 字。
-
-**Q：`profile_notice`（永久修改存档提示）在哪里控制？**
-A：来自 `cache/mods/<id>.json` 的 `shows_profile_binding_notice`，由 `enrich_metrics()` 自动补入；不需要手写。
+- 禁止手工修改 `data/mods.json`、`data/mods_raw.json`、`data/descriptions.json`，均为生成物。
+- 不得以“全量重译”方式覆盖已有 `data/cn_batch_*.json`；仅补充新增 ID 或修正个别条目。
+- 不得修改 `server.py` 的 `PORT = 8899`（`127.0.0.1:8770` 属于其他项目）。
+- 中文字段名固定为 `name_cn` / `summary_cn`，其他命名前端无法读取。
 
 ---
 
-## 7. ODDBA 社区站内 mod（sns.oddba.cn）
+## 6. 故障排查
 
-与 The Forge 数据完全独立，**不要合并进 `data/mods.json`**。
+| 现象 | 处理方式 |
+| --- | --- |
+| 新抓取的模组缺少中文 | `build_final.py` 输出“缺中文 N 个”时，执行 `make_cn_prompts.py` 仅为缺失 ID 生成提示词，结果保存为新的 `cn_batch_*.json` 后重新构建 |
+| 冲突数量异常增长 | 启发式规则基于作者原文关键词，存在误判可能；查看 `cache/conflicts_debug.json`，将误判对加入 `BLOCK_PAIRS` |
+| 修改 `mods.json` 后页面未更新 | 服务按文件修改时间自动重载，无需重启；浏览器需强制刷新。若仍未生效，确认访问端口为 8899 |
+| 摘要长度超过 70 字 | 新增条目应控制在 70 字以内；历史数据中曾人工缩短 |
+| `profile_notice` 的来源 | 来自 `cache/mods/<id>.json` 的 `shows_profile_binding_notice`，由 `enrich_metrics()` 自动补全，无需手工维护 |
+
+---
+
+
+## 7. ODDBA 资源（sns.oddba.cn）
+
+ODDBA 数据与 The Forge 完全独立，禁止合并进 `data/mods.json`。
 
 ### 7.1 抓取命令
 
@@ -186,7 +180,7 @@ python scripts\fetch_oddba.py --list-boards       # 列出板块 slug
 
 脚本限速 1.2 秒/请求；遇到 429/5xx 自动退避重试。
 
-### 7.3 保留 / 剔除规则（重要）
+### 7.3 保留与剔除规则
 
 用户要求：**只剔除与 sp-mod.com（The Forge）同名的原名搬运；汉化、移植、改进、重制、续作等衍生版一律保留。**
 
@@ -240,9 +234,9 @@ python scripts\fetch_oddba.py --cookie-file data\oddba_cookie.txt
 - 详情弹窗：`GET /api/oddba/detail?post_id=<id>`，返回正文、附件（open/hide）、网盘、金币、可见性。
 - 前端点击附件“下载”时：金币帖先自动扣费，隐藏附件自动评论 111，然后经代理下载。
 
-### 7.7 注意
+### 7.7 注意事项
 
-- 站点页面结构可能变；接口路径或字段变了要同步改 `scripts/fetch_oddba.py`。
+- 站点结构变更时需同步更新 `scripts/fetch_oddba.py` 的接口路径与字段映射。
 - 前端已接入 `oddba_mods.json`：侧栏“全部 → spmod / oddba → 板块”分类，列表行与 spmod 同网格，详情弹窗支持多附件下载。
 - 默认丢弃没有附件/网盘链接的帖子（`has_download=false`，多为纯讨论帖）；需要时加 `--keep-no-download`。
 - 下载链接只从列表摘要（约 400 字）里识别，链接藏在长文后面的帖可能被误判为无下载。
