@@ -30,6 +30,7 @@ ENTRIES = [
     ("app/index.html", "网站本地服务器/app/index.html"),
     ("app/style.css", "网站本地服务器/app/style.css"),
     ("updater.py", "网站本地服务器/updater.py"),
+    ("LICENSE", "网站本地服务器/LICENSE"),
     ("version.json", "网站本地服务器/version.json"),
     ("检查更新.bat", "网站本地服务器/检查更新.bat"),
     ("启动服务器.bat", "网站本地服务器/启动服务器.bat"),

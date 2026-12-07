@@ -41,7 +41,7 @@ PORT = 8899
 UA = "Forge41ModHub-Updater/1.0"
 
 # 更新包允许包含的程序文件；用户数据（data/、cache/、downloads/、网站快照数据/）一律不碰
-PROGRAM_FILES = {"server.py", "updater.py", "version.json", "启动服务器.bat", "检查更新.bat"}
+PROGRAM_FILES = {"server.py", "updater.py", "version.json", "LICENSE", "启动服务器.bat", "检查更新.bat"}
 
 DEFAULT_CFG = {
     "version": "0.0.0",

@@ -1,6 +1,6 @@
 # Forge 4.1 Mod Hub 交接文档
 
-更新时间：2026-12-08 01:20（北京时间）
+更新时间：2026-12-08 01:15（北京时间）
 工作目录：`d:\tkfmodtool`
 
 > 下一个对话先读完本文件再动手。不要重新抓数据、不要重新翻译、不要重置用户队列。
@@ -15,7 +15,7 @@
   `d:\tkfmodtool\release\Forge41ModHub_v1.0_20261207\网站本地服务器`
 - 启动方式：在该目录执行 `python server.py --no-browser`。
 - 当前版本号：`version.json` = **1.0.1**；线上仓库 https://github.com/rhzswlmm/Forge41ModHub（v1.0.0、v1.0.1 均已发布）。
-- 发布 zip：`release\Forge41ModHub_v1.0_20261207.zip`，**已重建为 y63，1,715,522 字节，sha256 `a3ed84244e11e0a3cfc443809a091ee733e01694f841a06a49567734e9e1464b`**（2026-12-08 01:00）。解包后 11 个文件与源码 sha256 全一致。
+- 发布 zip：`release\Forge41ModHub_v1.0_20261207.zip`，**已重建为 y63，1,716,302 字节，sha256 `d0ff9cd0733bef2998021f803caa7e68a04ca9ca78ce5ed5a39633d067951c25`**（2026-12-08 01:14，已含 LICENSE）。解包后 11 个文件与源码 sha256 全一致。
 
 ### y63（最新）：下载队列行文案「已下载 X / 文件大小 Y」
 用户要求：队列里下载中的条目原来显示「已下载 X / 剩余 Y」，改成「已下载 X / 文件大小 Y」。
@@ -27,6 +27,8 @@
 已发布 **v1.0.1**：commit `36beb15`，tag `v1.0.1`，Release https://github.com/rhzswlmm/Forge41ModHub/releases/tag/v1.0.1 ，资产 `Forge41ModHub-update.zip`（78,995 字节，sha256 `f4ad1d4ef56ff1a8e014cdc518d84aefe79b1553052e92d880addaef28f5f633`）；线上 `/api/app/check` 已返回 current=1.0.1、latest=1.0.1、无更新。
 
 **开源协议（2026-12-08）**：项目采用 **MIT**，根目录 `LICENSE`；README 的「开源协议」写明 `data/` 中 mod 说明/封面等第三方内容版权归原作者，MIT 只覆盖本项目代码与文档。
+
+**LICENSE 进包（2026-12-08 01:14）**：按 MIT「分发副本需带许可声明」补进两个打包白名单（`updater.py` 的 PROGRAM_FILES、`scripts/build_update_zip.py`、`scripts/build_release.py`），本地完整包/更新包已重建：完整包 1,716,302 字节（sha `d0ff9cd0…`），更新包 79,731 字节（sha `268317e8…`）。**GitHub v1.0.1 的资产没有动**（仍是 78,995 字节、无 LICENSE 的旧包），下次用户说「发布」时用新包。
 
 **发布纪律（用户 2026-12-08 明确）**：不要频繁发版，**只有用户说「发布」时才升版本号、打 tag、发 Release**；平时改动只提交代码（commit + push），不重建/不上传更新包。
 
@@ -180,7 +182,7 @@ curl.exe http://127.0.0.1:8899/api/status   # running/paused/boost/concurrency/s
 | `data/descriptions.json` | spmod 作者原文（约 2.8 MB） |
 | `cache/queue.json` | 下载队列状态（**用户数据，不要重置**） |
 | `release/Forge41ModHub_v1.0_20261207/` | 当前线上解压目录（服务从这里运行） |
-| `release/Forge41ModHub_v1.0_20261207.zip` | 发布包（当前 y63，1,715,522 字节） |
+| `release/Forge41ModHub_v1.0_20261207.zip` | 发布包（当前 y63，1,716,302 字节） |
 | `updater.py` | 更新器：查 GitHub Release、校验、替换程序文件、重启 |
 | `version.json` | 当前版本 + GitHub 仓库配置（`repo` 需填写） |
 | `检查更新.bat` | 命令行版更新程序入口 |
@@ -258,7 +260,7 @@ curl.exe http://127.0.0.1:8899/api/status   # running/paused/boost/concurrency/s
 
 ## 7. 发布包
 
-当前 zip：`release\Forge41ModHub_v1.0_20261207.zip`（已重建为 y63，1,715,522 字节，sha256 `a3ed84244e11e0a3cfc443809a091ee733e01694f841a06a49567734e9e1464b`）
+当前 zip：`release\Forge41ModHub_v1.0_20261207.zip`（已重建为 y63，1,716,302 字节，sha256 `d0ff9cd0733bef2998021f803caa7e68a04ca9ca78ce5ed5a39633d067951c25`）
 
 结构：
 

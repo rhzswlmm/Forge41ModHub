@@ -22,7 +22,7 @@ DIST = ROOT / "dist"
 OUT = DIST / "Forge41ModHub-update.zip"
 SUMS = DIST / "SHA256SUMS.txt"
 
-PROGRAM_FILES = ["server.py", "updater.py", "version.json", "检查更新.bat"]
+PROGRAM_FILES = ["server.py", "updater.py", "version.json", "LICENSE", "检查更新.bat"]
 EXTRA = [("启动服务器.bat", "启动服务器.bat")]
 APP_DIR = ROOT / "app"
 
