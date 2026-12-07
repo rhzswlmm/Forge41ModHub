@@ -1,0 +1,26 @@
+# 运行时数据（用户下载记录、队列、缓存、个人配置）
+cache/
+downloads/
+data/oddba_cookie.txt
+data/config.json
+data/mod_list.sptmodlist
+
+# 构建产物
+dist/
+release/
+tmp/
+
+# 开发期间的临时数据
+bili_*.json
+spt_tree.json
+tags.json
+.digest*.txt
+.screenshots/
+.trae-html-share-packages/
+.uploads/
+CON
+start.bat
+
+# Python 缓存
+__pycache__/
+*.pyc

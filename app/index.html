@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forge 4.1 Mod Hub</title>
+<link rel="stylesheet" href="/app/style.css?v=20261207y62">
+</head>
+<body>
+<header class="titlebar">
+  <div class="brand">
+    <div class="mark">F</div>
+    <div class="brand-text">
+      <h1>Forge 4.1 Mod Hub</h1>
+      <p>SPT 4.1.x 本地 mod 下载器</p>
+    </div>
+  </div>
+
+  <div class="command">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="search" type="search" placeholder="搜索 mod、作者、说明" autocomplete="off" spellcheck="false">
+    <kbd>Ctrl K</kbd>
+  </div>
+
+  <div class="command-actions">
+    <button class="icon-btn" id="themeToggle" title="切换明暗主题" aria-label="切换明暗主题">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5 8.5 8.5 0 1 0 20.5 14.5Z"/></svg>
+    </button>
+    <button class="icon-btn" id="appUpdateBtn" title="检查软件更新" aria-label="检查软件更新">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v10M8 9l4 4 4-4"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+    </button>
+    <button class="icon-btn" id="updateBtn" title="更新数据" aria-label="更新数据">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 11a8 8 0 1 0-2.34 5.66"/><path d="M20 4v7h-7"/></svg>
+    </button>
+  </div>
+
+  <div class="title-actions">
+    <button class="icon-btn sidebar-toggle" id="sidebarToggle" title="筛选" aria-label="筛选">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="workspace">
+  <aside class="sidebar" id="sidebar">
+    <div class="filter-frame">
+      <div class="filter-frame-title">筛选mod</div>
+      <div class="filter-section">
+        <div class="side-title">类型</div>
+        <label class="side-check"><input type="checkbox" id="fikaOnly"><span class="check-label">Fika 兼容</span><span class="count" id="fikaCount">0</span></label>
+        <label class="side-check"><input type="checkbox" id="fikaNoOnly"><span class="check-label">Fika 不兼容</span><span class="count" id="fikaNoCount">0</span></label>
+        <label class="side-check"><input type="checkbox" id="fikaUnknownOnly"><span class="check-label">Fika 兼容性未知</span><span class="count" id="fikaUnknownCount">0</span></label>
+        <label class="side-check"><input type="checkbox" id="favOnly"><span class="check-label">收藏的 mod</span><span class="count" id="favCount">0</span></label>
+        <label class="side-check"><input type="checkbox" id="selectedOnly"><span class="check-label">仅看已选</span><span class="count" id="selectedCount">0</span></label>
+        <label class="side-check" title="只显示已隐藏的 mod"><input type="checkbox" id="showHidden"><span class="check-label">隐藏的mod</span><span class="count" id="hiddenCount">0</span></label>
+      </div>
+      <div class="filter-section cat-section">
+        <div class="side-title">分类<span class="side-hint">左键单选，Shift+点击多选</span></div>
+        <div id="catList" class="side-list cat-scroll"></div>
+      </div>
+      <button class="tool-btn side-reset" id="resetFilters">重置筛选</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="list-toolbar">
+      <div class="result-text"><span id="resultCount">0</span> 个结果<span id="filterHint"></span></div>
+      <div class="toolbar-actions">
+        <button class="tool-btn" id="selectVisible"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="m7 12 3 3 7-7"/></svg><span>全选本页</span></button>
+        <button class="tool-btn" id="selectFiltered"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg><span>全选筛选mod</span></button>
+        <button class="tool-btn" id="clearSelection"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></svg><span>清空选择</span></button>
+        <label class="sort-label" for="sort">排序</label>
+        <select id="sort" class="tool-select" aria-label="排序">
+          <option value="newest">最新发布</option>
+          <option value="updated">最近更新</option>
+          <option value="downloads" selected>下载量</option>
+          <option value="favourites">收藏量</option>
+          <option value="endorsements">推荐量</option>
+          <option value="name">首字母（中文）</option>
+        </select>
+        <button class="icon-btn sort-dir" id="sortDir" title="降序"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M7 15l5 5 5-5"/></svg></button>
+      </div>
+    </div>
+
+    <div class="list-head">
+      <span></span>
+      <span></span>
+      <span class="head-mod"><span>MOD</span><span class="head-tags-title">标签</span></span>
+      <span>额外信息</span>
+    </div>
+    <div id="modList" class="mod-list"></div>
+    <div class="pager" id="pager"></div>
+  </main>
+</div>
+
+<div class="statusbar">
+  <div class="status-left">
+    <span id="statusText">就绪</span>
+  </div>
+  <div class="status-right">
+    <span>UTF-8</span>
+    <span>SPT <b id="statusTarget">4.1.6</b></span>
+    <div class="sel-info status-sel">
+      <span id="selMain">未选择 mod</span>
+      <span id="selSub" class="muted">勾选左侧复选框开始</span>
+      <span id="selConflicts" class="conflict-text"></span>
+    </div>
+  </div>
+</div>
+
+<div class="selectionbar is-empty" id="selectionbar">
+  <div class="sel-meta" aria-label="数据信息">
+    <span class="meta-piece">快照 <b id="snapshot">--</b></span>
+    <span class="meta-piece">来源 The Forge API v0</span>
+    <span class="meta-piece"><b id="dataCount">0</b> 个 4.1.x mod</span>
+  </div>
+  <div class="sel-actions">
+    <button class="btn ghost" id="selListBtn" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1Z"/><path d="M8 6H6a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1h-2"/><path d="M9 11h6M9 15h6M15 2v4M13 4h4"/></svg><span id="selListLabel">加入清单</span></button>
+    <button class="btn ghost" id="listBtn" title="mod清单"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span>mod清单</span></button>
+    <span class="sel-gap" aria-hidden="true"></span>
+    <span class="page-jump" id="pageJumpWrap">跳至 <input id="pageJump" type="number" min="1" value="1" aria-label="跳转页码"> 页</span>
+    <span class="sel-gap" aria-hidden="true"></span>
+    <button class="btn" id="selQueueBtn" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10M18 15v6M15 18h6"/></svg><span id="selQueueLabel">加入下载队列</span></button>
+    <button class="btn ghost" id="queueOpenBtn" title="打开下载队列"><span id="statusQueue">正在下载</span></button>
+    <button class="btn primary" id="directDownloadBtn" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg><span>直接下载</span></button>
+    <button class="btn ghost folder-btn" id="folderBtn" title="下载目录">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2h7.5A2.5 2.5 0 0 1 21 9.5v8A2.5 2.5 0 0 1 18.5 20h-13A2.5 2.5 0 0 1 3 17.5z"/></svg>
+      <span id="folderPath">下载目录</span>
+    </button>
+  </div>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="queue-panel" id="queuePanel" aria-label="下载队列">
+  <div class="panel-head">
+    <div>
+      <h2>下载队列</h2>
+      <p id="queueSummary">0 项</p>
+    </div>
+    <div class="panel-head-actions">
+      <label class="conc-ctl" title="同时下载的项目数量">并行
+        <input id="concurrencyInput" type="number" min="1" step="1" value="3" aria-label="并行下载数量">
+      </label>
+      <span class="eff-hint" id="effHint"></span>
+      <button class="boost-btn" id="boostToggle" title="开启后单文件最多 16 条连接并发下载">极速加速：关</button>
+      <button class="icon-btn" id="closeQueue" aria-label="关闭">✕</button>
+    </div>
+  </div>
+  <div class="panel-body" id="queueBody"></div>
+  <div class="panel-foot" id="queueFoot"></div>
+</aside>
+
+<div class="overlay" id="overlay"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true"></div>
+<div id="toasts"></div>
+<input type="file" id="listFileInput" accept=".sptmodlist,.json" hidden>
+<script src="/app/app.js?v=20261207y62"></script>
+</body>
+</html>

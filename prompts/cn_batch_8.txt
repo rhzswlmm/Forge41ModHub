@@ -1,0 +1,422 @@
+你在整理 SPT（单机版逃离塔科夫）mod 列表。为下面每个 mod 写一个中文名和一句中文说明。
+
+要求：
+1. name_cn：自然的中文名。专有名词、作者名、品牌名保留英文；描述性名称翻成简洁中文。例如 Looting Bots -> 搜刮机器人，Amands's Graphics -> Amand 画质，WTT - Content Backport -> WTT 内容回溯移植。
+2. summary_cn：1 到 2 句中文说明，写清楚它做什么；如果资料里明确写了前置、冲突、体积或版本限制，就带上。长度 20 到 70 字。
+3. 只写资料里的事实。资料不足时按名称和简介写，不要编造功能。
+4. 用平实的说明语气，不要用宣传词。禁止使用：强大、全面、一站式、轻松、极致、打造、助力、沉浸、旨在、无论是、不仅、而且、完美、革命性、颠覆、史诗级、丝滑。
+5. 不要以“这个 mod”“该 mod”开头，直接写功能。
+6. 输出严格为一个 JSON 对象：{"items":[{"id":数字,"name_cn":"...","summary_cn":"..."}]}。不要输出 Markdown 代码块，不要输出解释，不要输出多余文字。id 必须与输入一一对应，顺序一致。
+
+示例：
+输入：[{"id":812,"name":"Looting Bots","category":"Bots","teaser":"Makes bots loot containers","requires":["Waypoints","BigBrain"]}]
+输出：{"items":[{"id":812,"name_cn":"搜刮机器人","summary_cn":"让 PMC 和 Scav 搜刮容器、拾取并装备战利品。需要 Waypoints 与 BigBrain。"}]}
+
+现在处理下面这批数据：
+
+术语约束（优先使用以下译名）：
+塔科夫 / SPT mod 翻译术语表
+
+来源：D:\game\Client.1.0.6.5.46221\SPT_Runtime\SPT_Data\database\locales\global\ch.json（31,550 键）及 menu\ch.json。
+游戏内商人昵称和首领名保留英文；中文译名只用于正文辅助。
+玩家别名参考（优先）：ODDBA 社区 sns.oddba.cn（破冰船 / 黑狐 / 前置库 / 整合包帖）；Bilibili 视频评论 BV1Wu411776y、BV17HL96QEuZ、BV1LfYkzUERM、BV1wS1CzZEKu、BV1nC4y1H7DC；哔哩哔哩 EFT Wiki。
+
+使用规则
+1. SPT、Fika、BepInEx、DLL、JSON、HUD、FOV、ADS、AI、PMC、Scav、Boss、SAIN、WTT、SVM、ORBIT、BigBrain、Waypoints 等专有名词保留英文。
+2. mod 名称里描述性的部分翻译，品牌名/作者名保留英文。例：Looting Bots -> 搜刮机器人；Amands's Graphics -> Amand 画质；WTT - Content Backport -> WTT 内容回溯移植。
+3. 正文用“模组”，mod 名/文件/界面保留 mod；ODDBA 也常用 mod 指单个模组。“前置”指必需依赖，“冲突”指不兼容。
+4. 正文用“机器人”指 Bot；mod 名或专有名词保留 Bot。首次出现可写“机器人（Bot）”。
+5. 不翻译文件路径、代码字段、快捷键名、DLL/类名。
+6. 正文优先用玩家常用名；首次出现可以写成“中文名（英文/官方名）”。
+
+一、核心玩法
+raid 战局
+in raid 战局内
+out of raid 战局外
+PMC 保留英文
+Scav 保留英文
+Boss 首领（Boss）
+Raider 掠夺者
+Rogue 游荡者（Rogue）
+Cultist 邪教徒
+Goons 三兄弟（Goons）
+extraction 撤离点
+extract 撤离
+transit 转场点
+hideout 藏身处
+stash 仓库
+inventory 物品栏
+profile 存档
+wipe 删档
+insurance 保险
+insured 已投保
+found in raid / FiR 在战局中找到（FiR）
+secure container 安全箱
+flea market 跳蚤市场
+trader 商人
+quest / task 任务
+quest item 任务物品
+barter 以物易物
+craft 制作
+recipe 配方
+loot 战利品 / 物资
+looting 搜刮
+loose loot 地面物资
+static loot 固定刷新物资
+loot container 容器
+spawn 生成 / 刷新
+bot brain Bot 大脑
+WildSpawnType 保留英文
+trader assort 商人库存
+loot table 战利品表
+
+二、地图
+Customs 海关
+Factory 工厂
+Woods 森林
+Shoreline 海岸线
+Interchange 立交桥（玩家常叫：商场、互换）
+Reserve 储备站
+Lighthouse 灯塔
+Streets of Tarkov 塔科夫街区
+Ground Zero 中心区
+Labs 实验室
+The Labyrinth 迷宫
+实验室新区 / 立交桥新区（4.1 地图扩展区）
+Icebreaker 破冰船
+Terminal 终点站（官方/旧 Wiki：码头）
+
+三、商人（游戏内 Nickname 保留英文，下面中文仅作正文辅助）
+Prapor 普拉波尔
+Therapist 治疗师
+Fence 黑商（Fence）
+Skier 滑雪者
+Peacekeeper 和平卫士
+Mechanic 机械师
+Ragman 服装商
+Jaeger 猎人
+Lightkeeper 灯塔商人
+Ref 竞技场裁判
+
+四、首领（游戏内名称保留英文，下面中文仅作正文辅助）
+Reshala 雷沙拉
+Killa 基拉
+Glukhar 格鲁哈尔
+Shturman 什图尔曼
+Sanitar 萨尼塔
+Tagilla 塔吉拉
+Kaban 卡班
+Kolontay 科隆泰
+Partisan 游击队（Partisan）
+Zryachiy 兹里亚奇
+Knight 骑士
+Big Pipe 大烟枪（Big Pipe）
+Birdeye 鸟眼（Birdeye）
+Santa 圣诞老人
+BTR 装甲车（BTR）
+
+五、藏身处
+generator 发电机
+solar power 太阳能
+water collector 集水器
+medstation 医疗站
+nutrition unit 营养部
+workbench 工作台
+intelligence center 情报中心
+bitcoin farm 比特币矿场
+scav case Scav宝箱
+moonshine 私酒
+lavatory 卫生间
+security 安保
+heating 供暖
+illumination 照明
+air filtering unit 空气过滤单元
+defective wall 易碎墙
+gym 健身区
+weapon rack 武器架
+library 图书馆
+
+六、装备与物品
+gear 装备
+rig / chest rig 战术胸挂
+plate carrier 插板胸挂
+armor plate 防弹插板
+helmet 头盔
+face cover 面部装备
+headwear 头部装备
+backpack 背包
+holster 枪套
+sling 背带
+magazine 弹匣
+ammo 弹药
+caliber 口径
+penetration 穿透力
+damage 伤害
+armor class 防弹级别
+durability 耐久
+ergonomics 人机工效
+recoil 后坐力
+muzzle velocity 膛口初速
+suppression 压制
+stamina 耐力
+hydration 水分
+energy 能量
+health 生命值
+stimulant 兴奋剂；stim 注射剂
+medkit 急救包
+splint 夹板
+tourniquet 止血带
+surgery kit 手术套装 / 手术包
+painkiller 止痛药
+keys 钥匙
+keycards 门卡
+GPU 显卡
+Graphics card 显示卡
+LEDX 皮肤透照仪（LEDX）
+Tetriz 便携式游戏机（Tetriz）
+Bitcoin 比特币
+intelligence folder 情报文件夹
+docs case 文件箱
+keytool 钥匙包
+SICC case SICC 包
+WZ Wallet WZ 钱包
+ammo case 弹药箱
+med case 医疗箱
+item case 物品箱
+weapon case 武器箱
+Lucky Scav Junkbox Scav 垃圾箱
+THICC Items Case THICC 物品箱
+
+七、mod 与 SPT
+mod 保留 mod
+addon 附加组件
+plugin 插件
+patch 补丁
+compatibility patch 兼容补丁
+server 服务端
+client 客户端
+server mod 服务端 mod
+client mod 客户端 mod
+headless 无头客户端
+dependency 前置 / 依赖
+required dependency 必需前置
+compatibility 兼容性
+incompatible 不兼容
+conflict 冲突
+version constraint 版本约束
+SPT version SPT 版本
+backport 内容回溯
+overhaul 重做 / 综合改动
+rework 重做
+retexture 材质替换
+reskin 外观替换
+standalone 独立版
+drop-in 解压即用
+config 配置
+configurator 配置器
+hotkey 快捷键
+toggle 开关
+load order 加载顺序
+F12 保留
+WIP / work in progress 开发中
+deprecated 已弃用
+unmaintained 停止维护
+
+八、描述常用语
+adds 添加
+adds new 新增
+overhauls 重做
+replaces 替换
+removes 移除
+configurable 可配置
+optional 可选
+recommended 推荐
+requires 需要
+compatible with 兼容
+incompatible with 不兼容
+conflicts with 与……冲突
+known issues 已知问题
+changelog 更新日志
+installation 安装
+uninstall 卸载
+credits 致谢
+support me on Ko-fi 在 Ko-Fi 支持作者
+report issues 反馈问题
+Discord 保留
+GitHub 保留
+
+九、分类
+Bots Bot AI / 机器人
+Overhauls 综合改动
+Items 物品
+Weapons 武器
+Traders 商人
+Quests 任务
+UI 界面
+Retextures 材质
+Scripting 脚本
+Other 其他
+Clothing 服装
+Equipment 装备
+Hideout 藏身处
+Models 模型
+Locations 地点
+Audio 音频
+Maps 地图
+Tools 工具
+Locales 本地化
+Gear 装备
+
+十、玩家常用别名（4.1.6，正文优先用这些）
+地图
+Ground Zero 中心区
+Interchange 立交桥 / 玩家常叫：商场、互换
+Streets of Tarkov 塔科夫街区 / 街区
+Terminal 终点站（官方/旧 Wiki：码头）
+Icebreaker 破冰船
+The Labyrinth 迷宫
+Labs 实验室 / Lab
+储备站（地下）
+立交桥（室内）
+
+商人
+Prapor 俄商、大兵、普拉波尔
+Therapist 医生、女医、大妈
+Fence 黑商、黑车
+Skier 海关商、滑雪者、滑雪人、黄毛
+Peacekeeper 美商、和平卫士
+Mechanic 机械师
+Ragman 服装商、裁缝
+Jaeger 猎人、老头
+Lightkeeper 灯塔商人
+Ref 竞技场裁判、裁判
+BTR 司机 BTR司机
+
+首领
+Reshala 雷沙拉、雷沙
+Killa 基拉、凯拉、阿迪王、铁头娃
+Glukhar 格鲁哈尔、格鲁哈
+Shturman 什图尔曼、森林人
+Sanitar 萨尼塔、医生
+Tagilla 塔吉拉、锤哥
+Kaban 卡班、野猪、街区男团卡班
+Kollontay 科隆泰
+Partisan 游击队、帕蒂赞
+Zryachiy 兹里亚奇
+Knight 骑士
+Big Pipe 大烟枪
+Birdeye 鸟眼
+Goons 三傻、三兄弟
+Black Division 黑狐、黑色军团、黑狐小队
+Wedge 黑狐BOSS（Black Division 首领）
+男团 首领小队/保镖；如街区男团卡班、卡班小队
+Raider 掠夺者
+Rogue 游荡者、叛变者、美军叛军、肉鸽、美军
+Cultist 邪教徒、洗脚徒
+
+装备与物品
+GPU 显卡
+Graphics card 显示卡
+LEDX 皮肤传感器、LEDX
+Tetriz 俄罗斯方块、Tetriz
+Bitcoin 比特币
+Intelligence folder 情报、情报文件夹
+T7 热成像
+狗牌
+5甲/6甲 五级甲/六级甲
+护甲绰号 大黑、小黑、俄重、祖卡、蜂窝煤、Slick、美甲（按玩家语境）
+Docs case 文件箱
+Keytool 钥匙包
+SICC case SICC公文包、SICC包
+WZ Wallet WZ钱包
+Ammo case 弹药箱
+Med case 医疗箱
+Item case 物品箱
+Weapon case 武器箱
+Lucky Scav Junkbox 垃圾箱
+THICC Items Case 大杂烩、THICC物品箱
+Scav Case 刮刮乐、Scav盒、Scav宝箱
+Alpha 安全箱（白边）
+Beta 安全箱
+Gamma 安全箱（黑边/EOD）
+Epsilon 安全箱
+Kappa 安全箱（4×3）
+VPX 军用闪存模块
+face cover 面罩（官方：面部装备）
+tactical rig 胸挂（官方：战术胸挂）
+armor class 护甲等级（官方：防弹级别）
+muzzle velocity 初速（官方：膛口初速）
+stimulant 兴奋剂、针
+medkit 医疗包、急救包
+surgery kit 手术包、手术套装
+tourniquet 止血带
+FiR 战局内找到、在战局中找到
+Flea 跳蚤、跳蚤市场
+BTR 装甲车
+
+地图点位黑话
+宿舍 海关三层楼/两层楼
+坦克房 海关 Tank Cottage
+蓝铁皮/铁皮房 海关蓝色铁皮房
+新烂尾/新楼 海关新烂尾楼
+老烂尾/老楼 海关老烂尾楼
+储备站地堡 储备站地下掩体
+K楼 储备站 K 栋
+服务器房 储备站/实验室服务器机房
+疗养院 海岸线 Resort
+东楼/西楼 疗养院东翼/西翼
+水电站 灯塔/海岸线水电站
+气象站 海岸线山上气象站
+ULTRA/优衣库 互换商场中间
+OLI 互换商场 OLI 超市
+TEXHO 互换商场科技店
+保险箱房 工厂三楼
+储备站（地下） 地下掩体
+立交桥（室内） 商场室内区
+破冰船点位 入口、轮机舱/轮机房/轮机仓、停机坪、炸药门
+街区点位 咖啡厅、银行、餐厅、铁皮房
+
+玩家动作/玩法
+干拉 不封烟直接冲
+铺烟/封烟/混烟 用烟雾弹推进/掩护
+逃课 利用机制跳过
+刷卡 刷门禁卡
+搜打撤 搜索-战斗-撤离
+跑刀/裸跑、全装、半装、摸金、老六、白给、开黑
+
+mod 相关
+模组/mod
+整合包
+前置mod
+前置库
+客户端前置插件
+服务端前置库
+联机前置补丁
+WebUI
+BepInEx 插件
+SPT_Runtime
+F12 / F6 配置界面
+WTT 内容回溯移植
+WTT 黑狐
+搬运
+移植
+适配
+原创
+汉化
+前置 必需依赖
+依赖 依赖
+冲突 不兼容
+兼容 兼容
+服务端 mod 服务端 mod
+客户端 mod 客户端 mod
+无头 / headless 无头客户端
+Fika 联机
+根目录 SPT 根目录
+加载顺序 加载顺序
+解压即用 drop-in
+配置 config
+快捷键 hotkey
+开关 toggle
+[{"id":3286,"name":"SchalldaempferFuerAlle (Suppressors for All)","category":"Weapons","teaser":"Applies BetterSuppressors' values to every suppressor, including those added later by WTT-Armory.","desc":"SchalldaempferFuerAlle (suppressors for all) Adjusts the values of all suppressors at once – including those that other mods (WTT-Armory & co.) only add to the database later. For every value you choose how it is changed: not at all, set to a fixed number, added to, or by percent. How this mod was made (AI disclosure) This mod was programmed by Claude , an AI assistant made by Anthropic. Kaan was the tester : Kaan ha","requires":[]},{"id":3407,"name":"Emotes!","category":"Other","teaser":"Hold F4, flick the wheel, and dance on their body.","desc":"Sankese Emotes A Fortnite-style emote wheel for SPT 4.1 . Hold F4 , pick an emote, release. Your PMC dances, with music, props and a camera that pulls back so you can watch. Client mod (BepInEx). Made by Sankese. Features Emote wheel with icons, paged; your favourites can go first (“Wheel order”). 92 emotes , each with its own music (intro + loop, in sync), some with props (a saxophone, a throne and more). Camera: th","requires":[]},{"id":3500,"name":"KMA-Wheel","category":"Other","teaser":"Grenades, meds, weapons and lights on a quick radial wheel.","desc":"KMA Quick Wheel puts your grenades, meds, weapons and weapon lights on a radial menu. Hold a key, flick the mouse toward what you want, click, and the game does the rest. No digging through your inventory in the middle of a firefight. It uses the game’s own actions to ready a grenade, use a med or draw a weapon, so it behaves like you did it with the usual keys. KeepMeAlive is optional. When it’s installed, the wheel","requires":[]},{"id":2965,"name":"Ironman","category":"Overhauls","teaser":"Ironman Profiles to apply rules and modifiers to make the game scoped to \"Ironman\" adjacent. Similar to Ironman modes in other games.","desc":"Ironman Ironman adds a high-risk progression system to new custom profile editions within SPT, with multiple tiers and meaningful consequences for death. Features Three new profile editions: Standard, Ultimate, and Hardcore Ironman The features and rules only apply to Ironman profile editions Death-based item and currency losses Skill and character XP loss Limited currency balances Trader and healing restrictions Ult","requires":[]},{"id":3424,"name":"Mod Pulse","category":"Tools","teaser":"Mod Pulse - Designed purely for checking mods, and updating for SPT (This is not a Mod Manager)","desc":"Check every installed mod for updates, SPT compatibility and missing dependencies in one go. ModPulse reads your SPT folder, checks each mod against the Forge (or its GitHub releases, for mods that aren’t on the Forge), and links you straight to the right download. It only checks and links : it never downloads, installs, moves or changes anything in your game folder. Supports SPT 3.9 through 4.1 , on Windows and Linu","requires":[]},{"id":3516,"name":"Magazine Ammo Info","category":"UI","teaser":"This mod displays ammo information inside a magazine. Switch between English and Chinese in the mod settings.","desc":"This mod displays the ammunition information inside your magazines. If a magazine is loaded with multiple types of ammunition, the info is shown line by line in firing order, including the ammo type name, quantity, damage, and penetration. (Magazines are last-in-first-out, so the ammo at the very top — the last round pressed into the mag — is also the first round fired, as you know.) The info text is color-coded by p","requires":[]},{"id":3068,"name":"Grappendix","category":"Equipment","teaser":"An additional external intestine for climbing and swinging.","desc":"Hold [V] to shoot the Grappendix and grapple.","requires":[]},{"id":3445,"name":"Component Wear","category":"Weapons","teaser":"Weapon parts wear independently and keep their condition when swapped. Repair them, buy used parts on the Flea Market, and enable 15 extra part categories individually in the mod s","desc":"Component Wear gives replaceable weapon parts their own durability. Inspect a supported part to see its current and maximum condition. Each part keeps its condition when moved to another weapon. By default, the mod covers barrels, upper receivers, suppressors, and other muzzle devices. You can also enable 15 additional categories individually, including magazines, gas blocks, charging handles, stocks, handguards, gri","requires":[]},{"id":3036,"name":"Moe Need Marks","category":"Tools","teaser":"Quest and hideout requirement checkmarks, progress and inventory counts in native tooltips. / 任务与藏身处需求彩色勾、提交进度和库存统计。","desc":"Moe Need Marks — SPT 4.1.5 任务与藏身处需求标记，在原生物品悬浮提示中显示历史、当前和未来需求、已提交数量与库存。 功能 当前物品自身为 FIR，且有尚未交满、要求 FIR 的任务需求时显示黄勾；对应藏身处需求显示蓝勾；两者同时存在显示绿勾。库存备齐不会消勾，不要求 FIR 的需求不会触发彩色勾。 原生提示内显示任务与明细、藏身处与明细、当前已有、总共需要。各区块以空行分隔，长列表可滚动。无需求物品不追加库存行。 统计随身容器、仓库与整理台，合并汇总只计一次库存。包含已提交进度、历史需求、未来可达需求、当前周期日周常、互斥分支及替代物品共享进度。 默认统计普通上交；F12 可选纳入枪匠整枪、埋放物品和信标，也可调整勾颜色、汇总及各状态明细的显示。 界面和配置说明为中文；任务及设施名称读取游戏本地化。 安装 下载 1.0.3 安装包并退出游戏与服务端： 将 BepInEx/plugins/Moe-Need","requires":[]},{"id":3028,"name":"FIR Flea only","category":"Scripting","teaser":"Is the flea market a breeze? Install this mod.","desc":"This mod prevents players from listing items in the flea market that haven’t been looted from a raid.","requires":[]},{"id":3476,"name":"Make It Found In Raid","category":"Items","teaser":"adds button ,when pressed makes item found in raid,needs refresh before effect is visible, simply click character tab or any other menu. Gas analyzer & saleva barter goes brrrrrr j","desc":"adds button ,when pressed makes item found in raid,needs refresh before effect is visible, simply click character tab or any other menu. Gas analyzer & saleva barter goes brrrrrr just like in good old days :>","requires":[]},{"id":3506,"name":"Damageable Weapons","category":"Scripting","teaser":"Weapons are legit target now","desc":"It always bugged me how weapons in Tushonka are ethereal holy cows immune to gunfire and explosions. It is no longer the case. Also makes repairing actually important game mechanic now. What is this? With this mod weapons can be damaged by gunfire, fragments and explosions. Works for weapons carried by player and for weapons carried by bots. Weapons also in some cases stop, but at least slow down bullets (act as ligh","requires":[]},{"id":3417,"name":"Shared Hideout","category":"Hideout","teaser":"One hideout for your group: one of you builds an area, everyone gets the level.","desc":"Shared Hideout One hideout for your group. When one of you upgrades an area, everyone in the group gets that level. Only the player who built it pays. Server-side only. Players don’t need to install anything. What’s shared Area levels: finish upgrading the Workbench to level 2, and your friends have Workbench 2 as well. Everything that comes with a level: bonuses (like Medstation healing or extra stash space from the","requires":[]},{"id":3345,"name":"Save Room Music in Hideout [RE4R]","category":"Audio","teaser":"Bring Resident Evil 4 Remake’s save room music to your hideout.","desc":"Bring the calm of Resident Evil 4 Remake’s save room to your hideout with adjustable music and ambience volume and an optional restart-on-return setting. Choose from Remake, Classic and Separate Ways. Your selection is saved between sessions. Enjoy :) If you like this mod, feel free to toss a coin at me! Preview Play YouTube video The new Track selection feature Play YouTube video Capcom","requires":[]},{"id":3400,"name":"ZM_RaygunMk2","category":"Weapons","teaser":"3 glowing green balls?!?!?!?","desc":"THE RAY GUN MARK II The Ray Gun Mark II from classic zombies, now in SPT. The HD model comes with its own first-person animations and sounds. It fires three-round bursts of green energy bolts from a battery clip, and you buy it from a chalk wall buy in your hideout. Pack-a-Punch it into Porter’s Mark II Ray Gun ! It works in normal play on its own. With Dr K’s SPZombies installed, it also becomes one of the wonder we","requires":["Hideout Uncensored"]},{"id":3290,"name":"Raid Roulette [Beta]","category":"Overhauls","teaser":"Weighted random raids, Fence-selected events, unusual opposition, weather and wave challenges. Choose your next surprise!","desc":"Your next raid might have other plans. Choose how often normal raids give way to unusual enemies, weather, loot and challenges—or visit Fence and pick exactly what you want to play next. Press F1 , open Raid Roulette , and choose weighted random raids or Trader Event Activation . Settings save automatically. About this project Raid Roulette is an experiment in how far we can push SPT and its engine to create unusual,","requires":[]},{"id":3298,"name":"Weapon Build Screen Tilt","category":"UI","teaser":"Unlocks weapon tilt in the weapon build/modding menus","desc":"SPT-Weapon-Build-Screen-Tilt This SPT (Single Player Tark… Tushonka) mod unlocks the rotation on tiling your weapon in the weapon builds/modding screen allowing for you to angle your weapon upside down or any angle along the up-down axis. Requirements SPT 4.1.6 (probably other versions too, have fun testing and report results with what version) This mod goes in your SPT/BepinEx/Plugins folder Compatibility I created ","requires":[]},{"id":3120,"name":"TrueHardcoreRules","category":"Overhauls","teaser":"No flea. No insurance. No mercy. Hardcore economy.","desc":"True Hardcore Rules One mod, one config, a complete hardcore economy for SPT 4.1.6. True Hardcore Rules makes every raid count by changing the economy and services around them: no flea market, no insurance, expensive and scarce traders, and a small secure container. Raids themselves stay exactly as they are. Bot AI, bot spawns, bosses, loot spawns and extracts aren’t touched, so it works alongside SAIN, BSP or any ot","requires":[]},{"id":3433,"name":"Unlocked Hideout Lights","category":"Hideout","teaser":"Why sit in the dark? This mod lets you pick any hideout light, no Illumination upgrades or generator needed.","desc":"📜 Description Unlocked Hideout Lights lets you pick any hideout light level, no matter your Illumination level or whether your generator is built or running. ✨ Features Candles, light bulbs and fluorescent lamps are always selectable, even at Illumination level 0 Lights stay on without a running or built generator Download the latest release Start the game 📷 Preview ☕ Support This mod is free and always will be. If i","requires":[]},{"id":3245,"name":"DuckCam","category":"Tools","teaser":"All-in-One Photo Mode: Pose Editor, Bot Spawner, 16K Photos, Camera Paths etc","desc":"DuckCam All-in-One Photo Mode: A Pose Editor, A Bot Spawner, Take 16K Photos, Record videos with Camera Paths and so much more! Full guide, every tab and step-by-step tutorials: DuckCam.wiki Disclaimer: No AI was used in the making of this mod, just a duck’s hard labor after 2 months Freeze Freeze the Raid Press F6 and the whole raid stops: players, bots, bullets, physics and the raid timer . The game keeps rendering","requires":[]},{"id":3399,"name":"ZM_Wunderwaffe","category":"Weapons","teaser":"Electroshock therapy!","desc":"THE WUNDERWAFFE DG-2 The Wunderwaffe DG-2 from classic zombies, now in SPT. The HD model comes with its own first-person animations and sounds. It fires chain lightning that jumps from enemy to enemy, and you buy it from a chalk wall buy in your hideout. Pack-a-Punch it into The Wunderwaffe DG-3 JZ ! It works in normal play on its own. With Dr K’s SPZombies installed, it also becomes one of the wonder weapons for the","requires":["Hideout Uncensored"]},{"id":3248,"name":"TraderScarcity","category":"Traders","teaser":"Simulates Post-Apocolyptic supply issues after the fall of Tushonka.","desc":"Overview Trader Scarcity Module After the fall of Tushonka, things are much harder to obtain. This mod will severely limit the items that the Traders have in stock. Default values are how I prefer them, but they can be changed to your liking. Modded traders can be excluded. Due to Traders not having as many items, they may be more willing to sell exclusive stock. Scarcity module directly inspired by the trader behavi","requires":[]},{"id":2957,"name":"MIA-Lounge","category":"Other","teaser":"adding minigames to play while spectating your friend inraid or waiting in the main menu for them","desc":"MIA Lounge your friend died and is blasting Tiktok on full volume through his headset after dying? well then this mod is for you! MIA Lounge puts a small arcade on your SPT server. Open a page in a browser, pick your profile, and play something against a bot or against whoever else is dead right now. Winnings are real: XP and roubles, paid into your profile through your in-game messages. It is a server mod only. Only","requires":[]},{"id":3191,"name":"LookyLoot","category":"Other","teaser":"Look outside the box: Free-look around the in-raid inventory or container/corpse loot screen.","desc":"LookyLoot lets you hold your free-look key while looting mid-raid to glance around without closing the inventory, which shrinks, fades and slides aside the further you turn your head. Does not interfere with Examine and Mag check operations.","requires":[]},{"id":3288,"name":"AufgabenGepaeck (Quest Luggage + Quest Case)","category":"Quests","teaser":"Packs the quest items for your selected map before the raid — now into a new Quest Case (2x2 in the secure container, 300 cells inside, sold by Therapist).","desc":"AufgabenGepaeck (quest luggage) Before the raid, packs the quest items of the selected map. How this mod was made (AI disclosure) This mod was programmed by Claude , an AI assistant made by Anthropic. Kaan was the tester : Kaan has no programming background, played with the mod on SPT 4.1.6, reported what went wrong, and Claude fixed it. No human programmer has reviewed the code. It is open source so anyone can check","requires":[]},{"id":3267,"name":"FavoriteMusicPlayer","category":"Audio","teaser":"A BepInEx client plugin that replaces the game's music and UI sounds with your own favorite audio files.","desc":"English Description Overview A BepInEx client plugin that replaces the game’s music and UI sounds with your own audio files, Built for SPT 4.0.13 and 4.1.6 . Feature Description Main menu music Loops in the main menu Hideout music Plays inside the hideout: the main menu playlist (paused on entry, resumes from the pause point after loading), or a separate random HideoutMusic playlist (parked on exit, resumes from the ","requires":[]},{"id":3418,"name":"Howa Type 64 Redux","category":"Weapons","teaser":"Just updated this beast, now with SILENCER!!!","desc":"I might went out of bounds by adding all existing 7.62x39, 7.62x51 & 7.62x54 silencer to this gun Also you might need WEAPON CUSTOMIZER MOD because I might accidentally added all the magazine for 7.62x51 guns to this mod and because of that you need Scrollable Attachments or Weapon Builder Search . thanks to the author for this tremendous, fantastic, incredible, brilliant mod. To achieve that build from thumbnail you","requires":[]},{"id":3419,"name":"Bot Health Tweaker","category":"Bots","teaser":"Change HP of every bot type in game","desc":"Description BotHealthTweaker is a simple and lightweight mod that allows you to customize the HP values for every individual bot type in the game. I got tired of bullet sponges and decided to make this small mod, since I used to just tweak this manually in the database. Download the archive. Extract the contents directly into your root SPT game folder (where EscapeFromTarkov.exe is located). Configs All settings can ","requires":[]},{"id":3205,"name":"PvP Spawner - Addon for Fika","category":"Scripting","teaser":"Did you want some real PvP with your friends? Well, here you go!","desc":"Fika PvP Spawner (SPT 4.1.x) A lightweight client-side BepInEx plugin designed for Fika Co-op that splits squad members across different official PMC spawn points at the beginning of a raid, allowing you to play custom PvP matches with your friends. Features Automatic Squad Splitting: Intercepts GameWorld.OnGameStarted and relocates players to random official PMC spawn points ( ESpawnCategoryMask.Player ) across the ","requires":[]},{"id":3489,"name":"Professional","category":"Overhauls","teaser":"turns SPT into one continuous open-world survival run. The raid never ends","desc":"PROFESSIONAL turns SPT into one continuous open-world survival run. The raid never ends. Open world: travel between maps by transits and fast travel, with a world map Hideout inside the raid: a door in the world is your hideout; stations, crafting, upgrades, stands, gym and sleep work from menus Original questline: the game’s own quests, accepted and handed in during the raid Traders at doors: trade, quests, repairs,","requires":["Dynamic Maps"]},{"id":3279,"name":"QuestItemESP","category":"UI","teaser":"Markers for quest items, quest zones, keys and your extracts. Does not draw in the inventory, after death or through scopes.","desc":"QuestItemESP (quest item ESP) In-raid markers for quest items, quest zones, keys and your own exits. Drawn only when it makes sense: not in the inventory, not after death, not while aiming through a scope. How this mod was made (AI disclosure) This mod was programmed by Claude , an AI assistant made by Anthropic. Kaan was the tester : Kaan has no programming background, played with the mod on SPT 4.1.6, reported what","requires":[]},{"id":3368,"name":"Air Strafing","category":"Other","teaser":"Air Strafing is a client-sided BepInEx plugin for SPT that adds Source Engine-style mid-air strafing.","desc":"Air Strafing Air Strafing is a client-sided BepInEx plugin for SPT that adds Source Engine-style mid-air strafing . Behaviour Replaces SPT’s jump air control (lack of) with AirAccelerate wishdir strafe. Does not change movement in any other way. Compatibility Fully compatible with Sage’s Advanced Movement. Somewhat compatible with Aero’s Movement (config choice). NOT compatible with Classic/Old Tushonka Movement. Oth","requires":[]},{"id":3162,"name":"Trader Only Part Markers","category":"Other","teaser":"(Best used on no-flea runs) Found a gun part in-raid and have no idea if you can buy it from trader? Now you do.","desc":"Overview Mod is developed to be used in no-flea playthroughs. I mean it works with flea as well but there’s no point in it when you have flea enabled. See which weapon parts you cannot currently buy from traders. Unavailable parts get a crossed-shopping-basket badge on item tiles (similar how wishlisting works), including visible parts attached to a weapon. The badge is visual only: it does not add anything to your w","requires":["Trader Modding And Improved Weapon Building"]},{"id":3532,"name":"The 9x39 Double Pack - OTs-12 & AK-9","category":"Weapons","teaser":"Have you ever wanted more 9x39 options? Well, here you go.","desc":"This pack introduces three 9x39mm Kalashnikov-derived compact assault rifles. OTs-12 “Tiss”: Developed for the Russian Ministry of Internal Affairs (MVD) based on the AKS-74U. Features a short barrel with a distinctive slotted muzzle brake, custom rear sights calibrated for subsonic ballistics. AK-9-01 Prototype (2004): this rare Izhmash testbed was built on an AKS-74U receiver with an extended, threaded barrel desig","requires":["WTT - CommonLib"]},{"id":3405,"name":"Hideout Redux","category":"Hideout","teaser":"Hideout quality of life for SPT 4.1, one plugin with a section per feature (F12) that aims to fix the various problems I feel exist within E∗∗'s Hideout system.","desc":"Sankese’s Hideout Redux Hideout quality of life for SPT 4.1, one plugin with a section per feature (F12). Features Less Restrictive Hideout AKA What do you mean I can’t pull my gun out anywhere I want??? — weapons out, shooting and the inventory anywhere in the hideout (the shooting-range mode stays on everywhere in first person), with “Never empty mag” (magazines keep the rounds they had when you entered). Hideout N","requires":[]},{"id":2725,"name":"SPT-VR-ProVolver","category":"Other","teaser":"Haptic feedback support for the ProVolver in SPT-VR.","desc":"SPT-VR-ProVolver adds haptic feedback support for the ProVolver force-feedback gunstock in SPT-VR. The mod detects weapon fire events in-game and translates them into physical recoil effects on ProVolver hardware. Recoil intensity is based on the weapon’s in-game characteristics. Different weapon classes feel distinct, and kick strength scales with the weapon’s recoil settings. Works well with base and FIKA. Do NOT i","requires":[]},{"id":3215,"name":"Custom Wishlist Categories","category":"UI","teaser":"Why use only 5 wishlist categories when you can have more?","desc":"Overview Who said you can have only 5 categories? This mod adds a way for you to add new categories. By default comes prepackaged with 1 new category: crafting. Adding new categories You can add your own wishlist categories by editing the included categories.json file. Each category requires a unique ID and name, while the icon and fallback group can also be customized. New categories appear in the item context menu ","requires":[]},{"id":3492,"name":"CaseFlow — Quick Stack to Cases","category":"Scripting","teaser":"Put an item in a case, and similar items quick-stack right in.","desc":"CaseFlow is a lightweight, easy-to-use quick-stacking mod designed around your natural stash habits. There is no need to set up rules ahead of time—simply place items into your cases the way you normally do, and CaseFlow quietly learns where they belong. After a raid, one click (or Ctrl+K) neatly stacks loose stash items—or unloads loot directly from your Backpack, Rig, and Pockets—into the matching containers. Featu","requires":[]},{"id":3339,"name":"Sage's Playable Music Tapes","category":"Audio","teaser":"Mixtapes you can actually listen to in raid.","desc":"Playable Music Tapes Adds a mixtape player and 8 mixtapes to the game. Put a tape in, press play and listen to it while in-raid. Information The Mixtape Player A new item, the Mixtape player . Sold by Jaeger at Loyalty Level 1 for 25 000 RUB . You can also find it in drawers and PC blocks, but it’s rare. You get one for free in the mail when you make a new character, it already has a tape in it. Goes in your special ","requires":[]},{"id":3073,"name":"Open World Map","category":"Locations","teaser":"Bringing maps together","desc":"There’s no loot, no bots, no quests, it’s just an artpiece, don’t take it seriously. There’s no proper collision between some maps, use freecam to move around.","requires":[]},{"id":3009,"name":"Cobra's SPT Explorer","category":"Tools","teaser":"A read-only SPT database explorer and in-raid helper for mod developers and players.","desc":"Cobra’s SPT Explorer Cobra’s SPT Explorer is a read-only SPT database explorer and in-raid helper designed for both SPT mod developers and players . It provides a standalone Windows interface for searching and inspecting SPT data, along with in-game tools for supported quest objectives and extractions. Features Database Explorer Search and browse SPT item data Find 24-character Template IDs / hashes Copy Template IDs","requires":[]},{"id":3448,"name":"Hide Armor","category":"Clothing","teaser":"Hide Armor, Chest Rigs, Backpacks,...","desc":"A client-side BepInEx mod for E∗∗∗∗∗∗∗∗∗∗∗∗∗∗∗∗∗ (SPT) that visually hides equipped body armor, tactical chest rigs, and helmets while preserving 100% of armor protection, durability, and ballistics mechanics . Show off your tactical clothing, faction jackets, and shirts without bulky armor covering your character! Features Purely Visual : Disables mesh renderers on equipped armor. Armor stats, ballistics, plate inse","requires":[]},{"id":3529,"name":"Batteries Recharged","category":"Items","teaser":"Powered devices in Tushanka now run on real batteries.","desc":"🔋 Batteries Recharged Description Your gear needs power now. Night vision, thermals, flashlights, lasers, headsets and (optionally) red dots get a battery slot. The batteries drain while you use the device in raid. No power, no device. A dead thermal shows a black screen. A dead headset leaves you with muffled hearing. A dying flashlight fades and flickers at the worst moment. Bring spares, swap them fast, and charge","requires":[]},{"id":3490,"name":"Cyclic Rate Soundmatch","category":"Audio","teaser":"Suppressors and short barrels matter now","desc":"Introduction Hey guys, This mod is made with the intention of it being a dependency for other mods. It can work by itself, and includes values for all of the items in the base game that I felt should effect the cyclic rate of fully automatic weapons. What this mod actually does is adds a cyclic rate modifier to most base game items, and exposes a property for modders to be able to change the cyclic rate of weapons vi","requires":[]},{"id":3528,"name":"GOL","category":"Weapons","teaser":"Another .338 sniper rifle w/ custom skins","desc":"MULTIPLE SKIN CHOICES report any error or bugs, 7Bpencil is chad","requires":["WTT - CommonLib"]},{"id":3423,"name":"Grand Tushonka Auto 6","category":"Items","teaser":"disc not included","desc":"you survived in the norvinsk region for long enough to experience gta 6, congrats item can be found rarely in duffles and drawers install WTT - CommonLib drag and drop the zip contents into ur spt root folder","requires":["WTT - CommonLib"]},{"id":3473,"name":"AI Aim Dodge","category":"Bots","teaser":"Bring back the instinctive spider sense of BlackDiv and Weige. AI Aim Dodge adds reactive head turns, body leans, quick crouches, and fire-triggered evasion to supported AI—without","desc":"AI Aim Dodge I’ve always missed that instinctive “spider sense”—the kind that only BlackDiv and Weige truly had. It made their AI feel like they could sense danger before the bullet arrived. AI Aim Dodge is inspired by that feeling. It gives supported AI a reactive evasion layer so they can tilt their heads, lean away, and dip into quick crouches when under pressure, instead of simply standing still and taking the sh","requires":[]},{"id":3278,"name":"KartentuerHacken (Hack Keycard Doors)","category":"Locations","teaser":"Adds \"Hack\" to every keycard door; after the hack time the door opens as if you had the card.","desc":"Now part of Kaan’s QoL – this module is included there (your settings are migrated automatically). This stand-alone version is no longer updated. KartentuerHacken (hack keycard door) Every locked keycard door (Labs, Reserve, Kiba …) gets a “Hacken” (hack) entry in its menu. After the hacking time the door opens, exactly as with the right card. Settings: in game F12 → “Kartentuer hacken” (hack duration, distance, succ","requires":[]},{"id":3531,"name":"Hawks's Micro Draco Pistol","category":"Weapons","teaser":"The classic stock-less AK for those dope-dealin' gang-bangin' PMC's.","desc":"Chinese players only :如有问题请加QQ群：807149015 Added 2 new weapons Century Arms Micro Draco 7.62x39 assault rifle Century Arms Micro Draco 7.62x39 assault rifle (Gold) Shoot your enemies while feelin’ ruthless! Gold and… shiny. Beautifully polished, gold-plated custom parts!","requires":[]},{"id":3281,"name":"AlleAusgaenge (All Extracts)","category":"Locations","teaser":"Makes every extract on every map always available (100 % chance, merged entry points, open time windows). Trains excluded.","desc":"Now part of Kaan’s QoL – this module is included there (your settings are migrated automatically). This stand-alone version is no longer updated. AlleAusgaenge (all extracts) Makes every extract on every map always available: chance set to 100 %, entry points merged, time window open. Trains are excluded. How this mod was made (AI disclosure) This mod was programmed by Claude , an AI assistant made by Anthropic. Kaan","requires":[]},{"id":3361,"name":"World Mail Alerts - History & Money Graph -> 16 Translations","category":"UI","teaser":"Mail expiry alerts, flea market sales with price, a game-style history window with filters and a daily money graph. Standalone. 16 languages.","desc":"📬 World Mail Alerts 2.0 Mail alerts, sales history & daily money graph Never lose a mail with items again, and see at a glance what came in and what went out today. ✅ Standalone No other mod required. Works great alongside World Mail Countdown for a live countdown on every package. 🔔 Alerts Sound + the game’s own notification when a mail with items is about to expire, right from login (no need to open the messenger).","requires":[]},{"id":3449,"name":"Hoxton the British Gentleman","category":"Models","teaser":"Our beloved Payday 2 Character now walked into Tushonka with his iconic British accent and mask.","desc":"“I said it’s fxxxing Payday motherf-” Missed him? Jim Hoxworth, the incredible British man is now in Tushonka with his somehow-painted made-in-jail mask and his iconic British accent. I hope they have enough banks in Tushonka for him to rob. · Hoxton reborn mask , texture upscaled to 2k resolution · Hoxton’s face , texture upscaled to 2k resolution · Hoxton’s brown suit and pants ready to be unlocked at Ragman ’s, te","requires":[]},{"id":3478,"name":"Legacy Armor","category":"Equipment","teaser":"brings back all around protection for stomach/chest ,helmets, Zabralo protects whole arms hitbox","desc":"tired of getting shot with level 3 ammo through lvl 6 plate bc it covers 1% of hitbox lol? bring back old armor system, it works like this: plate carriers now cover whole stomach/chest ,if they have shoulder slot they also cover whole arms hitbox (gen4 ,Zabralo :> ) helmets provide all around protection to head ,no more head eyes without igolnik :D when hit only the highest durability&level plate takes damage ,so if ","requires":[]},{"id":3496,"name":"Shmees Survival Mod","category":"Overhauls","teaser":"One continuous single-player world: no raids, no stash, no flea market. Chop wood, build a Rust-style base, trade in person at eight camps, follow a 150-task story, and wake at you","desc":"Watch the showcase video (6 min, everything in the mod): Shmees Survival Mod turns single-player SPT into one continuous survival game. You are never in a raid: there is no timer and no extract, the game saves where you stand, and Continue Survival puts you back there. Build a wooden base Rust-style on Woods, Shoreline or Lighthouse: foundations and triangles, walls, doorways, doors, windows with shutters or bars, ha","requires":[]},{"id":3324,"name":"Add Side Plates","category":"Equipment","teaser":"Adds side plates to most vanilla armor that make somewhat sense via config, SHOULD be compatible with armor mods AFTER you add the relevant IDs to the config","desc":"Adds side plates to most vanilla armor via config, SHOULD be compatible with armor mods AFTER you add the relevant IDs to the config. Simple as, just add MongoIDs from or your games DB. MUST HAVE WTT common LIB 3.x~","requires":["WTT - CommonLib"]},{"id":3494,"name":"Container Affinities (CAF)","category":"UI","teaser":"Now you can assign filters to stash cases and auto-route loot into them with a modifier+RightClick.","desc":"CAF is a stash QOL mod that lets you create filters (affinities) used to route hotkey-clicked items into matching containers. For each container in the stash you can set one or more item groups, as well as specific items, to be filtered into that container through a neat interface (item names use localized names). To try moving an item into the first valid container, Ctrl (default) + Right Click it. Play YouTube vide","requires":[]},{"id":3280,"name":"TuerAbschliessen (Lock Doors)","category":"Locations","teaser":"Adds \"Lock\" to the door menu, so unlocked doors can be locked again.","desc":"Now part of Kaan’s QoL – this module is included there (your settings are migrated automatically). This stand-alone version is no longer updated. TuerAbschliessen (lock door) Adds the entry “Abschliessen” (lock) to the door menu. A door that you unlocked with the key and then closed again can be locked once more. u know this running away or try to hide. going in an locked door. closing it. the bots just bust trough …","requires":[]},{"id":3420,"name":"Perun","category":"Other","teaser":"ARMAs ZEUS but in Tushonka. Spawn bots, spawn groups, take control of any bot on map.","desc":"Description Ever wanted to spice up your dead raid with friends? Ever looked at ARMAs ZEUS and thought “damn, that would be cool in Tushonka”? Ever wanted to just play around with random loadouts without need to go back to menu? Ever wanted to create battle between pmcs, scavs and what gives just to see how it unfolds? Ever wanted to see what Tushonka would be as a (very primitive) RTS? We got you covered. Perun is a","requires":["BigBrain"]},{"id":2896,"name":"Shelf Whitelist Editor","category":"Other","teaser":"Edit the whitelist of the Hall of Fame shelves.","desc":"Run the mod once to generate the config, then you can edit to your heart’s content. This mod allows you to add item ids to the Hall of Fame shelves’ whitelists so you can display more than just what B∗∗ says you can.","requires":[]},{"id":3282,"name":"BalsamDauer (Golden Star Balm Duration)","category":"Items","teaser":"Golden Star Balm lasts 15 minutes instead of ~6 (configurable in balsam.json).","desc":"Now part of Kaan’s QoL – this module is included there (your settings are migrated automatically). This stand-alone version is no longer updated. BalsamDauer (balm duration) On server start, sets the effect duration of the Golden Star Balm (Goldstern-Balsam) to a configurable value (default: 15 min). By default the balm lasts 350 s against pain and 400 s against radiation. Both are raised to the configured duration. ","requires":[]},{"id":3325,"name":"Binocular ADS","category":"Other","teaser":"2 transparent weapon image on ADS to simulate both eyes open while aiming","desc":"Simulates aiming with both eyes open, with 2 images stacked on top of each other with transparency so you can somewhat see what’s going on behind the weapon body. This mod has been in the making for 5 months and wasn’t originally intended for release, but it’s becoming a larger mod than I anticipated, so here it is. Releasing it also gets me more data to improve the mod. DISCLAIMER This mod was made with AI assistanc","requires":[]},{"id":3527,"name":"In-Raid Repair","category":"Equipment","teaser":"Repair armor, helmets, plate carriers and weapons anywhere in raid - free, with roubles, or with a repair kit. 局内右键随时维修：免费 / 卢布 / 维修套件三种模式。","desc":"In-Raid Repair lets you repair your gear anywhere and anytime - no need to wait until the raid is over. Right-click a repairable item in your inventory and pick Repair . Three modes: Free - no cost, no max-durability loss. Roubles - pay per point of durability restored (rate configurable; 0 = free). Repair kit - consumes resources from a repair kit in your pockets / special slots, 1 resource per 1 durability; repairs","requires":[]},{"id":3436,"name":"Custom Soundtrack","category":"Audio","teaser":"Ambient music in raid, Combat music on contact, Personal player with GUI for custom music, Custom Menu Sounds, Hideout Radio customization, Custom volumes for Footsteps, Rummaging,","desc":"Features Ambient Music Customize your ambient music track whilst in game. Adjust volumes, fades in and out when switching between combat music and your personal music. Full adjust fade timers, volumes, tracks, randomization etc. Hideout Radio Added interactions to Hideout Radios (Living Space and Gym), both are synchronized. Turn on/off Next/Previous track. Adjust attenuation, or make the music play throughout the en","requires":[]},{"id":3510,"name":"Shwng's Auto Stances","category":"Scripting","teaser":"No More Hotkeys","desc":"Overview Not a single hotkey was pressed in the making of this video :) Play YouTube video Detailed information is in the Github source code page. If you like my work, you can Buy Me A Coffee AI This mod was made by AI. INCOMPATIBILITIES Incompatible with any mod that changes; First person view camera First person view hands animations First person view field of view (FOV) ISSUES & SUGGESTIONS If you have any issues ","requires":[]},{"id":3371,"name":"Killionaire","category":"UI","teaser":"Adds Halo 3 badges and multiplayer announcer to your flashy kills.","desc":"Preview Play YouTube video Gameplay Medals Every NPC kill counts, scavs included. Sprees and counters reset at the start of each raid. Every medal plays the medal sound effect; the Halo and Unreal columns say whether that announcer also calls it out (choose the announcer with VoicePack in F12). Multi-kills Each kill must land within 8 seconds of the one before (adjustable with MultiKillWindow in F12). The Unreal anno","requires":[]},{"id":3383,"name":"Tushonka Horsey","category":"Overhauls","teaser":"Spawn horse, ride around on the horse , kill people on the horse.","desc":"1.0.0 This is a joke mod. You get a horse in T∗∗∗∗∗ and ride it into a firefight. It’s funny as hell, and it isn’t going to get updates. What’s here is what you get. Needs SPT 4.1.x. Unzip into your SPT folder. With Fika, every player (and any headless host) installs the same version. Call your horse into a raid with Shift+H and get on with H . What’s in it A saddled horse to ride. W trots, W + Sprint gallops, S back","requires":[]},{"id":3404,"name":"Focus!","category":"Other","teaser":"Focus mechanic from Insurgency Sandstorm ported to T∗∗∗∗∗.","desc":"Sandstorm Focus Insurgency: Sandstorm style focus for E∗∗∗∗∗∗∗∗∗∗∗∗∗∗∗∗∗ (SPT 4.1): aim, hold breath (Shift) and the view pushes in a little, with Sandstorm’s breathing. On magnified scopes it also clears the dark edge haze and grows the reticle. Features Focus zoom while aiming and holding breath, with Sandstorm’s inhale / exhale / out-of-breath gasp (five voice options) or simple breath sounds. Three cost models: S","requires":[]},{"id":3488,"name":"Quick Melee","category":"Weapons","teaser":"Lets you hit things with your gun!","desc":"Ever wanted to get through a glass pane real quick and don’t want to waste a bullet or pull out a melee weapon? Now you can! In game, there is an option to do a quick melee attack, but it involves pulling our your melee weapon, slashing once and then putting it away, and it’s kinda clunky and crap. This mod aims to make it a bit more seamless by not requiring you draw your melee weapon at all. Change the above option","requires":[]},{"id":3329,"name":"KingWatch","category":"Equipment","teaser":"Add a tactical watch to your SPT 4.1.6 loadout","desc":"KingWatch A tactical watch to wear during raids, for SPT. Version: 1.0.0 Compatibility: SPT 4.1.6 Requirements SPT 4.1.6 WTT - CommonLib WTT - Content Backport Both WTT mods must be installed—on both the server and the client. Close the game and the SPT server. Download the ZIP file from the Releases section of this repository. Extract the archive. Restart the server, then launch the game. Contents BepInEx/plugins/Mo","requires":["WTT - CommonLib","WTT - Content Backport"]},{"id":3431,"name":"StanceWheelPlus","category":"UI","teaser":"Extends Stance Overhaul's key+scroll to step through all stances and shows the current stance in the bottom-right HUD (EN/JA/RU/ES/ZH).","desc":"An addon for Fontaine’s Stance Overhaul ( com.fontaine.spt-stance-overhaul ) that replaces the 2-way key + scroll toggle (High/Low Ready) with stepping through a configurable stance list, and displays the current stance in the bottom-right HUD ( AmmoCountPanel , same as ammo check). Features Step Wheel : Scroll up/down while holding your Stance Overhaul modifier key to step through stances in order (default: PatrolSt","requires":["SPT Stance Overhaul"]},{"id":3310,"name":"World Mail Countdown -> 16 Translations","category":"UI","teaser":"Never lose your gear in the mail again: a live, color-coded countdown on every package. 8 color tiers, 20 themes, F12 menu, 16 languages. Pairs well with World Mail Alerts.","desc":"⏳ World Mail Countdown Never lose your gear in the mail again. A live, color-coded countdown on every mail with items: refunds, insurance returns, quest rewards, trader packages, flea market payments… ✨ Features ⏱️ Live countdown next to every message with attachments, colored by time left. 🎨 8 color tiers : for each one, the time left it starts at, any color, rainbow and/or blinking. 🌈 20 color themes (Traffic light","requires":[]},{"id":3547,"name":"Yet Another Optimization Nobody Asked For","category":"Other","teaser":"yet another nothing burger of a performance mod","desc":"Yet Another Optimization Nobody Asked For Fika.Headless turns the garbage collector off while a raid is running. On a long raid the managed heap grows by about 550 MB per minute. On Streets my headless passed 16 GB of private memory after 40 minutes. Nothing is leaking in the usual sense, the memory just never gets collected until the raid ends. What it does headless In-raid GC: one full garbage collection every 60 s","requires":[]},{"id":3497,"name":"Maxwell Cat","category":"Hideout","teaser":"Adds Maxwell the cat to your hideout shooting range.","desc":"Features New quest: “Nine Lives” , from Therapist Requires level 20 Reward: 38,000 EXP, +0.08 Therapist standing and Maxwell Maxwell in your hideout , on the shooting range bench Shows up once the quest is done and the shooting range is built Moves to a new spot on the bench as you upgrade the range Not an item: you can’t lose, sell or move him Pet him: look at him and press the interaction key. He tips from side to ","requires":[]},{"id":3276,"name":"Beutetresor (Loot Safe)","category":"Items","teaser":"During a raid, automatically moves dog tags and keys into your secure container, including keys added by other mods.","desc":"Beutetresor (loot safe) During the raid, automatically moves dog tags and keys into the secure container as soon as they show up in the backpack, vest or pockets. How this mod was made (AI disclosure) This mod was programmed by Claude , an AI assistant made by Anthropic. Kaan was the tester : Kaan has no programming background, played with the mod on SPT 4.1.6, reported what went wrong, and Claude fixed it. No human ","requires":[]},{"id":3501,"name":"FleshEater - Devour Corpses to Survive [SPT 4.1.x]","category":"Other","teaser":"Hold F to devour corpses for energy and hydration. Brutal, satisfying, and deeply hardcore.","desc":"⚠️ WARNING: 18+ Graphic Content. This mod contains graphic violence, blood effects, and cannibalism mechanics. Ever got one-tapped by a camping Scav, only to have their corpse staring back at you? Now, instead of just looting their gun, you can eat them. This mod adds a new interaction prompt: “Devour (Hold)” to corpses. Hold the interact key (default: F) for 6 seconds, and the body is gone—bursting into a pool of bl","requires":[]},{"id":3328,"name":"RaccoonCam","category":"Scripting","teaser":"A cinematic bundle featuring realistic bodycam and helmetcam","desc":"Background I’ve always wanted to be able to have both body-worn and helmet-worn capabilities for cinematic purposes. A mod that did something similar existed but disappeared a long time ago. I finally caved in recently and decided to write a mod that provides those two things. Note: this mod is not affiliated with the similar mod called BodyCamera Thanks to Terkoiz for his Freecam mod as I got a lot of inspo from it!","requires":[]},{"id":3421,"name":"Armor Durability Multiplier","category":"Equipment","teaser":"Change durability of each armor material","desc":"Description Armor Durability Multiplier is a simple and lightweight mod that lets you adjust the durability of every armor material in the game using a config file. Download the archive. Extract the contents directly into your root SPT game folder (where EscapeFromTarkov.exe is located). Configs Configure the multipliers inside the mod’s config.json file. Each armor material present in the game can be adjusted indivi","requires":[]},{"id":3458,"name":"Fast Bot Loadouts","category":"Bots","teaser":"A lightweight F10 menu to change weapons and armor for Scavs, PMCs, and bosses right before a raid. Pick the gear and save.","desc":"Change weapons and armor for every AI group from one lightweight pre-raid menu. Press F10 , pick the gear for Scavs, PMCs, and bosses, and save. For a shotgun raid, choose Shotguns and an armor class for all three groups. What you can set Pick a weapon category or a specific model. Search by English or Russian item names. Pick an armor class or a specific vest or armored rig. The front plate determines the class on m","requires":[]},{"id":3386,"name":"Shoreline Hay Field","category":"Locations","teaser":"Adds wheat and hay to the field near smugglers camp on Shoreline.","desc":"adds wheat and hay to the field near smugglers camp on Shoreline. yup. now that theres a horse i thought might as well throw this together. idk how to code so claude did it, it works. can easily enable or disable mid raid, with a small lag spike while it rebuilds. didnt notice any fps impact, i probably wont update this unless theres some gamebreaking bug. should work out of the box. enjoy frolicking!","requires":[]},{"id":3208,"name":"Hardcore Progression","category":"Quests","teaser":"Quest recovery barters unlocked through PMC raids, with persistent progress and English/Russian counters. Standalone; optional HardcoreRules and Barterizer support.","desc":"Hardcore Progression adds 178 recovery barters for selected quest keys and weapon parts in SPT 4.1.6. Keys are available at Therapist, and weapon parts at Mechanic. Accept a supported quest and complete six PMC raids while it remains active to unlock its barters. Each purchase gives one non-FIR item. To buy from the same offer again, complete six more raids after the purchase. Other offers have their own repeat waits","requires":[]},{"id":2940,"name":"Easy Slot Filters","category":"Tools","teaser":"Push things to an item's slot filters using a simple JSON file.","desc":"Easy Slot Filter Push an item ID to another item’s slots’ filters. Less easy, more simple - as long as you can both read the example and understand how to edit JSON files. You can find a crash-course on JSON here , and a JSON linter (validator) here . Example { \"Filters\": { // Set this to the item you want to modify slots for \"5580223e4bdc2d1c128b457f\": { // Format is \"itemToAdd\": \"slotName\" \"64748d02d1c009260702b526","requires":[]},{"id":3533,"name":"Satellite Infil","category":"Tools","teaser":"Satellite Infil is a client-sided BepInEx plugin that allows the player to pick a specific spawn point in Tushonka. Right after you pick a map, you then choose a spawn point on tha","desc":"Satellite Infil Satellite Infil is a client-sided BepInEx plugin that allows the player to pick a specific spawn point in Tushonka. Right after you pick a map, you then choose a spawn point on that location’s Satellite map. Behaviour Shows the Satellite scan for the selected map, including alternative versions (backports, classics) when one is selected, working out of the box with MapVariants by LennoxP90 as an optio","requires":["Satellite"]},{"id":3403,"name":"Lucky Scav Boombox","category":"Items","teaser":"A rare boombox for SPT 4.1 that you can put down in a raid to play your own music — and scavs nearby turn friendly and come over to dance.","desc":"Lucky Scav Boombox A rare boombox for SPT 4.1 that you can put down in a raid to play your own music — and scavs nearby turn friendly and come over to dance. Features A rare loot item (dead scavs, duffle bags, wooden crates, about once per 100 raids), also in Fence’s stock now and then and sold by Mechanic. In raid: right-click → DEPLOY puts it down at your feet; it plays the MP3 / OGG / WAV files from your music fol","requires":[]},{"id":3393,"name":"Ammo Graph","category":"Tools","teaser":"Compare ammunition loaded by the SPT Server, with interactive graphs and ballistic simulations.","desc":"AmmoGraph AmmoGraph is a complete rework of my original SPTRealismAmmoGraph . including modded ammunition, through interactive graphs and tables. Description Features Interactive ammunition comparison Modded ammunition support Customizable graphs and tables Shots to Kill statistics Multiple languages and themes Build custom magazines and simulate their performance against armor. Table View Simulation Settings Require","requires":[]},{"id":3504,"name":"Hawks's AKM Case Hardened","category":"Weapons","teaser":"Find your blue gem in Tushonka. Wait is that a 661?","desc":"Adds the infamous AK Case Hardened skin into Tushonka!! The blue part ACTUALLY DIFFERS with the pattern of your gun!!! Every single part , the dust cover, the magazine, the gun itself all have a unique pattern! Find and build your ultra blue gem ! Basically a skinned version of AKM, but … much cooler eh?","requires":["WTT - CommonLib"]},{"id":3297,"name":"Newspaper","category":"UI","teaser":"Get your death featured on a news paper","desc":"Brings my summer car newspaper to SPT CHECK THE URL You can change the newspaper by replacing the newspaper.png make sure to leave room for the pictures and the text You can also change the death song and the newspaper exit sound","requires":[]},{"id":3271,"name":"AllesAnnehmen (Accept All)","category":"UI","teaser":"Collects all trader attachments from the messenger straight into your stash in one go; stops cleanly when the stash is full.","desc":"Now part of Kaan’s QoL – this module is included there (your settings are migrated automatically). This stand-alone version is no longer updated. AllesAnnehmen (accept all) — SPT 4.1.6 Collects all attachments from all traders at once from the messenger window and puts them directly into the stash . No hand-over window, no dragging with the mouse, no clicking through trader after trader. How this mod was made (AI dis","requires":[]},{"id":3515,"name":"Tushonka Combat Music","category":"Audio","teaser":"Dynamic combat music: loud in a fight, muffled while they hunt you.","desc":"First release! 🎵 Preview: Dynamic combat music.🎵 Music kicks in when enemies see you, shoot at you or hit you Goes quiet and muffled when you hide while enemies are still looking for you Fades out when they lose you Shuffled playlist from your own tracks, no stutter on track start Ctrl+M to test the states, debug info in F12 Extract the archive into your game folder (the one with EscapeFromTarkov.exe ), then put your","requires":[]},{"id":3460,"name":"[V_OS] ECU - Expanded Crafting UI","category":"UI","teaser":"[V_OS] ECU - Expanded Crafting UI automatically wraps crafting ingredients and tools into centered rows of up to seven tiles, preventing UI clipping while preserving the original v","desc":"[V_OS] ECU - Expanded Crafting UI More ingredients in recipe WITH readable crafting menu. ECU automatically expands the crafting interface when a recipe has more than seven ingredient or tool tiles. Ingredients wrap into additional rows, so larger custom recipes no longer have to squeeze into a single line. Up to 7 tiles per row : 8 becomes 7+1 , 9 becomes 7+2 , 15 becomes 7+7+1 . Incomplete rows are centred automati","requires":[]},{"id":3507,"name":"Catalogue","category":"Overhauls","teaser":"A seamlessly integrated gear spawner with unlock-based progression.","desc":"Obtained gear and attachments are unlocked permanently , whether extracted with or bought from a trader. Seamlessly spawn and equip any unlocked items in the stash quick equip selector, modding, build and preset views. … or go F12 > Catalogue > Debug > Unlock all eligible gear and play Battlefield 2015: T∗∗∗∗∗ . A note on balance: I prefer the customization and gunplay elements of the game. This is an attempt to stre","requires":[]},{"id":2959,"name":"Copy Config","category":"Tools","teaser":"This SCRIPT will copy ONLY config and preset files while retaining folder structure into a new directory","desc":"THIS IS NOT A MOD. THIS IS A PYTHON SCRIPT If this is not allowed I apologize. This should work on ANY SPT version that uses .json/.jsonc config files and presets Overview This will quickly copy all the config and preset .json/.jsonc files into 1 directory for you to do with as you please while retaining folder structure as it is on your drive. This script should never ever delete any configs that aren’t made from th","requires":[]},{"id":3517,"name":"Bullets Hurt","category":"Weapons","teaser":"Bullets should hurt. Ammo, armor, and bot health modifier","desc":"Inspired by waldfee’s Fair Bot Health, Bullets Hurt adds full control over ammo, armor, and bot health. Features: Bot health: By default, bots get your limb HP and never more than they originally had. You can also scale each bot’s own HP, set multipliers per body part or per bot type, or exclude certain bots, like bosses. Ammo tuning: Damage, penetration, armor damage, fragmentation and bleed chance, set globally or ","requires":[]},{"id":3535,"name":"Door Interrupt","category":"Other","teaser":"Interact with doors at any point during their animation.","desc":"Press the interact key again while a door is still opening or closing and the swing reverses immediately instead of being ignored until the animation ends. Works on Door and SlidingDoor (including normal hinged doors). Reverses from the door’s current angle, so there is no snap back to the start. Only normal open/close swings are reversed. Lock, unlock and breach animations are left exactly as vanilla. Purely client-","requires":[]},{"id":3398,"name":"Ballistics","category":"Tools","teaser":"A read-only ballistics and explosion visualiser for SPT: bullet trajectories, penetration, damage falloff, blast ranges, throw arc.","desc":"Why this exists. I ran into a video where bullet trajectories and blast radii were being drawn inside SPT. I assumed it was some built-in debug tool, went looking for it, and never found it — so I wrote my own version and extended it a little past what the video showed. That is the whole story: no roadmap, no grand plan, just “I want to see this, so I’ll build it”. What it shows Trajectories drawn along the path the ","requires":[]},{"id":3521,"name":"Clean Health Condition","category":"UI","teaser":"Customize the raid health silhouette with five presets, adjustable fill, a separate arm fill control, and live shadow settings.","desc":"Clean Health Condition Customize the raid health silhouette. Change settings during the current raid through F12. Screenshots Features Five presets: StockEFT, Photo1, Photo2, Photo3 and Clean. Adjustable healthy fill opacity. Separate fill control for the arm on the left side of the screen. Independent shadow opacity and spread. Higher-resolution silhouette layers. Original injury colors remain visible. Close the gam","requires":[]},{"id":3275,"name":"AutoLaufen (Auto Run)","category":"Other","teaser":"Double-tap W to keep running forward — even while the inventory is open. Keys configurable in F12.","desc":"Now part of Kaan’s QoL – this module is included there (your settings are migrated automatically). This stand-alone version is no longer updated. AutoLaufen (auto run) Tap W twice quickly — and the player character keeps running forward, as if W were held down. Press W (or A, S, D, Space) once — and it stops immediately. was made to got high in sneaking. walking 300m by holding 2 was way to hard :D Mouse, looking aro","requires":[]},{"id":3538,"name":"Training Day -> 16 Translations","category":"Hideout","teaser":"Turns your hideout shooting range into a full training ground: daily challenges, medals, ranks, real item rewards, cardboard targets with real bullet holes, night mode, 16 language","desc":"Training Day Training Day turns the shooting range of your SPT hideout into a full training ground: daily challenges, medals, ranks, rewards sent by message, custom cardboard targets with real bullet holes, a night mode, a 7‑day streak safe and much more. Version 1.1.24 · SPT 4.1.6 · Client (BepInEx) + server mod · 16 languages ⚠️ Separate mod: read this if you used the old Hideout Posters beta Training Day started a","requires":[]},{"id":3270,"name":"Windstille (Calm Wind)","category":"Audio","teaser":"Makes calm wind actually silent — the game otherwise keeps the wind loop at 20 % even at wind strength 0.","desc":"Now part of Kaan’s QoL – this module is included there (your settings are migrated automatically). This stand-alone version is no longer updated. Windstille (wind calm) Makes calm wind in E∗∗ actually silent. How this mod was made (AI disclosure) This mod was programmed by Claude , an AI assistant made by Anthropic. Kaan was the tester : Kaan has no programming background, played with the mod on SPT 4.1.6, reported w","requires":[]},{"id":3283,"name":"DeutscheTexte (German Item & Quest Texts)","category":"Locales","teaser":"Über 14.700 deutsche Texte für Gegenstände, Aufgaben, Aufgabenziele und die Storyline-Gespräche (VisitAPI) – gegen die Originale gegengelesen. Komische Sätze bitte melden!","desc":"DeutscheTexte (deutsche Texte für SPT) English: German translations for items, quests, objectives and the Storyline Backport dialogues in SPT 4.1.6. Only useful if you play with the German game language. Bringt 14.776 deutsche Texte ins Spiel: 9.143 für Gegenstände und Aufgaben, seit 1.1.0 3.114 Gesprächszeilen des Storyline Backports (VisitAPI) und seit 1.2.0 2.519 Texte, die in einem gemoddeten SPT 4.1.6 noch engli","requires":[]},{"id":3293,"name":"OnlyFence","category":"UI","teaser":"Keep Fence. Hide the rest.","desc":"ONLY FENCE Keep Fence. Hide the rest. A small client-side mod that lets you decide which traders appear in the E∗∗∗∗∗∗∗∗∗∗∗∗∗∗∗∗∗ trading screen. Hide the original traders, traders added by mods, or both. Fence stays visible. For SPT 4.1.6 . Client only. What it does Fence stays. The trader list is filtered without removing Fence, even when both hiding options are enabled. Hide the originals. Turn off the standard E∗","requires":[]},{"id":3233,"name":"Botmon Trend","category":"UI","teaser":"Trends and Bearing arrows on the stock BOTMON overlay","desc":"Botmon Trend A client-side mod for SP Tushonka 4.1.6 (BepInEx). It reworks the stock botmon overlay: whole meters measured from your player , a distance trend arrow, yellow brackets around nearby bots, an eight-direction arrow showing where each bot is moving relative to where you look, and the whole list sorted nearest-first — the most dangerous bots on top. Stock: Zone = 3 > [42.13m] [assault] [Savage] [normal] Kab","requires":[]},{"id":3543,"name":"Live Gear Preview","category":"Equipment","teaser":"Replaces the static PMC silhouette on the Gear screen with an interactive, real-time 3D character model.","desc":"Live Gear Preview Replaces the static character_pmc silhouette behind the left equipment slots on the GEAR tab with the live, interactive 3D character model from the OVERALL screen for SPT 4.1.6 . Features Full Scope Support : Works on the GEAR tab in the main menu / stash / hideout, in-raid inventory, and post-raid Scav loot transfer — without affecting looted enemy corpse panels ( ComplexStashPanel ). Auto-Hide Van","requires":[]},{"id":3534,"name":"Snowing Be Gone","category":"Other","teaser":"Snowing Be Gone is a client-sided BepInEx plugin that turns off falling snow flakes in Tushonka. That includes the flakes that keep falling under a clear blue sky. Ground snow stay","desc":"Snowing Be Gone Snowing Be Gone is a client-sided BepInEx plugin that turns off falling snow flakes in SPT. That includes the flakes that keep falling under a clear blue sky. Ground snow stays. Behaviour Stops the falling snow flake effect. Leaves ground snow (white terrain) alone. Toggled from F12, under Snowing Be Gone → Remove snow particles . The toggle applies on the next raid. Compatibility Probably won’t work ","requires":[]},{"id":3536,"name":"No Sensitivity Debuff","category":"Other","teaser":"No more sensitivity slowdown when sprinting or because of armor.","desc":"Removes the annoying sensitivity slowdown when sprinting and when overweight and when too much armor and so on. Config to choose settings you might wanna keep. Its compatible with the custom fov settings in Fontaine’s FOV Fix Download the zip. Extract the Zip into your main SPT folder (the one with the EXE) Profit. Let me know if there is any issues or incompatibilities you find!","requires":[]},{"id":3524,"name":"Hide Equipment Silhouette","category":"UI","teaser":"Hide the large soldier background behind equipment slots. Seven independent F12 switches with live updates.","desc":"Hide Equipment Silhouette Hide the large soldier-with-rifle background behind equipment slots. Screenshots Features Seven independent F12 visibility switches. Separate controls for raid inventory, character inventory, equipment presets, player inspection, hideout mannequins, insurance and other screens. Settings apply live, including on an already open screen. Uncheck a switch to restore the original background. All ","requires":[]},{"id":3495,"name":"Live Trader Assorts","category":"Traders","teaser":"A mod that replicates a new, harsher economy.","desc":"1.3 Trader Assorts — a server mod for SPT 4.1.6 Brings trader prices and purchase availability in SPT 4.1.6 in line with the live state of version 1.3 (data source: tarkov.dev dump, regular/PvP). No SPT_Data files are modified: the mod edits assorts in memory after the database has loaded. What changes Exact live prices for 2421 offers from eight traders: Prapor, Therapist, Skier, Peacekeeper, Mechanic, Ragman, Jaege","requires":[]},{"id":3530,"name":"Tushonka BuyBack System","category":"Other","teaser":"💰 Tushonka Buyback: died in raid? Pay roubles, press B and get back up on the spot.","desc":"Tushonka Buyback Buyback, the MOBA way. 💰 You just got headshot in a raid full of loot. Normally that’s it. Now the world slows down, the screen goes gray, and you get a few seconds to pay roubles from your pockets and get back up on the spot . Preview: ✨ How it works You die. Time slows down and the BUYBACK window shows the price, how many roubles you carry and a countdown (5 seconds). Press B. The roubles are taken","requires":[]},{"id":3546,"name":"Telemetry","category":"Other","teaser":"One-key last 60 seconds Shadowplay-style bug reports for players, and real-time debugging, microsecond profiling, and automated A/B benchmarks for modders and AI agents.","desc":"SPT-Telemetry SPT-Telemetry is a client plugin ( ODT-Telemetry.dll ) and optional host CLI ( telem.ps1 ) built for two everyday jobs: For end players : A complete, one-key ( F10 ) last 60 seconds Shadowplay-style bug-reporting solution that bundles everything mod authors need into a single .zip file, using safe default settings that can stay installed and run 24/7. Just download the release. For modders and developer","requires":[]},{"id":3540,"name":"Pinned Secure Container","category":"Equipment","teaser":"Pins your Secure Container to the bottom of the GEAR screen until you scroll down to it.","desc":"Pinned Secure Container A client-side BepInEx mod for Escape from Tushonka SPT 4.1.6 that keeps your Secure Container ( SecuredContainer ) pinned to the bottom of the GEAR containers viewport while scrolling, and seamlessly returns it to its original layout position once you scroll down far enough to see the slot in full. Features Seamless Snap-Back (Option A) : Keeps an equal-height placeholder in the original layou","requires":[]},{"id":3429,"name":"SENTINEL LINK","category":"Tools","teaser":"Integrate cross-server friends, private chats, and three public channels into the game's original friend list and chat window; a single Hub hub that works for solo players too, wit","desc":"This isn’t online teaming up SENTINEL LINK adds a layer of ‘social’ to SPT 4.1.6: friend lists, private chats, world channels—all built into the game’s original message interface—no second UI, no new buttons to remember. You can play alone, or chat with people from other servers, add friends, and post listings (starting from P3). No Fika needed. Friends List There are three extra channels: ‘World / Trade / Looking fo","requires":[]},{"id":3479,"name":"Tactical Turn","category":"Scripting","teaser":"This enables you to you know .... turn tactically. 180deg snap turn power unlocked.","desc":"TacticalTurn A lightweight, client-side BepInEx mod for Single Player T∗∗∗∗∗ (SPT) that adds a smooth, configurable 180-degree tactical turn keybind (left and right). Features Directional 180° Turns: Separate keybinds for turning 180° clockwise (Right) or counter-clockwise (Left). Smooth & Responsive Feel: Uses a smooth ease-in/ease-out curve ( SmoothStep ) with adjustable turn duration (from instant snap 0.0s up to ","requires":[]},{"id":3347,"name":"WAW Marine Raider Announcer","category":"Audio","teaser":"Adds the Marine Raider announcer from Call Of Duty WAW.","desc":"Announcer will play in these following situations. Raid success, Raid infill, Raid failure (or death) Some of these have variants. Play YouTube video Credit to Treyarch and Activision for the voicelines.","requires":[]},{"id":3474,"name":"Stash Insure All (SIA)","category":"UI","teaser":"Now you can insure all items right from stash tab and exclude items in Special Slots and Pouch to be insured","desc":"SIA is a QoL mod that lets you insure everything you’re wearing from the Stash screen. Handy with Fika when you want to hit Join raid right away that skips the insurance page. It can also keep items in your secure container and special slots out of Insure All. That applies both in the normal raid-prep UI and from the Stash tab. To insure from Stash, use the shield button next to Sort stash : Useful F12 options Toggle","requires":[]},{"id":3164,"name":"ModThatClosesTheGameWhenItOpens","category":"Other","teaser":"Maybe consider not installing this mod","desc":"Features Closes it as soon as it opens Drop it in BepInEx/plugins. Then think about what you just did. Highly recommended. Is it compatible with Fika? It closes the game for everyone who has it installed.","requires":[]},{"id":3509,"name":"Tushonka-Jumpscare","category":"Other","teaser":"Random jumpscares in raids. You never know when it's coming.","desc":"Tushonka Jumpscare You’re sitting in the bushes on Customs, listening for footsteps… and then a screaming face fills your entire screen . 😱 This mod throws a jumpscare at a random moment of a random raid . You never know when, or if, it’s coming. Even the author jumped out of his chair while testing it. ⚠️ Warning: loud screams, screen shake and red flashing. If you have epilepsy, heart problems or just hate loud noi","requires":[]},{"id":3537,"name":"ahav4ik-ValVss","category":"Weapons","teaser":"Separate AS VAL and VSS overheating and malfunction controls, with English and Russian settings.","desc":"VAL & VSS — v0.2.2 SPT 4.1.6 | Client-side mod | English & Russian Independent overheating and malfunction controls for the AS VAL and VSS Vintorez. Customize each weapon separately, disable overheating or keep realistic barrel heating and glow without weapon malfunctions. Features Independent settings for the AS VAL and VSS Vintorez. Disable overheating and all new malfunctions. Disable malfunctions while preserving","requires":[]},{"id":3539,"name":"Full Cost Insurance","category":"Other","teaser":"SPT insurance fix.","desc":"Full-Cost Insurance — a server mod for SPT 4.1.6 Fixes two insurance price discrepancies: soft armor and helmet inserts and the charisma discount . How insurance works in the client: every insurable item is a separate entry with its own price (weapon attachments, magazines, armor plates, etc. are sent by the client individually, and vanilla SPT prices them correctly). The only exception is soft inserts ( soft_armor_f","requires":[]},{"id":3277,"name":"Blickrichtung (Turn to Look Direction)","category":"Other","teaser":"When you release the free-look key, your body turns to where you were looking instead of the head snapping back.","desc":"Now part of Kaan’s QoL – this module is included there (your settings are migrated automatically). This stand-alone version is no longer updated. Blickrichtung (look direction) (SPT 4.1.6) While the look-around key is held (middle mouse button by default), only the head turns. On release the head normally snaps back to the front. This plugin reverses that: on release the body turns to the look direction , and the cam","requires":[]},{"id":3549,"name":"K-3PS-C","category":"Other","teaser":"This mod will deliver you a completely different experience, and you may not like it. And It's made by AI","desc":"Justachae‘s 3rd-Person Skeleton and Camera [K-3PS-C] 尤斯塔 · K 的第三人称骨架与镜头【K-3PS-C】 简介 这个模组的宗旨其实非常简单：将镜头的位置放到两个眼睛之间，并且让镜头跟随头部摆动，达到增强沉浸感的目的。之所以叫做“第三人称骨架”，是因为这个模组默认将角色的动画完全替换成第三人称动画，它与第一人称动画的最重要的体感上的区别就是：玩家能够真实的感受到呼吸时身体的晃动，以及进行包括但不限于换弹、切枪、治疗、进食等动作时角色头部做出的摆动。 夜视仪模块也是这个模组的一个特色，由于镜头被放置到两眼之间，玩家如果启用夜视仪，镜头会被夜视仪的模型完全挡住视野，于是我索性直接将夜视仪的模型做成像其他瞄具那样可以透过目镜成像的物品。 镜头与动作 镜头的原理与内耳前庭： 镜头默认位置放到角色的两个眼睛之间； 镜头完全以头部的摆动为参考而摆动，但摆动幅度受到前庭平衡模块的约束。当前","requires":[]},{"id":3550,"name":"Panacea","category":"Tools","teaser":"Panacea is a medical-item editor for SPT. It lists every medkit, bandage, splint, drug, and injector already loaded on your server, vanilla and modded, and lets you change how each","desc":"Overview Your medical items should do what you tell it to. Panacea is a medical-item editor for SPT. It lists every medkit, bandage, splint, drug, and injector already loaded on your server, vanilla and modded, and lets you change how each one works. Nothing is rewritten until you turn an item on and save. You must restart the server for the changes to apply! About Panacea Open Panacea from the server web UI, or go t","requires":[]},{"id":3551,"name":"Gun Pocket","category":"Equipment","teaser":"Who said you can't put guns in your pockets? A hotkey usable extra weapon slot that can swap to your target slot of choice.","desc":"GunPocket Adds a dedicated Gun Pocket weapon slot to your PMC’s Pockets ( GEAR and HEALTH tabs) with instant single-key weapon swapping and an optional 3×2 extra pocket grid. Features Dedicated Gun Pocket Slot: Stores any primary weapon or sidearm right above your Pockets, complete with native durability bar, weapon mastery badge, and full-size ammo counter. One-Key Weapon Swap ( Mouse4 by default): Instantly swaps t","requires":[]}]
+
+请直接输出 JSON，不要写其他内容。

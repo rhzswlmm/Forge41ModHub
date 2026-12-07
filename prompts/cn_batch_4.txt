@@ -1,0 +1,422 @@
+你在整理 SPT（单机版逃离塔科夫）mod 列表。为下面每个 mod 写一个中文名和一句中文说明。
+
+要求：
+1. name_cn：自然的中文名。专有名词、作者名、品牌名保留英文；描述性名称翻成简洁中文。例如 Looting Bots -> 搜刮机器人，Amands's Graphics -> Amand 画质，WTT - Content Backport -> WTT 内容回溯移植。
+2. summary_cn：1 到 2 句中文说明，写清楚它做什么；如果资料里明确写了前置、冲突、体积或版本限制，就带上。长度 20 到 70 字。
+3. 只写资料里的事实。资料不足时按名称和简介写，不要编造功能。
+4. 用平实的说明语气，不要用宣传词。禁止使用：强大、全面、一站式、轻松、极致、打造、助力、沉浸、旨在、无论是、不仅、而且、完美、革命性、颠覆、史诗级、丝滑。
+5. 不要以“这个 mod”“该 mod”开头，直接写功能。
+6. 输出严格为一个 JSON 对象：{"items":[{"id":数字,"name_cn":"...","summary_cn":"..."}]}。不要输出 Markdown 代码块，不要输出解释，不要输出多余文字。id 必须与输入一一对应，顺序一致。
+
+示例：
+输入：[{"id":812,"name":"Looting Bots","category":"Bots","teaser":"Makes bots loot containers","requires":["Waypoints","BigBrain"]}]
+输出：{"items":[{"id":812,"name_cn":"搜刮机器人","summary_cn":"让 PMC 和 Scav 搜刮容器、拾取并装备战利品。需要 Waypoints 与 BigBrain。"}]}
+
+现在处理下面这批数据：
+
+术语约束（优先使用以下译名）：
+塔科夫 / SPT mod 翻译术语表
+
+来源：D:\game\Client.1.0.6.5.46221\SPT_Runtime\SPT_Data\database\locales\global\ch.json（31,550 键）及 menu\ch.json。
+游戏内商人昵称和首领名保留英文；中文译名只用于正文辅助。
+玩家别名参考（优先）：ODDBA 社区 sns.oddba.cn（破冰船 / 黑狐 / 前置库 / 整合包帖）；Bilibili 视频评论 BV1Wu411776y、BV17HL96QEuZ、BV1LfYkzUERM、BV1wS1CzZEKu、BV1nC4y1H7DC；哔哩哔哩 EFT Wiki。
+
+使用规则
+1. SPT、Fika、BepInEx、DLL、JSON、HUD、FOV、ADS、AI、PMC、Scav、Boss、SAIN、WTT、SVM、ORBIT、BigBrain、Waypoints 等专有名词保留英文。
+2. mod 名称里描述性的部分翻译，品牌名/作者名保留英文。例：Looting Bots -> 搜刮机器人；Amands's Graphics -> Amand 画质；WTT - Content Backport -> WTT 内容回溯移植。
+3. 正文用“模组”，mod 名/文件/界面保留 mod；ODDBA 也常用 mod 指单个模组。“前置”指必需依赖，“冲突”指不兼容。
+4. 正文用“机器人”指 Bot；mod 名或专有名词保留 Bot。首次出现可写“机器人（Bot）”。
+5. 不翻译文件路径、代码字段、快捷键名、DLL/类名。
+6. 正文优先用玩家常用名；首次出现可以写成“中文名（英文/官方名）”。
+
+一、核心玩法
+raid 战局
+in raid 战局内
+out of raid 战局外
+PMC 保留英文
+Scav 保留英文
+Boss 首领（Boss）
+Raider 掠夺者
+Rogue 游荡者（Rogue）
+Cultist 邪教徒
+Goons 三兄弟（Goons）
+extraction 撤离点
+extract 撤离
+transit 转场点
+hideout 藏身处
+stash 仓库
+inventory 物品栏
+profile 存档
+wipe 删档
+insurance 保险
+insured 已投保
+found in raid / FiR 在战局中找到（FiR）
+secure container 安全箱
+flea market 跳蚤市场
+trader 商人
+quest / task 任务
+quest item 任务物品
+barter 以物易物
+craft 制作
+recipe 配方
+loot 战利品 / 物资
+looting 搜刮
+loose loot 地面物资
+static loot 固定刷新物资
+loot container 容器
+spawn 生成 / 刷新
+bot brain Bot 大脑
+WildSpawnType 保留英文
+trader assort 商人库存
+loot table 战利品表
+
+二、地图
+Customs 海关
+Factory 工厂
+Woods 森林
+Shoreline 海岸线
+Interchange 立交桥（玩家常叫：商场、互换）
+Reserve 储备站
+Lighthouse 灯塔
+Streets of Tarkov 塔科夫街区
+Ground Zero 中心区
+Labs 实验室
+The Labyrinth 迷宫
+实验室新区 / 立交桥新区（4.1 地图扩展区）
+Icebreaker 破冰船
+Terminal 终点站（官方/旧 Wiki：码头）
+
+三、商人（游戏内 Nickname 保留英文，下面中文仅作正文辅助）
+Prapor 普拉波尔
+Therapist 治疗师
+Fence 黑商（Fence）
+Skier 滑雪者
+Peacekeeper 和平卫士
+Mechanic 机械师
+Ragman 服装商
+Jaeger 猎人
+Lightkeeper 灯塔商人
+Ref 竞技场裁判
+
+四、首领（游戏内名称保留英文，下面中文仅作正文辅助）
+Reshala 雷沙拉
+Killa 基拉
+Glukhar 格鲁哈尔
+Shturman 什图尔曼
+Sanitar 萨尼塔
+Tagilla 塔吉拉
+Kaban 卡班
+Kolontay 科隆泰
+Partisan 游击队（Partisan）
+Zryachiy 兹里亚奇
+Knight 骑士
+Big Pipe 大烟枪（Big Pipe）
+Birdeye 鸟眼（Birdeye）
+Santa 圣诞老人
+BTR 装甲车（BTR）
+
+五、藏身处
+generator 发电机
+solar power 太阳能
+water collector 集水器
+medstation 医疗站
+nutrition unit 营养部
+workbench 工作台
+intelligence center 情报中心
+bitcoin farm 比特币矿场
+scav case Scav宝箱
+moonshine 私酒
+lavatory 卫生间
+security 安保
+heating 供暖
+illumination 照明
+air filtering unit 空气过滤单元
+defective wall 易碎墙
+gym 健身区
+weapon rack 武器架
+library 图书馆
+
+六、装备与物品
+gear 装备
+rig / chest rig 战术胸挂
+plate carrier 插板胸挂
+armor plate 防弹插板
+helmet 头盔
+face cover 面部装备
+headwear 头部装备
+backpack 背包
+holster 枪套
+sling 背带
+magazine 弹匣
+ammo 弹药
+caliber 口径
+penetration 穿透力
+damage 伤害
+armor class 防弹级别
+durability 耐久
+ergonomics 人机工效
+recoil 后坐力
+muzzle velocity 膛口初速
+suppression 压制
+stamina 耐力
+hydration 水分
+energy 能量
+health 生命值
+stimulant 兴奋剂；stim 注射剂
+medkit 急救包
+splint 夹板
+tourniquet 止血带
+surgery kit 手术套装 / 手术包
+painkiller 止痛药
+keys 钥匙
+keycards 门卡
+GPU 显卡
+Graphics card 显示卡
+LEDX 皮肤透照仪（LEDX）
+Tetriz 便携式游戏机（Tetriz）
+Bitcoin 比特币
+intelligence folder 情报文件夹
+docs case 文件箱
+keytool 钥匙包
+SICC case SICC 包
+WZ Wallet WZ 钱包
+ammo case 弹药箱
+med case 医疗箱
+item case 物品箱
+weapon case 武器箱
+Lucky Scav Junkbox Scav 垃圾箱
+THICC Items Case THICC 物品箱
+
+七、mod 与 SPT
+mod 保留 mod
+addon 附加组件
+plugin 插件
+patch 补丁
+compatibility patch 兼容补丁
+server 服务端
+client 客户端
+server mod 服务端 mod
+client mod 客户端 mod
+headless 无头客户端
+dependency 前置 / 依赖
+required dependency 必需前置
+compatibility 兼容性
+incompatible 不兼容
+conflict 冲突
+version constraint 版本约束
+SPT version SPT 版本
+backport 内容回溯
+overhaul 重做 / 综合改动
+rework 重做
+retexture 材质替换
+reskin 外观替换
+standalone 独立版
+drop-in 解压即用
+config 配置
+configurator 配置器
+hotkey 快捷键
+toggle 开关
+load order 加载顺序
+F12 保留
+WIP / work in progress 开发中
+deprecated 已弃用
+unmaintained 停止维护
+
+八、描述常用语
+adds 添加
+adds new 新增
+overhauls 重做
+replaces 替换
+removes 移除
+configurable 可配置
+optional 可选
+recommended 推荐
+requires 需要
+compatible with 兼容
+incompatible with 不兼容
+conflicts with 与……冲突
+known issues 已知问题
+changelog 更新日志
+installation 安装
+uninstall 卸载
+credits 致谢
+support me on Ko-fi 在 Ko-Fi 支持作者
+report issues 反馈问题
+Discord 保留
+GitHub 保留
+
+九、分类
+Bots Bot AI / 机器人
+Overhauls 综合改动
+Items 物品
+Weapons 武器
+Traders 商人
+Quests 任务
+UI 界面
+Retextures 材质
+Scripting 脚本
+Other 其他
+Clothing 服装
+Equipment 装备
+Hideout 藏身处
+Models 模型
+Locations 地点
+Audio 音频
+Maps 地图
+Tools 工具
+Locales 本地化
+Gear 装备
+
+十、玩家常用别名（4.1.6，正文优先用这些）
+地图
+Ground Zero 中心区
+Interchange 立交桥 / 玩家常叫：商场、互换
+Streets of Tarkov 塔科夫街区 / 街区
+Terminal 终点站（官方/旧 Wiki：码头）
+Icebreaker 破冰船
+The Labyrinth 迷宫
+Labs 实验室 / Lab
+储备站（地下）
+立交桥（室内）
+
+商人
+Prapor 俄商、大兵、普拉波尔
+Therapist 医生、女医、大妈
+Fence 黑商、黑车
+Skier 海关商、滑雪者、滑雪人、黄毛
+Peacekeeper 美商、和平卫士
+Mechanic 机械师
+Ragman 服装商、裁缝
+Jaeger 猎人、老头
+Lightkeeper 灯塔商人
+Ref 竞技场裁判、裁判
+BTR 司机 BTR司机
+
+首领
+Reshala 雷沙拉、雷沙
+Killa 基拉、凯拉、阿迪王、铁头娃
+Glukhar 格鲁哈尔、格鲁哈
+Shturman 什图尔曼、森林人
+Sanitar 萨尼塔、医生
+Tagilla 塔吉拉、锤哥
+Kaban 卡班、野猪、街区男团卡班
+Kollontay 科隆泰
+Partisan 游击队、帕蒂赞
+Zryachiy 兹里亚奇
+Knight 骑士
+Big Pipe 大烟枪
+Birdeye 鸟眼
+Goons 三傻、三兄弟
+Black Division 黑狐、黑色军团、黑狐小队
+Wedge 黑狐BOSS（Black Division 首领）
+男团 首领小队/保镖；如街区男团卡班、卡班小队
+Raider 掠夺者
+Rogue 游荡者、叛变者、美军叛军、肉鸽、美军
+Cultist 邪教徒、洗脚徒
+
+装备与物品
+GPU 显卡
+Graphics card 显示卡
+LEDX 皮肤传感器、LEDX
+Tetriz 俄罗斯方块、Tetriz
+Bitcoin 比特币
+Intelligence folder 情报、情报文件夹
+T7 热成像
+狗牌
+5甲/6甲 五级甲/六级甲
+护甲绰号 大黑、小黑、俄重、祖卡、蜂窝煤、Slick、美甲（按玩家语境）
+Docs case 文件箱
+Keytool 钥匙包
+SICC case SICC公文包、SICC包
+WZ Wallet WZ钱包
+Ammo case 弹药箱
+Med case 医疗箱
+Item case 物品箱
+Weapon case 武器箱
+Lucky Scav Junkbox 垃圾箱
+THICC Items Case 大杂烩、THICC物品箱
+Scav Case 刮刮乐、Scav盒、Scav宝箱
+Alpha 安全箱（白边）
+Beta 安全箱
+Gamma 安全箱（黑边/EOD）
+Epsilon 安全箱
+Kappa 安全箱（4×3）
+VPX 军用闪存模块
+face cover 面罩（官方：面部装备）
+tactical rig 胸挂（官方：战术胸挂）
+armor class 护甲等级（官方：防弹级别）
+muzzle velocity 初速（官方：膛口初速）
+stimulant 兴奋剂、针
+medkit 医疗包、急救包
+surgery kit 手术包、手术套装
+tourniquet 止血带
+FiR 战局内找到、在战局中找到
+Flea 跳蚤、跳蚤市场
+BTR 装甲车
+
+地图点位黑话
+宿舍 海关三层楼/两层楼
+坦克房 海关 Tank Cottage
+蓝铁皮/铁皮房 海关蓝色铁皮房
+新烂尾/新楼 海关新烂尾楼
+老烂尾/老楼 海关老烂尾楼
+储备站地堡 储备站地下掩体
+K楼 储备站 K 栋
+服务器房 储备站/实验室服务器机房
+疗养院 海岸线 Resort
+东楼/西楼 疗养院东翼/西翼
+水电站 灯塔/海岸线水电站
+气象站 海岸线山上气象站
+ULTRA/优衣库 互换商场中间
+OLI 互换商场 OLI 超市
+TEXHO 互换商场科技店
+保险箱房 工厂三楼
+储备站（地下） 地下掩体
+立交桥（室内） 商场室内区
+破冰船点位 入口、轮机舱/轮机房/轮机仓、停机坪、炸药门
+街区点位 咖啡厅、银行、餐厅、铁皮房
+
+玩家动作/玩法
+干拉 不封烟直接冲
+铺烟/封烟/混烟 用烟雾弹推进/掩护
+逃课 利用机制跳过
+刷卡 刷门禁卡
+搜打撤 搜索-战斗-撤离
+跑刀/裸跑、全装、半装、摸金、老六、白给、开黑
+
+mod 相关
+模组/mod
+整合包
+前置mod
+前置库
+客户端前置插件
+服务端前置库
+联机前置补丁
+WebUI
+BepInEx 插件
+SPT_Runtime
+F12 / F6 配置界面
+WTT 内容回溯移植
+WTT 黑狐
+搬运
+移植
+适配
+原创
+汉化
+前置 必需依赖
+依赖 依赖
+冲突 不兼容
+兼容 兼容
+服务端 mod 服务端 mod
+客户端 mod 客户端 mod
+无头 / headless 无头客户端
+Fika 联机
+根目录 SPT 根目录
+加载顺序 加载顺序
+解压即用 drop-in
+配置 config
+快捷键 hotkey
+开关 toggle
+[{"id":2824,"name":"Trader Search","category":"Tools","teaser":"The search bar the trader window always lacked - now also in the flea market's Add Offer window","desc":"A minimalist client-side mod that adds a search bar to the trader screen and flea market’s Add Offer window. Unzip to your SPT directory, no configuration options.","requires":[]},{"id":3149,"name":"Usable Crafting","category":"UI","teaser":"Because endless scrolling isn't hardcore","desc":"Overview Inspired by tarkin’s video: This mod replaces the default crafting interface with a grid-based layout. Recipes are displayed in a compact grid with filters, while ingredients, production time, output, and the start button are shown in a single panel for the selected recipe. Configuration The number of grid Rows and Columns can be configured. The column count determines the grid width, while the row count set","requires":[]},{"id":2785,"name":"Receive All Chats","category":"Tools","teaser":"Makes the \"Receive all\" button actually receive all attachments from all chats","desc":"Overview A simple mod that makes the “Receive all” button in the messenger actually collect all attachments from all chats. Particularly useful for users of the mod Stat Rewards by Chazut who constantly have to collect lots of attachments. Thanks to the new server component, retrieval now happens instantly, regardless of the number of messages. As usual, unzip to your SPT directory Let me know if you run into any pro","requires":[]},{"id":2830,"name":"Bot Census","category":"Other","teaser":"Are you tired of going in to a raid blind? Do you want to know who Nikita is sending to prevent you from extracting? Well welcome Bot Census!","desc":"Description Overview An in-raid overlay that tallies every AI on the map with you, custom factions included. Every line carries its own icon — a scav in his balaclava, the BTR on its eight wheels, the cultists’ sigil, the Goons as a trio — so the panel reads at a glance instead of as a wall of words. It re-scans on a timer, so a patrol that spawns deep into a raid turns up on the next tick rather than never, and it e","requires":[]},{"id":1973,"name":"Event Auto Profile Backup","category":"Other","teaser":"No more worries to backup your profile. Automatic event-based profile backup system with easy restore system.","desc":"Features and Usage Features Automatically backup your profile when Game Client Starts Raid Starts Raid Ends Game Client Logs out Maximum Backup files Per Profile ( Configurable ) Easy profile backup restoration Usage Creating backups Do nothing! Once you install the mod it will automatically start making backups when the configured events occur. Backups will be placed in SPT/user/profiles/EventProfileBackups/Backups/","requires":[]},{"id":3156,"name":"GF2 Skin Pack","category":"Models","teaser":"Bring Girls’ Frontline characters to SPT with custom heads, outfits, and first-person hands.","desc":"Description GF2 Skin Pack A character appearance pack for SPT 4.1.6 featuring custom heads, upper outfits, first-person hands, and lower outfits. Included Characters Agent, Alva, Alva Antje, Asteria, Igla, Igla (Default), Klukai (Cerulean Breaker), Koleda, Leva, Makiatto, Mityl, Nikketa, OTs-14, Phaetusa, SKK (M), SKK (W), Soppo, Suomi, Voymastina, Voymastina Erwin, Welrod Requirements SPT 4.1.6 WTT - CommonLib compa","requires":["WTT - Head and Voice Selector","WTT - CommonLib"]},{"id":3372,"name":"Total Optimization","category":"Other","teaser":"Get rid of lags!","desc":"I hate lag, so I decided to make a mod to get rid of it! The Ultimate All-in-One Performance, FPS & Memory Optimization Total Optimization is a comprehensive, deeply engineered performance enhancement mod for SPT. It is designed to boost frame rates, eliminate combat micro-stutters, and reduce system RAM usage. Compatible out-of-the-box with SAIN, ORBIT, Smoothie. Features: AI CPU Throttling: Smart tick staggering fo","requires":[]},{"id":2016,"name":"Delayed Flea Sales","category":"Other","teaser":"If you are tired of having your flea offers being sold instantly, maybe you don't like money - I don't know, this mod is for you.","desc":"Very simply allows configurable delayed sales for flea offers. If you don’t want instant sales when you sell at average price or lower, then use this mod. Adjust the instant sell chance, minimum delayed sale time, and maximum delayed sale time. If you don’t want instant sales at all, change that in the config to 0. If an offer is marked to sell before the minimum delayed sale time, then it will roll a random time bet","requires":[]},{"id":2757,"name":"ImmersiveRaidTime","category":"Other","teaser":"Sync your in-game time with reality and custom timezone.","desc":"Project Spark · Immersive Raid Time Sync your in-game time with reality. See preview here See preview here What could it do? Syncs your raid time completely with real-world time, with options to freely adjust your timezone and toggle Daylight Saving Time (DST). Enables “Immersive Mode,” which replaces the top-right raid countdown timer with a real-world clock. The raid duration becomes infinite, and the MIA (Missing ","requires":[]},{"id":3256,"name":"K9 Companion","category":"Overhauls","teaser":"A K9 dog that follows you into raid, bites on command, sniffs out loot and carries your kit. With its own trader, kennel upgrades, armoured dog gear and a five-quest storyline.","desc":"Raiding alone gets lonely. Now you have a dog. A K9 dog lives in your hideout and comes into raid with you. It follows you, bites people on command, sniffs out loot, carries a saddlebag and wears armour. It also gets hungry, thirsty and shot, because nothing out there is easy. A new trader, Dr. Yang, sells its food, gear and medicine, and sends you on a K9 storyline that ends with a dog of your own. Features In raid ","requires":["Hideout Extensions"]},{"id":1797,"name":"Hazardifier","category":"Other","teaser":"Make your time in T***** a living hell","desc":"This mod only adds/modifies claymores . For minefields check out Visible Minefields by pein Have you ever thought DeHazardifier was unfair, and made the game too easy? Now you can balance things out by making your game damn near impossible. Randomly spawn claymores all around the map, with or without laser tripwire indicators, to make your time in T∗∗∗∗∗ a living hell. Play YouTube video Configuration (Accessible via","requires":[]},{"id":3443,"name":"COMET","category":"Bots","teaser":"A combat AI mod for SAIN that makes PMCs fight like real players.","desc":"Overview COMET builds on SAIN to make AI PMCs fight more like real players, whether they’re running solo or moving as a squad. A PMC’s kit, personality and what they’ve actually seen or heard shape their next move. Some will take a chance when they hear you reload. Others would rather change cover, watch a squadmate’s flank or let you walk into an ambush. They can panic, miss an opening or get a little too confident,","requires":["SAIN - Solarint's AI Modifications - Full AI Combat System Replacement","Waypoints - Expanded Navmesh","BigBrain"]},{"id":2175,"name":"🛠️ Limitless – Unlimited or Multiply Buy Limits","category":"Overhauls","teaser":"No more running out of ammo or gear due to stock restrictions — unless you want to keep a higher limit. It’s all configurable.","desc":"Customize or completely remove both global and personal purchase limits from every trader’s assortment. Download the ZIP. Extract the spt folder. Start the server — done. ⚙️ Configuration user/mods/Limitless/config.json : { \"PersonalLimits\": { \"Unlimited\": true, \"Multiplier\": 5 }, \"GlobalLimits\": { \"Unlimited\": true, \"Multiplier\": 5 } } PersonalLimits — how many of an item one character can buy before a trader’s stoc","requires":[]},{"id":2694,"name":"TraderSpace","category":"Other","teaser":"Tired of scrolling your traders ? It's free real estate","desc":"Do you also keep forgetting about those modded traders that are hidden away behind your PMC’s ugly mug ? I can’t cure your early onset Azheimer’s but I can make it easier to see them. What does it do ?: Removes the player model in the top right in the trading screen, leaving room for more traders to be shown. F12 menu: Move all the elements of the panel the way you see fit. Don’t want to see your name or your level i","requires":[]},{"id":1406,"name":"Dick Marcinko - Rogue Warrior Voice Pack","category":"Audio","teaser":"The Rogue Warrior is on a classified mission.","desc":"Adds the iconic voice of Richard “Dick” Marcinko, played by Mickey Rourke, from the video game Rogue Warrior (2009). The voice is available to both factions. The voice is not added to bots. Extract the SPT_Runtime folder and move it to your main SPT install folder. Overwrite if prompted. Any updates to this mod can be installed the same way. How to use: Switch to the new character voice in the in-game Sound settings.","requires":["WTT - CommonLib"]},{"id":2967,"name":"Quick Meds","category":"Tools","teaser":"Healing that changes with how you move.","desc":"BlackHawk QuickMeds Healing that adapts to how you move. QuickMeds makes healing less restrictive and more responsive. Move while healing — sprint with normal meds and control movement with splints and surgery kits. Adaptive healing speed — use different healing speeds while standing, walking, or sprinting. Dynamic animations — healing time and animation speed stay in sync. Heal auto cancel — stops healing when the b","requires":[]},{"id":2961,"name":"Weight Leveling","category":"Overhauls","teaser":"Item Weights go down as you level","desc":"This Mod makes it so with every level all item weights go down by 1% progressively","requires":[]},{"id":3158,"name":"Briefing","category":"UI","teaser":"QoL, aiming to replace the Tasks tab someday. Quests, map and gear status, all checked in one tab","desc":"Purpose Stop juggling the Tasks tab, your stash and a wiki before every raid. Briefing adds a Briefing screen to the character screen. Pick a map and you get everything you’d normally check before a raid on one page: the quests for that map, where the objectives are, where bosses spawn, the items to bring and the gear quests ask for . It’s a quality-of-life mod. It doesn’t add content or change balance. It saves you ","requires":["Quest Codex"]},{"id":994,"name":"Set Speed - Set Player Speed with Hotkeys","category":"Other","teaser":"Quickly change between pre-set walk speeds using hotkeys","desc":"A simple mod that lets you change your walk speed using configurable keybinds. Supports up to 5 pre-set walk speeds, and custom keybinds, configurable in the F12 menu. 1) Open the downloaded zip file in 7-zip 2) Select the folders in the zip file in 7-zip 3) Drag the selected folders from 7-zip into your SPT folder Usage Press your configured hotkey to set your walk speed. Defaults: Numpad 1: 0% Numpad 2: 25% Numpad ","requires":[]},{"id":2210,"name":"Live Like Boss Spawn Chances","category":"Bots","teaser":"Simulates boss spawn chances gradually increasing throughout a \"wipe\" based on your player level and in-raid hours","desc":"Instead of having late-wipe boss spawn chances causing your regular death during a new playthough, this mod will keep spawn chances closer to B∗∗’s early-wipe values. After you reach a certain player level and in-raid hours (combined between PMC and Scav profiles), boss chances will gradually start increasing. After you reach a certain player level and in-raid hours, boss chances will be left at their (default) late-","requires":[]},{"id":3006,"name":"Munitions Expert - Reloaded","category":"Other","teaser":"View hidden attributes of ammo and explosives.","desc":"Nerd stats on your ammo Update of IcyClawz’s Munitions Expert (Reboot) for SPT 4.1+. Adds attributes to the inspection window of ammo and explosives, including durability burn, armor damage, malfunctions and fragmentation. Colors backgrounds of ammo based on penetration thresholds. All features configurable in the BepinEx (F12) menu. Examples Works with modded ammo! Configuration BepinEx (F12) menu Support Open the d","requires":[]},{"id":2507,"name":"Remove Frostbite Overlay","category":"Other","teaser":"Removes the visual effect of frostbite.","desc":"Remove the visual effect that appears when you get frostbite. Does not remove the actual effort nor the debuffs that frostbite gives. This allows you to still complete the task that requires frostbite. If you want to remove the debuffs, check out my other mod: Nerf Frostbite","requires":[]},{"id":2641,"name":"Change Version Label","category":"UI","teaser":"That thingy in bottom left corner","desc":"Hit F12, select 7Bpencil.ChangeVersionLabel and change Version Label Value To see your SPT version again, delete BepInEx/plugins/7Bpencil.ChangeVersionLabel.dll","requires":[]},{"id":2170,"name":"Resonant AK from COD:MW2019 - ReUpload","category":"Weapons","teaser":"The very sci-fi looking AK blueprint from Call of Duty: Modern Warfare (2019)","desc":"Original mod by MDZZWOC. I’ve only updated it to be compatible with version 3.11 and re-uploaded it. To install: Extract to your SPT folder. Original mod page: Resonant AK from COD:MW2019 Original author: MDZZWOC Preview image: Below is the original mod description: The very sci-fi looking AK blueprint from Call of Duty: Modern Warfare (2019) Description: Introducing the “Resonant” legendary AK-47 blueprint to t∗∗∗∗∗","requires":["WTT - CommonLib"]},{"id":2408,"name":"Politely Remove Events","category":"Other","teaser":"Selectively remove the annoying seasonal events.","desc":"Allows you to disable seasonal events individually. Quick tutorial: Install this mod, open the server, close it. It will have generated the config file you need if you want to tweak it.","requires":[]},{"id":3062,"name":"Tushonka Rare Collectibles","category":"Items","teaser":"Make Loot Valuable Again! Adds 15 highly valuable and rare collectible items.","desc":"Original mod by YellowDoge Do you remember the feeling of finding your first GPU? Do you still remember the excitement of discovering your first LEDX? Don’t you feel that looting in Tushonka nowadays has become a lot more boring? Only marked keys, Lab key cards, and maybe LEDX still give you enough adrenaline. This mod aims to fix that. Inspired by other extraction shooters like Arena Breakout: Infinite and Delta For","requires":[]},{"id":3033,"name":"Better Suppressors","category":"Overhauls","teaser":"Makes suppressors useful and realistic.","desc":"Better Suppressors I understand why E∗∗ handles suppressors/silencers the way it does, but it’s always deterred me from ever using one. This mod changes that and makes them actually useful. Features: No ergo or durability penalties Heat dissipation instead of heat buildup Increased muzzle velocity and effective range Everything is configurable. Contributions I’m open to community contributions on the GitHub as I don’","requires":[]},{"id":2651,"name":"Environment Volume Control","category":"Audio","teaser":"Old man yells at Cloud and BTR and Airplane and Wind","desc":"Grew tired of the rain so made this. What does it do ?: Patches the rain volume and multiplies it by the value you set. Changes it across all rain presets and locations at the same time. Also with BTR and Airplane hate. Wind despisers have been heard too. Open the downloaded zip file. Drag the BepInEx folder from the zip file into your SPT folder. Support: Thanks: The whole SPT and Fika teams for making this awesome ","requires":[]},{"id":2691,"name":"Fold That Stock","category":"Weapons","teaser":"FoldThatStock adds working fold behavior to non-vanilla folding stock.","desc":"FoldThatStock 2.1.0 (SPT 4.1.3) FoldThatStock adds functional folding and collapsing behavior to weapons and stocks that do not support it in vanilla SPT. Version 2.1.0 expands weapon and stock coverage, refines donor-animation routing, corrects folded inventory sizing, and adds configurable UZI PRO adapter collision handling. The mod retargets compatible animations from existing E∗∗ weapons and synchronizes the weap","requires":[]},{"id":2898,"name":"FIR Means FIR","category":"Items","teaser":"TL;DR: This mod allows your items to keep FIR status, if it spawned in the raid, it's FIR","desc":"Overview FIR_MEANS_FIR is a server + client mod for SPT 4.1.2 that stops Found in Raid status from being stripped. In vanilla SPT, items lose their FIR checkmark when you die, when the client loads them into a raid, or when they sit in your secure container during death. This mod prevents all of that. Bring FIR items into raid for your friends in Fika. Die with FIR loot and keep the checkmark. Secure container items ","requires":[]},{"id":2646,"name":"Flexible Builds","category":"Overhauls","teaser":"Weapon preset and build improvements for SPT","desc":"Overview Weapon preset and build improvements for SPT I really like the concept of weapon builds. The idea of having different sets of parts for the same weapon — each optimized for a specific role (mobility, long range, low recoil, etc.) — is genuinely cool. However, Nikita’s game implements presets quite rigidly. A build is treated as an exact, fixed list of attachments and nothing else (thankfully, magazines are i","requires":[]},{"id":3170,"name":"Pause Continued","category":"Other","teaser":"Pause your raid with one key: you, bots, time of day, audio and the raid timer all freeze.","desc":"Continuation of PAUSE by netVnum , updated for SPT 4.1 with the author’s permission. Pause lets you freeze a raid at any moment with a single key ( F9 by default). Step away from the PC, answer the door or plan your next move without losing raid time. Features One key toggles pause on and off Freezes your character: movement, health, hydration and energy, stamina Freezes all bots in place Stops time of day Pauses in-","requires":[]},{"id":2946,"name":"More Cases Updated","category":"Items","teaser":"Expand your organizational possibilities with more cases added to your stash!","desc":"Update of List of items: Weapon Mods Case ( and a THICC version) Equipment Chair and Cabinet (armor/backpacks/helmets/etc) Safe (money/jewelry) Fridge (food) THICC Ammo case THICC Grenade case THICC Medcase Weapon Rack (bigger than THICC weapon case) Toolbox (for tools) Changes I made include the removal of the old versions of cases, adjustments to all prices/barters to make them more balanced, and swapped the size/p","requires":["WTT - CommonLib"]},{"id":3041,"name":"Factory Classic","category":"Locations","teaser":"The pre-rework Factory, playable on SPT 4.1","desc":"The classic factory is back, The original map layout and scenes never left they are still in game client. This mod points at them again. You pick which Factory you want at the map screen, and vanilla Factory is untouched and one click away. Because it ships no assets at all, the whole mod is two DLLs and some JSON. What you get The pre-rework Factory on both factory4_day and factory4_night , with its own loot, spawns","requires":["Map Variants"]},{"id":3163,"name":"Hideout Backport","category":"Hideout","teaser":"Brings the live hideout upgrades, found-in-raid rules and crafts to your server.","desc":"HideoutBackport updates your hideout to match the current live game. What changes Upgrade requirements: live items and counts for 61 area levels Found-in-raid: 201 requirements no longer need FIR, the 76 that still do match live Construction times (14) and area bonuses (3) Crafts: live times and recipes, 13 new crafts, 2 retired crafts removed New crafts that need items or quests your server does not have are skipped","requires":[]},{"id":2519,"name":"Armbands For All","category":"Bots","teaser":"Nothing against people with no arms, but all bots have arms...why not armbands?","desc":"Mod Features Allows all bots to have an armband slot This mod does not change the behaviour of the slot, nor any armbands. Nor does it actually ADD any armbands to bots. If you actually want bots to have armbands, might I suggest using APBS . By default, it can put armbands on scavs, rogues, raiders, and boss guards. Download Armbands for All Open the downloaded zip file in 7-zip Select the BepInEx folders in the zip","requires":[]},{"id":3109,"name":"Knight Mask Fix","category":"Equipment","teaser":"Fixes Death Knight's missing mask texture","desc":"This mod fixes the missing Death Knight texture for his mask on all in-game character models so you no longer have one of the coolest bosses in the game being bald and missing the coolest mask in the game! Game breaking if you ask me. It is an incredibly light server mod that injects on server start and that’s it. There should be absolutely zero issues with compatibility with other mods. Unless you mess with Knight’s","requires":[]},{"id":2763,"name":"MeleeMultiplier","category":"Weapons","teaser":"Damage multiplier for melee weapons","desc":"Damage multiplier for melee weapons (stab, slash). Default x10. Install Extract zip content to root game folder Config .\\SPT_Runtime\\user\\mods\\MeleeMultiplier\\Config\\MeleeMultiplierConfig.json5 change “meleeDamageMultiplier” value to any integer number { // damage multiplier x10 by default \"meleeDamageMultiplier\": 10, // List of item template IDs to exclude. \"excludedMeleeItems\": [ \"6087e570b998180e9f76dc24\", // Tagi","requires":[]},{"id":2816,"name":"Trash Talk","category":"Scripting","teaser":"The PMC that killed you just texted. Now you can text back. TrashTalk gives every PMC killer/victim message a real AI-generated voice — reply to them, get answers based on what you","desc":"Description Ever get that smug message from the PMC who killed you — or the one you killed — and wish you could talk back? Now you can. TrashTalk unlocks the reply box on those PMC messages and gives every bot a real, AI-generated voice: they answer what you actually typed, remember the conversation, and know exactly how the kill went down (weapon, distance, map). Every PMC gets a randomly rolled personality — cocky,","requires":[]},{"id":1774,"name":"RCTA - Callisto Standard, Deluge [CODMW3]","category":"Clothing","teaser":"Callisto Standard and Deluge Operator Outfits from Call of Duty : Modern Warfare 3 (2023)","desc":"**RCTA - Callisto Standard, Deluge [CODMW3] ** Mod Description I was considering porting ALL operator skins for Callisto but most have too much gear on, maybe at a later date I’ll look into it. Hope you enjoy! Sorry about the darker textures on some materials, it’s a cod thing. The “empty” head by the way is for wearing any head-gear to prevent clipping! Mod Includes RCTA Callisto Standard [Top] (B∗∗∗/U∗∗∗) (RAGMAN) ","requires":["WTT - CommonLib"]},{"id":2719,"name":"No Aim Swing","category":"Scripting","teaser":"Reduce crosshair's overswing of start-aim. Less shaking when hold-breath","desc":"No Aim Overswing Modify the percentage of OverSwing on start aiming (Default 10%, is enough for low ergo and heavy weapons) Modify the percentage of random swing and shake when hold breath (Default 20%) Customize value in F12 menu. Download the zip package, open it and drag the ‘‘BepInEx’’ folder to merge into your main folder of E∗∗. The final DLL should locate at “Your SPT path\\BepInEx\\plugins\\xxx.dll” Compatibilit","requires":[]},{"id":2953,"name":"Headshot Damage Redirection","category":"Bots","teaser":"Survive headshots by redirecting damage to other body parts. Fully configurable split ratios, thresholds, and RNG options. Stop getting one-tapped and fight back! Compatible with S","desc":"A New Scav Touches the Tushonka : Credit to Solarint for the original mod, Somtam for enhancements, and Perfk_ for prior upgrades. This patch updates the mod to SPT 4.1.3! Headshot Damage Redirect A BepInEx mod for Single Player T∗∗∗∗∗ that redirects headshot and chest damage to other body parts, giving you a chance to survive those instant-death moments. Features Damage Redirection : Splits headshot/chest damage bet","requires":[]},{"id":2150,"name":"No Save On Death - Respawned","category":"Items","teaser":"A keep your equipment style mod that still punishes you for death.","desc":"This is a mod based on toaddsworth’s NoSaveOnDeath mod. Earlier versions of the mod were more of an update, however with the release of SPT 4.0 the mod had to be completely rewritten and so only the general concept remains the same at this point. Here’s a short snippet of the original description to explain what the mod does: “ This mod makes it so that when you die in raid, your progress is not saved. This means tha","requires":[]},{"id":2446,"name":"Handy Toolbox","category":"Items","teaser":"Handy Toolbox Updated","desc":"HandyTool box for SPT 4 Updated from 8x8 Grid for anything tool related as per original mod, Sold by Mechanic at LL1 for 150k Rubles Originally by YankeeNoodle742, I reached to ask permission but had no reply, I will remove the mod if original author asks. Extract to your SPT install, it is configurable by editing a json but it break it don’t blame me! Requires WTTCommonLib","requires":["WTT - CommonLib"]},{"id":2147,"name":"MagTuning – Make Mags Better","category":"Overhauls","teaser":"🧲 MagTuning – Make Mags Better This mod tweaks mags in SPT so they don’t suck as much. Simple. Fast. Tunable. 💥","desc":"🧲 MagTuning – Make Mags Better This mod tweaks mags in SPT so they don’t suck as much. Simple. Fast. Tunable. 💥 🔧 What It Does 🔫 Fixes weird mag ergonomics (flips negatives or adds points) 🏃‍♂️ Speeds up reload/check time (or makes it less painful) 📦 Lets you double mag size (if you want to go full chad) 🛠️ Easy config to turn stuff on/off or change values 🐛 Debug mode if you want to see what’s changing 🤔 Why? Some m","requires":[]},{"id":2612,"name":"Super Sprint and Jump","category":"Other","teaser":"Adjust run speed and jump height with hotkey. Move faster or jump higher up to 20x","desc":"All functions in F12 menu Won’t affect bots. Multiply sprint speed x1.0~20.0 Due to physical effect, actual speed is limited to not higher than 1.5~2.0x. Sprint speed overlimit Break the physical limit but buggy: Speed >5x will get uphill obstacled sometimes, and downhill floated that can’t jump. Speed >10x could break physical collision, may run into ground and die (please stop sprint before hit on hill or wall). Wa","requires":[]},{"id":1170,"name":"Make STM9 Great Again!","category":"Overhauls","teaser":"The STM-9 is a great weapon, but it has some flaws. This mod aims to fix them","desc":"Changes STM-9 Gen.2: ergonomics 50 → 53. Still semi-auto only. New: STM-9 Gen.2 Full Auto , sold by Mechanic Single + full auto at 840 RPM Fire mode switch animation, with the selector lever moving Same parts and weapon mastery as the STM-9 LL1: 2× Weapon parts + 1× Gunpowder “Kite” LL2: 52,000 ₽ Download the Make-STM-great-again.zip . The folders should merge automatically. If you get a prompt to overwrite files, sa","requires":[]},{"id":3123,"name":"Effects Manager Framework","category":"Tools","teaser":"A modding toolkit for managing health controller effects and creating custom effects with your own logic.","desc":"Overview This is an API for modders, it doesn’t add anything to the game by itself. A library that takes care of all the plumbing required to add custom health effects to SPT mods, making it as easy as it possibly can be. For free. Please note that some functions inside may not be final and are subject to change. I suggest reading through API Docs carefully to get a precise understanding of what this API does. Naviga","requires":[]},{"id":3084,"name":"Better Flashlights","category":"Equipment","teaser":"A lightweight, tactical flashlight overhaul for players and bots with custom Kelvin temperature and procedural beams","desc":"📄 DESCRIPTION A lightweight, client-side mod that completely overhauls tactical weapon flashlights for both the player and bots, bringing a modern tactical aesthetic to your raids. 🌟 FEATURES Modern LED Overhaul: Automatically converts real Kelvin temperatures into accurate light spectrum profiles. Experience everything from realistic warm halogens to ultra-cool white LED beams ( inspired by Arena Breakout Infinite )","requires":[]},{"id":3099,"name":"ReflectSix","category":"Other","teaser":"Adds an improved SSR method that works with CloudSix","desc":"ReflectSix NOTE: If you use smoothie, you will need to disable the “skip unseen graphics work” option This mod is a replacement for the built in SSR using the Stochastic Screen-Space Reflections method. I made this mod because VR does not work with the built in SSR. This provides better reflections than base game and has a lot more that you can adjust to make it look how you want, so I made it a separate mod that can","requires":[]},{"id":3086,"name":"[Melx] Loot Value","category":"Other","teaser":"Pretty simple mod. Displays the current flea price, best trader price and price per slot on the tool tip of an item when hovered.","desc":"This mod is essentially a remake of this . I ran this mod in all my old profiles years ago when i played SPT so i wanted to bring it back and dip my toes into SPT mod dev :) This isn’t some crazy release, i made this for my personal use but i figured someone else out there might get some use out of it. Compatibility: As far as I’m aware, this will work with all other mods including FIKA. Features: Shows flea price an","requires":[]},{"id":2792,"name":"Trimmed Magazines","category":"Equipment","teaser":"Reduces the grid size of any 3x1 magazine down to 2x1.","desc":"Description Any magazines of up to 50 rounds that are 3x1 in size (3 slots tall and 1 slot wide) will get reduced to 2x1, including modded ones. I’m not a hundred percent sure this will work with every modded magazine but as far as I tested it should. If some mod isn’t working please let me know. !! IMPORTANT !! Simply open the downloaded zip file and drag and drop the SPT folder into your game folder.","requires":[]},{"id":3360,"name":"Gravity","category":"Bots","teaser":"Spawns and Loadouts in One Place","desc":"Gravity 1.2.0 — Spawns and Loadouts in One Place PURPOSE A server + client mod for SPT 4.1 that decides in one place who spawns, when, where, and with what gear . Everything is set from a web page you open in your browser while the SPT server is running. SPT 4.1 · Server + Client 1.2.0 New in 1.2.0: an Easy menu (Get started, Overview, Raid, Loadouts, Save · backup) with the 17 full pages kept under Advanced settings","requires":[]},{"id":2711,"name":"Better OKP-7","category":"Equipment","teaser":"New OKP-7 reticles for both the Dovetail and Picatinny varients!","desc":"Overview Eukyre’s Better OKP-7 is a mod designed around SamSWAT’s old name of the same monacre . Designed with the purpose of making the EBK OKP-7 optics (both Dovetail and Picatinny) have a selection of reticles to choose from for the user’s convenience. Download Eukyre-BetterOKP7-1.0.0.7z Open the downloaded .7z file in 7-zip. Drag the contents of the .7z file into your base SPT directory. Showcase Better OKP-7 add","requires":["WTT - CommonLib"]},{"id":2434,"name":"500 Euro for Skier","category":"Traders","teaser":"Skier should be trading in Euros, not Roubles!","desc":"Switches all Skier quest rewards/trade offers with Euros. Pay Euros, get paid Euros. THANK YOU TO: MadBrother - Fixed the amount received from Skier as rewards.","requires":[]},{"id":2857,"name":"Raid Settings Skipper","category":"Other","teaser":"Skips the raid settings screen when fika server settings are disabled.","desc":"Skips the raid settings screen when fika server settings are disabled. No config needed It only skips if fika is configured to disabled letting users change raid settings. Approach inspired by no-insurance , which showed me that these menu steps are best removed at the MainMenuControllerClass transition rather than papered over in the UI like my first attempt.","requires":[]},{"id":3427,"name":"Scope Handjob","category":"Weapons","teaser":"Your hand actually works the scope when zooming or switching modes. No more remote-control scopes.","desc":"A mod that finally lets your PMC jerk off using scopes.✌️ No more remote-control scopes. In vanilla game the magnification, reticle or mode of a scope changes by itself, as if by remote control. With this mod your character’s left hand reaches up to the scope and works it first: turns the zoom knob, throws the lever, presses the button or flips the magnifier. Then the hand goes back to the handguard. Preview : Zoom k","requires":["WTT - CommonLib","WTT - Content Backport"]},{"id":2597,"name":"Nested Quick Move","category":"Other","teaser":"Quick move extends to nested containers","desc":"Quick move (CTRL+CLICK) extends to nested containers. When you quick-move an item into a container, the mod will also check all nested containers within it - merging into existing stacks or placing into free slots at any depth. Stash containers are excluded to prevent items from landing in random bags.","requires":[]},{"id":2982,"name":"Hideout Overhaul","category":"Hideout","teaser":"Replaces hideout construction recipes into something much more sensible. Because last time I checked, you don't build a door with two bricks of TNT.","desc":"Based on and heavily inspired by the mod for 3.10, Hideout Redux . Major thanks to MagicEraser for first making their mod - wherever you are right now, you are an absolute boss. This is the first in a line of mods I plan to make to add small improvements that, frankly, are for my personal enjoyment of the game - but that I’d like to share with the community. No AI has been used in the making of any part of this mod, ","requires":[]},{"id":3228,"name":"Price Index","category":"UI","teaser":"Flea and trader prices made easily viewable in the UI. Made for Better Flea.","desc":"See what your loot is worth on the flea and at the best trader, in game. Prices show in the inspect window, under the item’s name when you hover it, and as a small tag on every item. Made to go with Better Flea , but works fine without it. Shows the flea price, and which trader pays the most and how much Prices what’s on the item: a gun’s parts, armour plates, rounds in a mag and the condition of each part. Not what’","requires":[]},{"id":3180,"name":"Skill Effects Extended","category":"Overhauls","teaser":"Your skills do more stuff now","desc":"Overview While doing a small mod called “Mag Drills affect Magazines Ergo” I was like “hey, wait, I can extend this and build a bunch of cool stuff”. So now you get this. This mod adds a variety of effects to existing in-game skills. New effects Gain per level is adjustable, default for everythign is 1%/level. Elite doesn’t do anything extra. Endurance Reduce backpack movement speed penalty Strength Reduce backpack t","requires":[]},{"id":2539,"name":"Progressive Flea","category":"Other","teaser":"Adds level locking to items on the flea market.","desc":"Allows for easy configuration of SPT’s built in tiered flea market system. Comments are included in the default config.jsonc. The default config uses E∗∗ 1.0’s levels for items.","requires":[]},{"id":2988,"name":"The Locksmith","category":"Traders","teaser":"A trader who sells every map key — one by one, or bundled per map in a ready-to-open box.","desc":"The Locksmith Deals in doors, and what opens them. The Locksmith is a new trader who sells every key and keycard in the game — one at a time, or as a ready-to-open box containing the complete set for a single map. Supported Maps: Factory, Customs, Woods, Lighthouse, Shoreline, Reserve, Interchange, Streets of T∗∗∗∗∗, The Lab, Ground Zero, Terminal, The Labyrinth 📖 Description Individual Keys Every key/keycard in the ","requires":[]},{"id":3061,"name":"Extra Special Slots","category":"Tools","teaser":"Adds Special Slots 4, 5 and 6 with SVM, SpecialSlots, TSC and Fika compatibility.","desc":"Extra Special Slots Adds three additional Special Slots to SPT: Special Slot 4 Special Slot 5 Special Slot 6 The Special Slots are displayed in a clean 3×2 layout: 1 2 3 4 5 6 Features Adds Special Slots 4, 5 and 6 3×2 Special Slots inventory layout Compatible with SVM Compatible with SpecialSlots Compatible with Tactical Services Control (TSC) Compatible with Fika Fika Headless safety guard Server-side configuration","requires":[]},{"id":2805,"name":"Map Editor Lite","category":"Other","teaser":"Map Editor Lite is a server-side framework for S∗∗∗∗∗∗∗ that lets anyone create and share custom map content - using an in-raid editor and simple JSON packs, no programming require","desc":"Map Editor Lite - Custom Map Editor Framework Map Editor Lite is a server-side framework for S∗∗∗∗∗∗∗ that lets anyone create and share custom map content - loot spawns, loot zones, static objects, interactive objects, bot spawn points, extract zones, and light zones - using an in-raid editor and simple JSON packs, no programming required. What It Does In-raid editor : press F8 while in a raid to place markers, previ","requires":["WTT - CommonLib"]},{"id":2496,"name":"Specially Weightless","category":"Items","teaser":"Weightless Special Items","desc":"Special items are special, so they’re now specially weightless.","requires":[]},{"id":2899,"name":"Start Collector Early","category":"Quests","teaser":"TL;DR: Port of Mattdokn's StartCollectorEarly to SPT 4.1.2.","desc":"Overview Port of Mattdokn’s StartCollectorEarly to SPT 4.1.2. Start the Collector quest from level 1 (configurable) and turn in items as you find them, instead of waiting until all prerequisite quests are done. Stop hoarding Collector items in your stash for dozens of levels. Hand them over as you go. Features Start at any level : The Collector quest becomes available at level 1 (configurable) Early item turn-in : Ha","requires":[]},{"id":2631,"name":"Softcore Meds","category":"Items","teaser":"Fast-Paced Healing: Restore Black Limbs With Stim, Restore All Black Limbs With Surgical In One Go","desc":"Features 1. Restore Limbs with Stims Now you can restore destory limb with stimulator, just that simple. Default apply to “eTG-change regenerative stimulant injector” . Balance Not without some debuff to balance gameplay, Include side effect: Hands Tremor (60s) Tunnel Effect (60s) Energy Drain (equals the amount of limb max health, reduced by the “Metabolism” skill) Hydration Drain (equals the amount of limb max heal","requires":[]},{"id":1918,"name":"Plastic card.","category":"Items","teaser":"A pile of dirty cash takes up a lot of storage space ?","desc":"A pile of dirty cash taking up too much space in your stash? Switch to plastic! Rubles, dollars, and euros now look like bank cards, and the increased stack limit lets you fit a small fortune into a single slot. Don’t forget to click this button to clear the cache and load the updated money models and textures. Compatibility with other mods has not been tested or confirmed .","requires":[]},{"id":2705,"name":"Hideout Shootout","category":"Hideout","teaser":"Enables use of your weapon in the Hideout outside of the shooting range","desc":"More freedom = Nikita doesn’t approve You can spawn a braindead SCAV by pressing F11 (Change in F12 menu if you want to). For this to work you have to walk up to the shooting range, pull up your weapon and then press F11 in the direction you want the bot to spawn. You can adjust spawning distance from player in F12 menu. The first press of F11 to spawn will make the game freeze for 5 seconds or more depending on your","requires":[]},{"id":2582,"name":"Certified PMC","category":"Other","teaser":"Randomizes your PMC's skills and masteries at character creation, because not every 'trained operative' starts life the same way.","desc":"Original mod idea by Hacker228 available here for SPT 3.9.8. Certified PMC A mod for SP T∗∗∗∗∗, an offline single player emulator for the game E∗∗∗∗∗∗∗∗∗∗∗∗∗∗∗∗∗. Randomizes your PMC’s skills and masteries at character creation, because not every ‘trained operative’ starts life the same way. New profile is required! Does not modify SCAV’s skills. Configuration The mod can be configured by editing the config.json file","requires":[]},{"id":2339,"name":"Preview Sizer","category":"Other","teaser":"Primarily required if you are using StatTrack or Realism, especially so if you use both. This will allow you to customize the preview icons and window sizes by removing fields.","desc":"Fix your item preview windows so they show up on the screen properly. Customizable in F12. Download Preview Sizer Open the downloaded zip file in 7-zip Select the BepInEx folder in the zip file in 7-zip Drag the BepInEx folder from 7-zip into your SPT folder Delete /ROOTSPT/Bepinex/plugins/acidphantasm-previewsizer Done RECOMMENDED MODS StatTrack SUPPORT If you enjoy my work - you can buy me a coffee ~","requires":[]},{"id":3221,"name":"TraceSix - Full Raytracing and Voxel GI","category":"Other","teaser":"Voxel GI with an optional full ray tracing mode (RTGI, Reflections, Sun Shadows, Placed Lights Shadows, and AO)","desc":"TraceSix Warning: This is a big graphics overhaul, I strongly recommend not running other graphics mods with this, I’ve only tested it with my graphics mods. If you use smoothie you will need to disable the “Skip unseen graphics work” option for RT to work properly. 7BPencil’s Brighter Interiors mod also should not be used with this. If you ignore this warning and continue using other graphics mods and something look","requires":[]},{"id":2942,"name":"Tushonka Territories","category":"Overhauls","teaser":"Adds territory warfare to the land of Tushonka where factions fight each other for control over each map.","desc":"Overview Tushonka Territories adds faction warfare and a dynamically changing world map. PMC relations remain unchanged and may continue infighting. But now Raiders, Rogues and Scavs will vie for control over Tushonka and can even ally with the player as they attempt to cover the map in their team colors. List Of Features Factions Simulated battles Reputation system Player can affect the outcome Faction Selection Ful","requires":[]},{"id":3105,"name":"SOMF - SitOnMyFace","category":"Equipment","teaser":"Face can't fit more than one chonky piece of gear? This mod lets you fit all the gear you want on your face at once.","desc":"Turkov says your face can only handle so much gear at once. SitOnMyFace disagrees. SOMF loosens headgear compatibility restrictions so helmets, masks, eyewear, headsets, face shields, mandibles, chops, ear protection, and other head-mounted gear can coexist in combinations the game would normally refuse. It does not simply nuke every equipment restriction. SOMF scans the live item database when the server starts, sor","requires":[]},{"id":2844,"name":"Ultimate Flea","category":"Overhauls","teaser":"Full flea control for SPT 4.1: manage the item pool, set prices, pull Tarkov.dev averages, and run a local supply/demand economy with early-wipe scaling.","desc":"UltimateFlea Server-side flea market mod for SPT 4.1 with a web dashboard and an optional BepInEx client plugin. Control what can be sold, set prices yourself, pull live prices from Tarkov.dev, run a local supply/demand economy with early-wipe scaling, and lock buy/sell by level like live T∗∗∗∗∗. Buy me a coffee What’s new 1.3.2, 11 November 2026 Built against SPT 4.1.2 packages, verified running on SPT 4.1.6. Live p","requires":[]},{"id":2973,"name":"Restore Armor Plates","category":"Equipment","teaser":"Restore fully repaired detachable armor plates to their original maximum durability with a dedicated refurbishment kit.","desc":"Repairing a plate slowly eating away at its maximum durability? Restore it to factory condition with one dedicated kit. Detachable plates only - carriers, helmets, and soft armor are untouched. This adds an Armor plate refurbishment kit that restores a fully repaired detachable plate to its original maximum durability. The value comes from the plate itself, so a plate repaired to 42/42 can return to its original 55/5","requires":[]},{"id":1734,"name":"Southern-Hemisphere-Seasons","category":"Other","teaser":"The Southern-Hemisphere-Seasons mod aligns the in-game seasons with the real-world seasons for players in the Southern Hemisphere.","desc":"Overview Automatically adjusts the in-game season based on the southern hemisphere dates and the system date, ensuring that the season reflects the real-world time of year. 1. Download and Extract: - Download the mod package zip from releases and extract it into your SPT directory. 2. Configuration: - The mod comes with a config file where you can enable or disable the mod, force a season etc. Config Options The mod ","requires":[]},{"id":3108,"name":"Infinite Everything","category":"Other","teaser":"18 switchable \"infinite\" options: ammo, magazines, grenades, meds, keys, money, health, stamina, turrets, hideout fuel and more.","desc":"Infinite Everything All I want is to be able to reload WHILE having infinite ammo. Didn’t test it with FIKA so let me know how it goes in the comments! Options Weapons Infinite ammo (on by default) You still reload, but reloading never costs anything. Your magazine goes back into your rig, pockets or backpack, refilled, even on a double-tap quick reload. R and double-tap R always reload, also on a full gun and with o","requires":[]},{"id":2952,"name":"Mod Profiler","category":"Tools","teaser":"Find the mod eating your frames: live CPU time per installed mod, without disabling any","desc":"When the game stutters, the usual answer is to disable half your mods and bisect. This one answers directly: it stopwatches every mod’s own code - Harmony patches, frame methods, coroutines - and shows live what each costs per frame. Like Dubs Performance Analyzer in RimWorld, the numbers rank your mods usefully; they are not a frame-exact truth. See at a glance whether the garbage collector is on and how fast your r","requires":["WebOverlay"]},{"id":3370,"name":"The Bot Loading Freeze Fix","category":"Bots","teaser":"SPT 4.1.6 client/headless client mod: removes the ~1 s freeze about two minutes into raids, when the game builds spare bot profiles in a single frame.","desc":"A BepInEx client mod for SPT 4.1.6 that removes the roughly one-second freeze about 115 seconds into a raid, and the smaller ones that can follow about 50 seconds later. Compatible: Bot mods (SAIN, Looting Bots, ORBIT and others) Smoothie This mod changes when bot profiles and settings are loaded, not what they contain, so it’s very unlikely to cause problems in other bot mods: It builds the same bot profiles from th","requires":[]},{"id":982,"name":"Reisen Inaba","category":"Models","teaser":"Lunatic Rabbit in Tushonka","desc":"Hello everyone! This mod is a model of a Touhou character called Reisen Undongein Inaba. You can play as her in raid and her character shows in the menu and in raid. Thanks to HJ you can now play with this mod without needing the complex instructions the 3.11 version had. You can select her head from the character creation screen when doing a new profile or switch to her and her outfit/clothes via the character tab o","requires":["WTT - CommonLib"]},{"id":3083,"name":"Hj's Mod Source","category":"Tools","teaser":"See which mod added what","desc":"Hj’s Mod Source See which mod added an item, task, outfit or trader offer Features Inspect Window The mod’s name in the bottom-right corner of the item preview, across from the weight Vanilla items show nothing , so it only appears when there’s something to tell you Handbook Mod Filter Dropdown A dropdown that displays all mods Selecting a mod with collapse all other stuff that isn’t related to the mod, making it eas","requires":[]},{"id":2992,"name":"Inspectionless Malfunctions Reborn","category":"Other","teaser":"No more inspecting malfunctions before clearing them!","desc":"Credit Thank you to Fontaine for the original mod and letting me update the mod for 4.1.x! About No longer will you need to inspect your weapon prior to fixing a malfunction. When a malfunction occurs, press your Check Chamber/Fix Malfunction keybind to clear it instead of inspecting THEN clearing. That’s it. Nothing more, nothing less. Now for SPT 4.1.x ! To install put the .dll file into your ./BepInEx/plugins dire","requires":[]},{"id":2152,"name":"SJX Elite Stims Addon for Consumables Galore","category":"Items","teaser":"Welcome to SJX Elite Stims Addon, a powerful expansion to the Consumables Galore mod.","desc":"Overview Welcome to SJX Elite Stims, an addon to Consumables Galore that introduces eight high-performance, late-game stimulants crafted for PvP, high-tier raids, and solo survivalists. Each stim is built off vanilla T∗∗∗∗∗ stimulants, with rebalanced effects to deliver serious edge — at a cost. This mod requires Consumables Galore and benefits from its full feature set: - Flea market integration - (Optional) Trader ","requires":["Consumables Galore"]},{"id":2108,"name":"More Mannequin Pose","category":"Hideout","teaser":"Adds extra poses to make your mannequin more lively","desc":"Description Are you bored from looking at the mannequin? do you want them to jaking it? hell maybe have them dance or some shit idk. Well, lucky for you the mannequin has obtained sentience ( somewhat ) and now they have more poses. A Special Return More Mannequin Pose has come back with a little something special! With the newest version 2.0 user can now create their own mannequin pose. Provided they know a little b","requires":[]},{"id":3140,"name":"Bot Healing Fixes","category":"Bots","teaser":"Have you ever noticed bots struggling to heal?","desc":"Bot Healing Fixes corrects issues related to bot healing. Fixes Fixes Bots generally failing to heal Bots unable to heal completely Bots getting stuck while healing Bots unable to heal a limb after surgery Bots unable to heal after being shot at while healing Bots can’t heal a bleed when its assigned med item does not cover the cost Bots trying to do surgery on non-surgery body parts Bots unable to successively heal ","requires":[]},{"id":2831,"name":"Transits Count","category":"Quests","teaser":"Because B** does what B** does and doesn't update everything. Make transits count.","desc":"Add Transit as a valid condition to quests who require survival from a location. Does not add it to quests that require a specific exfil name or zone. Adds transit to the following vanilla quests: Supply Plans Health Care Privacy - Part 2 Health Care Privacy - Part 3 Signal - Part 1 The Survivalist Path - Zhivchik Hustle Tourists Immunity Against the Conscience - Part 1 PVE ZONE It will also add it to any Mod Quest t","requires":[]},{"id":3113,"name":"Sage's Incendiary Grenade","category":"Weapons","teaser":"Introducing \"Incendiary Grenade\"","desc":"Incendiary Grenade Information The Grenade A new item, the SAGA-6 . Sold by Prapor at Loyalty Level 2 It’ll kill you if you’re standing inside of the fire duh Bug Reports Those goes to “Issues” Does it work?","requires":["BigBrain"]},{"id":2924,"name":"Advanced Stash Sorting","category":"Items","teaser":"Adds configurable rules and additional options to the standard stash sorting system.","desc":"Information Adds configurable rules and additional options to the standard stash sorting system. All settings are managed through an in-game interface. The configured rules also apply when sorting the contents of containers located in the stash. Features Sort by category, size, stack/resource amount, and rarity. Enable, disable, and reorder sorting criteria. Reorder categories and subcategories. Use an alternative, m","requires":[]},{"id":2969,"name":"Manimal's Quick Cancel","category":"Scripting","teaser":"Allows you to quick cancel a consumable animation using your quick reload key, dropping the item in the process.","desc":"The Mod This mod allows you to quick cancel a consumable animation (food or meds) using your quick reload key, dropping the item in the process. Drag it into the folder baby. Where to find me My Website","requires":[]},{"id":3100,"name":"POMSix","category":"Other","teaser":"Adds parallax occlusion mapping and optional tessellation to the terrain/roads","desc":"POMSix This replaces the terrain and road shaders with POM/Tessellation compatible ones. All height data is pulled directly from the base game textures. For anyone that doesn’t know what this means, it makes the ground have depth rather than just being flat. This does not work on other materials in the game currently. I’ll be looking into possibilities at some point but for now it’s just the roads and terrain. NOTE: ","requires":[]},{"id":2648,"name":"AllGoodsTrader","category":"Traders","teaser":"This mod adds four bilingual traders. Traders buy most items; equipment trader offers repair & insurance. Automatically handles rocket ammo & ammo boxes. Dynamic registration. Pric","desc":"English This mod adds a complete full-goods trader system to the game, featuring four types of traders: Weapon Trader, Equipment Trader, Consumable Trader, and Barter Trader. It supports bilingual (Chinese and English) names, descriptions, and avatar path configurations. All traders have the ability to purchase items, while the Equipment Trader also offers repair and insurance services. The Equipment Trader can sell ","requires":[]},{"id":1972,"name":"Full Automatic Guns","category":"Weapons","teaser":"Few SMGs, Assault Rifle, Carbines are now automatic","desc":"Feel Free to edit/update, re-release the mod. I am busy in IRL, not able to maintain the mod. Added the automatic firemode of below guns for fun: Molot Arms VPO-136 Vepr-KM 7.62x39 carbine Molot Arms VPO-209 .366 TKM carbine Saiga-9 9x19 carbine ADAR 2-15 5.56x45 carbine Molot Arms VPO-101 Vepr-Hunter 7.62x51 carbine Lone Star TX-15 DML 5.56x45 carbine Soyuz-TM STM-9 Gen.2 9x19 carbine SAG AK-545 5.45x39 carbine SAG ","requires":[]},{"id":2951,"name":"CookingGrenades 4.1","category":"Tools","teaser":"CookingGrenades: enables grenade cooking, grenade parabolic tra jectory, grenade selection wheel, and medicine selection wheel features.","desc":"Overview The cooking‑grenade mechanic originates from the CookingGrenades mod developed by November75 for SPT 3.11.4, and I have added some new features myself.This mod adds a grenade cooking mechanic to SPT . Just like in real combat, you can pull the pin and hold the grenade in hand to time your throw, then release at the exact right moment so the enemy is caught by the blast in mid-air or the instant it lands — wi","requires":[]},{"id":2962,"name":"Music Extender","category":"Audio","teaser":"Are you a geneburn enjoyer? Me too. This mod expands lovely geneburn tracks for the main menu now.","desc":"Overview Want more music? Check out Addons tab! List of Tracks Inside Aerial Comprehend Contract Wars Countdown Edge Of Darkness Exfiltration Factory Groter Hired Ops Hood Intermezzo Left Behind War Goes Hot (Raw Edit) Wings 0.15 Patch OST Chronicles of Ryzhy Minutes to Midnight I will be yours 0.13.5 Patch Music Arena Main Menu Music 2026 Halloween Main Menu Music. Configuration You can enable play only custom music","requires":[]},{"id":1542,"name":"Debug Tooltip","category":"Other","teaser":"Adds debug information to tooltips for mod developers","desc":"Features Adds item and item address information to tooltips Adds tooltips to trader icons and to quest rows that show those object’s IDs Adds tooltip to empty slots to show slot ID Copy to clipboard: Ctrl-C: Copy the ID of the item/trader/quest under the cursor Ctrl-Alt-C: Copy the template ID (tpl) of items, or parent ID of empty slots Ctrl-Shift-C: Copy the whole debug tooltip Debug info and additional tooltips are","requires":[]},{"id":3175,"name":"Arena Mode","category":"Other","teaser":"Tushonka caught Unreal Tournament. Symptoms include double jumps and a complete lack of gear fear.","desc":"This is a prerelease and still heavily work in progress. Bugs may occur. Overview ArenaMode adds arena matches against AI to SPT 4.1. Select ARENA next to PMC and Scav, then choose a mode, map, equipment and mutators in the raid setup menu. Deathmatch, Tactical (WIP) and Zombies (WIP). Bots fight at full strength from the first spawn; one difficulty step, Maximum (default) or Reduced , is chosen on the Arena map scre","requires":["SAIN - Solarint's AI Modifications - Full AI Combat System Replacement","APBS - Acid's Progressive Bot System","ABPS - Acid's Bot Placement System"]},{"id":1768,"name":"RCTA - Metal Gear [FORTNITE]","category":"Clothing","teaser":"The Metal Gear collab outfits from Fortnite (but not cringe)","desc":"**RCTA - Metal Gear [FORTNITE] ** Mod Description Basically every outfit (excluding the masks) from the Metal Gear Fortnite collab, I know “fortnite” leaves a bad taste but don’t let it scare you away, they’re modeled beautifully and I made sure the proportions fit perfectly to the T∗∗∗∗∗ body. The textures left untouched fit perfectly fine too! METAL GEAR!!! Mod Includes RCTA Old Snake [Top] (B∗∗∗/U∗∗∗) (RAGMAN) RCT","requires":["WTT - CommonLib"]},{"id":2801,"name":"FSR4 Bridge","category":"Other","teaser":"Implements native FSR4 upscaler support","desc":"FSR4 Bridge - AMD FSR4 for SPT Routes the game’s FSR3 upscaler to AMD FSR4 (or the latest FSR 3.1.x as a fallback) via a native D3D11 -> D3D12 bridge. This is built using the latest FSR SDK, so it supports FSR 4.1.1 which works with RDNA3. If your card does not support FSR4 and you select it, it will auto fallback to 3.1.x. NOTE: Keep in mind, this is a bridge , which means it needs to convert dx11 output to dx12 and","requires":[]},{"id":2738,"name":"GFLVoices","category":"Audio","teaser":"Immersion ruining mod, use at your own risk","desc":"Note Too busy to update the mod rn, if you are interested, download the older version as the current one has some slight issues GFLVoices Adds the dolls’ voices from GFL2 to T∗∗∗∗∗ I will not be held accountable for any questions people ask when you use this mod or when any hardcore guy starts flaming you for it. OVERVIEW Preview Will put a new one soon Play YouTube video Adds the dolls’ voices from GFL2 to T∗∗∗∗∗ Co","requires":["WTT - CommonLib","Smooth Talker"]},{"id":3144,"name":"Sage's Door Overhaul","category":"Overhauls","teaser":"Destructive Doors & Door Interactions","desc":"Door Overhaul Doors you can actually shoot through. Shoot holes in doors + Better ways to open them such as “peek”, “open quietly”, breach doors while having your gun up and able to hipfire while breaching. Information “Real holes”. Rounds tear holes into the door itself. You can see through them and shoot through them, the rest of the door still stops bullets. Splintered edges. Holes have jagged, splintered wood aro","requires":[]},{"id":2943,"name":"Death Shadow Tweaks","category":"Items","teaser":"It's small enough to be worn with a helmet.","desc":"Gets rid of all of the death shadow variants’s conflicting items, they’re small enough to be used under a helmet.","requires":[]},{"id":2129,"name":"Air Filter Warning","category":"Hideout","teaser":"Tired of forgetting about air filter when you exit the game? Maybe this mod will help you save your precious FP-100 filters.","desc":"Air Filter Warning A simple mod that adds warning message before exiting the game when air filter is still working in your hideout. SPT 3.10.5 and 4.0 version is available on GitHub Make sure that SPT Client is not running Press download button on top of this page or head to releases page on GitHub Download correct version for your SPT Open zip file Drag and drop BepInEx directory to your SPT directory Start game and","requires":[]},{"id":3237,"name":"Euphoria-Style Ragdolls","category":"Overhauls","teaser":"Attempts to recreate Euphoria style Physics/Ragdolls in SPT.","desc":"hiii me again. it works pretty well. picture really doesnt do it justice some of these ragdolls are insane. lmk if you have any suggestions or feedback again, just like the other mod :aga: thank you so much to the goats Soap and Wretched_K for helping me test the mod and for providing early feedback :aga: like always heres claudes description. Description (TEST RELEASE. MAINLY POSTING FOR FEEDBACK/SUGGESTIONS. MADE W","requires":[]},{"id":1766,"name":"RCTA - Synaptic Rig [CODIW]","category":"Clothing","teaser":"[EARLY VERSION] The Synaptic Rig from Call of Duty : Infinite Warfare","desc":"[EARLY VERSION] - [EARLY VERSION] - [EARLY VERSION] This is the first addition to my soon to release RCTA (Random Clothing to Adorn) series. This is also my first mod for T∗∗∗∗∗ so WORK WITH ME HERE. The reason it says Alpha/Early Version everywhere is because I’m in the middle of adding LOTS of different skins and included the first version of the model I ported for feedback on which is preferred. Essentially, this ","requires":["WTT - CommonLib"]},{"id":2996,"name":"Backpack Resizer","category":"Equipment","teaser":"Change the height and width of backpacks that don't have a split pocket grid.","desc":"Backpack Resizer A config based mod that allows you to modify how large or small backpacks are. Backpacks that come from mods will be automatically detected assuming they have been loaded before this mod. So let me know if you find a backpack not being discovered by the mod itself and I will look into it. Features Change the width and height of backpacks that don’t have a split inventory grid Original backpack sizes ","requires":[]},{"id":2855,"name":"Dev Tools","category":"Other","teaser":"A testing kit for mod work: stand in the fire while you read your logs, mag-dump without reloading, and watch every bot on the map through the walls. For building mods, not for bea","desc":"Description Overview The kit I use to test my own mods without the game getting in the way: build the situation you need, hold it still, and read exactly what happened. Everything is off by default and lives in F12. It isn’t a passive overlay. It spawns, freezes and kills bots, steers your own shots and hands you items — a workbench, not something to take into a raid you care about. Staying alive while you work Invin","requires":[]},{"id":2894,"name":"Task List Locations","category":"Other","teaser":"Increase location information in Task List","desc":"Task List Locations is a quality-of-life modification for SPT that enhances the quest tracking experience by adding detailed location information. Works also for a bunch most popular trader quests (e.g. lotus, scorpion etc).","requires":["Task List Fixes"]},{"id":3134,"name":"Keymaster","category":"Other","teaser":"Stop digging for keys. Keymaster case packs the right keys and cash for your map before every raid, and puts the spares away after.","desc":"I got tired of digging through a key tool before every raid, so I made the keys come to me. Keymaster adds two items. The KM Case rides in your secure container and is packed before each PMC raid with the keys for the map you picked, plus the money you want to carry. When you get back, spare keys and excess money go home on their own. The KM Vault sits in your stash and holds your whole key collection, sorted by map.","requires":[]},{"id":2810,"name":"Kill&Bill - Quest Condition Overhaul","category":"Quests","teaser":"Turns existing quests into kill, dogtag, or money handover objectives while preserving quest chains, traders, and rewards.","desc":"Kill & Bill - Quest Completion Overhaul Traders no longer care how the job gets done. They only care about the result. In the end, every quest comes down to three things: Kill the target. Bring back proof. Pay the bill. Kill & Bill replaces existing quest completion requirements with a more direct, mercenary-style system built around kills, PMC dogtags, and money. No more running in circles. No more checklist busywor","requires":[]},{"id":2966,"name":"PresetTrader","category":"Traders","teaser":"Your new favorite rip-off artist, selling saved builds and gear at brutal prices.","desc":"A trader for your saved weapon builds, pre-configured gear/armor presets, and gunsmith weapon presets Your saved weapon builds are automatically synced to the trader — including added, edited, and deleted builds. Open or refresh the trader to flip between your builds+gear and the bundled weapon presets. All items have unlimited stock. tag: Weapon Presets Gear Presets Loadout","requires":[]},{"id":3231,"name":"Lawnmower","category":"Scripting","teaser":"A metaphorical lawnmower that mows the grass in your raids. It's brutally good at its job, mostly...","desc":"Disclaimer: no AI was used in the making of this mod Background This has been in the works for a while! With permission from CWX, I decided to port and ultimately rewrite the mod formerly known as GrassCutter with help from Terkoiz. I also gave it a new, more… humorous name. I’m sure y’all will appreciate it. What is this? It’s a very simple mod that mows (disables) all the grass on the map you’re playing. It can be ","requires":[]},{"id":2740,"name":"Default Auto Fire Mode","category":"Tools","teaser":"Automatically switches weapons to full-auto whenever you draw them into your hands.","desc":"Overview Inspired by Default Fire Mode Fixer by acidphantasm but using a different approach. It switches weapons to full-auto whenever you draw them into your Hands, basically double-tapping B but without the animation. This has the benefit that it works with ALL weapons, whether bought or looted, vanilla and modded alike. If you switch to semi-automatic and change weapons, it will revert to auto the next time you dr","requires":[]},{"id":2623,"name":"Refined Flea Offer List","category":"Scripting","teaser":"Only show cheapest offers for each item in flea category page. Smarter display Ruble, Full-state, different weapon & armor builds.","desc":"Abstract Smarter and easier view of flea! Help you hide those duplicate offers when linked search or browse categories. Can manually show additional cheapest Ruble offers or full-state items in list. Different weapon or armor builds are identified and shown together. Customize functions in F12 menu Main Activation No GP Offer Hide all GP coin offers on normal flea page. Hide Disabled Offers Hide offers that can’t be ","requires":[]},{"id":3358,"name":"GamePanelHUD","category":"UI","teaser":"All-in-one HUD for SPT 4.1.6 — compass with exfil/airdrop/quest markers, ammo counter, health bars, hit direction, kill feed and grenade count. Ported build; KmyTarkovApi v2.0.0 is","desc":"What this is Community port of kmyuhkyuk’s GamePanelHUD + its dependency KmyTarkovApi , adapted to SPT 4.1.6 . Upstream stopped at 3.4.0 / 1.5.0 (SPT 4.0). Gameplay, layout and defaults are unchanged — only the 4.0 → 4.1.6 interface adaptation was done. KmyTarkovApi is bundled , no separate download needed. Authorized by the author Published with the explicit written permission of kmyuhkyuk: “I authorize dustinmoon78","requires":[]},{"id":3064,"name":"Realistic PMC Names","category":"Bots","teaser":"8,000 realistic PMC identities. Unique callsigns. Plus 300 realistic Flea Market identities.","desc":"Realistic PMC Names What’s in a name? There are some fantastic mods for SPT that add new factions, characters and encounters to the game. I wanted something that would complement them while making the wider SPT world feel just a little more believable. In live Tushonka, PMC gamer tags make perfect sense. They’re other players. In SPT, though, every PMC we encounter is ultimately another character inhabiting our singl","requires":[]},{"id":3126,"name":"MassivesoftCore Update 4.1.5","category":"Tools","teaser":"MassivesoftCore Update 4.1.5","desc":"4.1.5 updates for","requires":[]},{"id":2835,"name":"RCTA - Ghost [WARZONE 1]","category":"Clothing","teaser":"Simon \"Ghost\" Riley from Call of Duty: Warzone 1","desc":"RCTA - Ghost [Warzone 1] This mod adds Ghost into T∗∗∗∗∗. You can now play as Ghost wowww. Mod Includes: RCTA Ghost Jawbone A [Top] (B∗∗∗/U∗∗∗) (RAGMAN) RCTA Ghost Jawbone B [Top] (B∗∗∗/U∗∗∗) (RAGMAN) RCTA Ghost Jawbone C [Top] (B∗∗∗/U∗∗∗) (RAGMAN) RCTA Ghost Jawbone D [Top] (B∗∗∗/U∗∗∗) (RAGMAN) RCTA Ghost Jawbone [Bottom] (B∗∗∗/U∗∗∗) (RAGMAN) RCTA Ghost Jawbone A [Head] (B∗∗∗/U∗∗∗) RCTA Ghost Jawbone B [Head] (B∗∗∗/","requires":["WTT - CommonLib"]},{"id":3047,"name":"Deploy Screen Overhaul","category":"Overhauls","teaser":"You’ve spent enough time staring at the same loading screen. So have I.","desc":"Deploy Screen Overhaul Replaces the raid loading screen with the map you’re actually loading into. Vanilla puts your PMC in the main menu room behind a strip of small banners. It’s the same screen on every map, every time. This makes it a full-screen picture of where you’re going, lit for the time of day and weather of your raid. Features Map art. A full-screen picture of the map you picked, instead of the menu room.","requires":[]},{"id":3153,"name":"Skill Cap 100","category":"Overhauls","teaser":"Raise Tushonka skills from 51 to 100 - effects keep scaling (level 100 is about 2x level 50). Elite effects unlock at 100 by default, or at 51 with a 2x bonus at 100. Client plugin","desc":"Skill Cap 100 Raises the SPT skill cap from 51 to 100 (configurable up to 1000). Levels 52–100 keep vanilla per-level effect scaling, so level 100 is roughly 2× level 50. Requires both parts: Server mod: SPT_Runtime/user/mods/ Client plugin: BepInEx/plugins/ Restart the server and game after installing. Main Features Cap: 51 → 100. 100 XP per level, 10000 XP total. Effects keep scaling from 52–100; level 100 is never","requires":[]},{"id":3434,"name":"Fums' 1.3 Customs Backport","category":"Locations","teaser":"Backports the 1.3 Customs to SPT 4.1. Reshala's bunkhouse is open for looting!","desc":"Customs from version 1.3.0 of the base game (client build 48484), backported to SPT 4.1.6. It opens Reshala’s bunkhouse and adds the 1.x loot, extracts and raid settings. Reshala’s bunkhouse key can be sold on the flea, and it is in Reshala’s loot pool at live rates. Please note: this map is ported from the live game, so some areas may still have issues. If you find one, please open an issue for it. I can only fix wh","requires":["WTT - CommonLib","WTT - Content Backport"]},{"id":2731,"name":"Linked Search In Stash","category":"Tools","teaser":"Extends Tushonka's Linked Search to your own stash. Adds a separate context-menu action that opens the stash search window filtered to items that are actually compatible with the s","desc":"Overview Vanilla Linked Search only searches the flea market. This mod adds Linked Search in Stash - a new right-click option that searches your stash for compatible parts instead. The original flea market Linked Search is unchanged. Features New context menu entry - “Linked Search in Stash”, placed between Linked Search and Needed Search , using the same icon as Linked Search Stash-only search - opens the built-in s","requires":[]},{"id":1623,"name":"Bronzemanmode by KcY   >3.9 port","category":"Overhauls","teaser":"For true zero to hero experience, no trader/flea stock until you unlock it through raid extract or quest. Highly customizable.","desc":"PainRUS is working on the mod after version 2.0.0. This is the github link where you can get the newer versions, because of Forge policy we cant publish it on forge. If you want to earn the better gear this is for you, all trader and flea items are unlocked by raid extract and quest completion. Original mod by KcY Bronzemanmode , i only made it work on 3.9 if he updates the original this will be deleted. ALP is reall","requires":[]},{"id":2652,"name":"Fair Progression","category":"Overhauls","teaser":"Automatically rebalances quest XP to preserve vanilla progression when modded quests are installed.","desc":"Adding a few custom traders can put you at level 30 while you’re still working through early quests. FairProgression automatically rebalances quest XP so you can play those extra quests at a pace closer to vanilla. It balances rewards around trader loyalty levels and can give tougher quests a bigger share when their original reward is low. Want to level a little faster? Open FairProgression in the SPT web menu and mo","requires":[]}]
+
+请直接输出 JSON，不要写其他内容。
