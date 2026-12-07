@@ -155,19 +155,23 @@ ODDBA 数据与 The Forge 完全独立，禁止合并进 `data/mods.json`。
 
 ```powershell
 cd d:\tkfmodtool
-python scripts\fetch_oddba.py                     # 抓全站 mod 板块（默认，含交流区/皮肤区等）
-python scripts\fetch_oddba.py --only 6j7T4fg0Wtv  # 只抓指定板块
-python scripts\fetch_oddba.py --pages 2           # 每个板块只抓 2 页（调试）
-python scripts\fetch_oddba.py --all-boards        # 连水吧/疑难解答等纯讨论板块也抓（很慢）
-python scripts\fetch_oddba.py --keep-no-download  # 没附件/网盘的讨论帖也保留
+
+# 完整更新（推荐顺序）：先抓列表到临时文件，不覆盖线上数据
+python scripts\fetch_oddba.py --cookie-file data\oddba_cookie.txt --out cache\oddba_crawl.json
+python scripts\enrich_oddba.py --input cache\oddba_crawl.json --refresh-41 --refresh-newer
+python scripts\fetch_oddba.py --filter-spt 4.1.6 --input cache\oddba_crawl.json --out data\oddba_mods.json
+
+# 调试
+python scripts\fetch_oddba.py --only 6j7T4fg0Wtv --pages 1 --out tmp\oddba_test.json
 python scripts\fetch_oddba.py --list-boards       # 列出板块 slug
+python scripts\fetch_oddba.py --keep-no-download  # 没附件/网盘的讨论帖也保留
 ```
 
 默认跳过 12 个纯讨论/求助/公告板块（水吧、新人报道、疑难解答、官方发布区、教程、资源求助、其他游戏区），列表见脚本里的 `DEFAULT_SKIP`。`SPT授权Mod` 板块几乎全是 The Forge 的搬运/汉化，站内原创 mod 主要散落在 `客户端Mods`、皮肤区、`其他`、`MG-Mod专区`、`Project Fika` 等板块，所以默认全抓。
 
 输出：
 
-- `data/oddba_mods.json`：站内发布的 mod（含衍生版）。
+- `--out` 指定的文件（默认 `data/oddba_mods.json`）：站内发布的 mod（含衍生版）。
 - `cache/oddba_excluded.json`：被剔除的“原名搬运”。
 - `cache/oddba_boards.json`：各板块抓取统计。
 
@@ -193,12 +197,12 @@ python scripts\fetch_oddba.py --list-boards       # 列出板块 slug
 | `port` | 含 移植、反向移植、适配版 | 保留，附 `forge_match` |
 | `improved` | 含 改进版、优化版、重制版、续作、魔改、修改美化、大修 | 保留，附 `forge_match` |
 
-判重方式（任一命中）：
+判重方式：
 
-1. 正文/标题出现 `sp-mod.com/mod/<id>`；
-2. 标题+摘要出现 Forge mod 的特征短语（完整英文名、英文名前两词、slug 前两段、少见品牌词整词匹配）。
+1. **强命中（剔除）**：正文/标题出现 `sp-mod.com/mod/<id>`；或标题+摘要出现 Forge mod 的完整名/前两词短语。
+2. **弱命中（只提示，不剔除）**：只撞到罕见品牌词（如 `sentinel`、`universal`）。同品牌的不同系列、同名小工具都会撞词，早期把这当成搬运会误删站内原创（实际踩过：SENTINEL Min、HideoutQoL 被误判），现在只写 `forge_hint` 字段。
 
-被剔除项写进 `cache/oddba_excluded.json`，含命中的 `forge_match`，方便人工复核。
+被剔除项写进 `cache/oddba_excluded.json`，含命中的 `forge_match`，方便人工复核；弱命中在记录的 `forge_hint` 里。
 
 ### 7.4 登录 / 金币帖
 公开列表、附件名、下载次数不需要登录。**金币付费帖**（`coins > 0` 或 `need_login = true`）的附件链接可能要求登录后才能下载。
@@ -219,12 +223,18 @@ python scripts\fetch_oddba.py --cookie-file data\oddba_cookie.txt
 
 `data/oddba_cookie.txt` 含账号凭证，**不要提交/外传**。
 
-### 7.5 筛选 4.1 与生成简介
+### 7.5 补全详情、筛选指定 SPT 版本
 
-1. `python scripts\enrich_oddba.py`：逐帖补全详情，缓存到 `cache/oddba_detail/<post_id>.json`（支持断点续跑，`--only-missing`）。
-   - 从标题/标签/正文提取支持的 SPT 版本（4.0 / 4.1.x / 5.0 / 3.x）。
-   - 生成简介 `summary`：去掉作者/授权/安装/网盘/QQ 群等噪声，取前 1–2 句。
-2. `python scripts\fetch_oddba.py --filter-41`：只保留支持 4.1.x 的条目，把 `summary`、`versions` 写回 `data/oddba_mods.json`；被剔除的写到 `cache/oddba_not41.json`，原始全量备份在 `cache/oddba_all.json`。
+1. `python scripts\enrich_oddba.py --input cache\oddba_crawl.json --refresh-41 --refresh-newer`
+   - 逐帖补全详情，缓存到 `cache/oddba_detail/<post_id>.json`。
+   - `--refresh-41`：只重抓“没缓存”或“缓存/标题里出现 4.1”的帖子，比全量重抓快很多；`--refresh-newer` 额外补帖子有新回复的条目；`--force` 全量重抓。
+   - 版本与模组版本解析统一在 `scripts/oddba_parse.py`，覆盖这些写法：`【SPT4.1.6】`、`#4.1.6` 标签块、`适用版本：SPT 4.1.6`、`4.1.6-2026-12-03`、`SPT5.0.0BE`、`STP5.0.0BE`（站点拼写错误）、全角数字；模组版本支持 `v1.2.3`、`版本更新2.2.6`、`名1.2.3`，并排除 SPT 版本号。
+   - 同时提取正文里的网盘/附件链接（`links`）与下载迹象（`download_hint`），用于判断“有没有下载入口”。
+2. `python scripts\fetch_oddba.py --filter-spt 4.1.6 --input cache\oddba_crawl.json --out data\oddba_mods.json`
+   - 只保留支持目标版本的条目；`4.1.x`/`4.1` 泛称视为兼容任意 4.1 小版本。
+   - 写回 `versions`、`spt_version`、`summary`；`stats` 里给出 `kept_exact`（明确写 4.1.6）与 `kept_generic`（泛称 4.1.x）。
+   - 被剔除项写到 `cache/oddba_not41.json`；首次筛选前的全量备份在 `cache/oddba_all.json`。
+   - 其他目标版本用 `--filter-spt 5.0`；旧参数 `--filter-41` 仍保留，等价于任意 4.1.x。
 
 ### 7.6 站内下载 / 金币 / 评论
 
@@ -238,5 +248,6 @@ python scripts\fetch_oddba.py --cookie-file data\oddba_cookie.txt
 
 - 站点结构变更时需同步更新 `scripts/fetch_oddba.py` 的接口路径与字段映射。
 - 前端已接入 `oddba_mods.json`：侧栏“全部 → spmod / oddba → 板块”分类，列表行与 spmod 同网格，详情弹窗支持多附件下载。
-- 默认丢弃没有附件/网盘链接的帖子（`has_download=false`，多为纯讨论帖）；需要时加 `--keep-no-download`。
-- 下载链接只从列表摘要（约 400 字）里识别，链接藏在长文后面的帖可能被误判为无下载。
+- 默认丢弃没有附件/网盘链接的帖子（`has_download=false`，多为纯讨论帖）；金币/登录可见帖例外——列表里附件是隐藏的，保留下来交给详情和筛选判断。
+- 下载链接只从列表摘要（约 400 字）里识别，链接藏在长文后面的帖可能被误判为无下载；这类帖如果正文有 `下载/网盘/附件` 字样仍会保留，详情补全会补出 `links`。
+- 判重里“弱命中”只写 `forge_hint`，不再剔除；同一品牌的不同系列不会互相误删。

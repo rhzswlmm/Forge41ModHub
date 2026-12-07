@@ -1,12 +1,14 @@
-#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
 """补全 ODDBA 帖子详情：判断支持的 SPT 版本、生成简介、补附件/金币信息。
 
 结果缓存到 cache/oddba_detail/<post_id>.json（可断点续跑），不直接改 mods.json。
 
 用法:
-  python scripts/enrich_oddba.py                 # 全量补全（约 1 小时）
-  python scripts/enrich_oddba.py --limit 200     # 只补前 200 条（调试）
-  python scripts/enrich_oddba.py --only-missing  # 只补还没缓存的
+  python scripts/enrich_oddba.py                        # 全量补全（约 1 小时）
+  python scripts/enrich_oddba.py --only-missing         # 只补还没缓存的
+  python scripts/enrich_oddba.py --refresh-newer        # 只补没缓存或帖子有更新的
+  python scripts/enrich_oddba.py --force                # 无视缓存全部重抓
+  python scripts/enrich_oddba.py --input cache/oddba_crawl.json --refresh-newer
 """
 from __future__ import annotations
 
@@ -21,6 +23,13 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
+
+from oddba_parse import (
+    detect_spt_versions as detect_versions,
+    extract_links,
+    extract_mod_version,
+    has_download_hint,
+)
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -50,14 +59,15 @@ def post_json(path: str, data: dict, cookie: str, retries: int = 4) -> dict:
         "User-Agent": UA,
         "Content-Type": "application/x-www-form-urlencoded",
         "Referer": BASE + "/",
-        "Cookie": cookie,
         "Accept": "application/json, text/plain, */*",
     }
+    if cookie:
+        headers["Cookie"] = cookie
     last = None
     for i in range(1, retries + 1):
         sleep_rate()
+        req = urllib.request.Request(BASE + path, data=body, headers=headers)
         try:
-            req = urllib.request.Request(BASE + path, data=body, headers=headers)
             with urllib.request.urlopen(req, timeout=40) as r:
                 return json.loads(r.read().decode("utf-8", "replace"))
         except urllib.error.HTTPError as e:
@@ -70,37 +80,6 @@ def post_json(path: str, data: dict, cookie: str, retries: int = 4) -> dict:
             last = str(e)
             time.sleep(2 * i)
     raise RuntimeError(f"{path} 失败：{last}")
-
-
-VER_PAT = re.compile(r"(?<![\d.])([345])\.(\d+)(?:\.(\d+))?(?:\s*BE)?", re.I)
-VER_X_PAT = re.compile(r"(?<![\d.])([345])\.[xX](?![a-z0-9])")
-
-
-def detect_versions(text: str) -> list[str]:
-    """从文本里提取 3.x/4.0/4.1/5.0 版本标记，归一成 4.1.6 / 4.1.x / 4.1 这类。"""
-    out = set()
-    for m in VER_X_PAT.finditer(text or ""):
-        major = m.group(1)
-        if major == "4":
-            out.add("4.1.x")
-        elif major == "5":
-            out.add("5.0")
-        elif major == "3":
-            out.add("3.x")
-    for m in VER_PAT.finditer(text or ""):
-        major, minor, patch = m.group(1), m.group(2), m.group(3)
-        if major == "4" and minor == "1":
-            if patch:
-                out.add(f"4.1.{patch}")
-            else:
-                out.add("4.1.x")
-        elif major == "4" and minor == "0":
-            out.add("4.0")
-        elif major == "5":
-            out.add("5.0")
-        elif major == "3":
-            out.add("3.x")
-    return sorted(out)
 
 
 def strip_html(text: str) -> str:
@@ -179,18 +158,38 @@ def load(path: Path, default):
         return default
 
 
+def parse_iso(value) -> datetime | None:
+    if not value:
+        return None
+    try:
+        return datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--only-missing", action="store_true")
+    ap.add_argument("--refresh-newer", action="store_true",
+                    help="只补没缓存、或帖子 updated_at 晚于缓存 fetched_at 的条目")
+    ap.add_argument("--refresh-41", action="store_true",
+                    help="只补没缓存、或缓存/标题里出现 4.1 的条目（用于更新 4.1.x 目录）")
+    ap.add_argument("--force", action="store_true", help="无视缓存全部重抓")
+    ap.add_argument("--input", default=str(DATA / "oddba_mods.json"))
     ap.add_argument("--cookie-file", default=str(DATA / "oddba_cookie.txt"))
     args = ap.parse_args()
 
-    cookie = Path(args.cookie_file).read_text(encoding="utf-8").strip()
-    payload = load(DATA / "oddba_mods.json", {}) or {}
+    cookie = ""
+    try:
+        cookie = Path(args.cookie_file).read_text(encoding="utf-8").strip()
+    except OSError:
+        pass
+    payload = load(Path(args.input), {}) or {}
     mods = payload.get("mods") or []
     if not mods:
-        print("没有 data/oddba_mods.json，先跑 fetch_oddba.py"); sys.exit(1)
+        print(f"没有可补全的数据：{args.input}；先跑 fetch_oddba.py")
+        sys.exit(1)
     CACHE.mkdir(parents=True, exist_ok=True)
 
     targets = mods[: args.limit] if args.limit else mods
@@ -200,9 +199,26 @@ def main() -> None:
         if not pid:
             continue
         p = CACHE / f"{pid}.json"
-        if args.only_missing and p.exists():
+        if not p.exists() or args.force:
+            todo.append(m)
             continue
-        todo.append(m)
+        if not (args.only_missing or args.refresh_newer or args.refresh_41):
+            todo.append(m)  # 默认：全量重抓
+            continue
+        cached = load(p, {}) or {}
+        refetch = False
+        if args.refresh_41:
+            versions = [str(v) for v in (cached.get("versions") or [])]
+            versions += detect_versions(
+                m.get("title") or "", " ".join(m.get("tags") or []), m.get("snippet") or "")
+            refetch = any(v.startswith("4.1") for v in versions)
+        if not refetch and args.refresh_newer:
+            cached_at = parse_iso(cached.get("fetched_at"))
+            post_at = parse_iso(m.get("updated_at") or m.get("post_date"))
+            if cached_at is None or (post_at and post_at > cached_at):
+                refetch = True
+        if refetch:
+            todo.append(m)
 
     log(f"待补全 {len(todo)} / {len(mods)} 条")
     done = 0
@@ -217,15 +233,18 @@ def main() -> None:
         content = d.get("content") or ""
         text = strip_html(content)
         title = d.get("title_text") or m.get("title") or ""
-        versions = detect_versions(" ".join([title, " ".join(m.get("tags") or []), text[:4000]]))
+        versions = detect_versions(" ".join([title, " ".join(m.get("tags") or []), text[:8000]]))
         rec = {
             "post_id": pid,
             "title": title,
             "versions": versions,
+            "mod_version": extract_mod_version(title, versions),
             "summary": build_summary(content, title),
             "content_len": len(text),
             "files": d.get("post_file") or {},
             "netdisk": d.get("netdisk_files") or [],
+            "links": extract_links(content),
+            "download_hint": has_download_hint(content),
             "coins": float(d.get("power_price") or 0),
             "has_access": bool(d.get("has_access", True)),
             "comment_power": d.get("comment_power"),

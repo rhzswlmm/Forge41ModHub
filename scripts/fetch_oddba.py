@@ -38,6 +38,8 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
+import oddba_parse as op
+
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 CACHE = ROOT / "cache"
@@ -212,6 +214,31 @@ class ForgeIndex:
         "version", "patch", "tool", "tools", "addon", "plugin", "plugins",
         "continued", "update", "updated", "new", "fix", "fixes", "pack",
     }
+    # 生态/技术/泛用词：这些词出现在名字里也不代表品牌，不能拿来做“站外已有”匹配。
+    # 例：帖子正文写 BepInEx、Server、CommonLib，不能因此判定为 ASBP / SVM / WTT 的搬运。
+    TECH_GENERIC = {
+        "bepinex", "harmony", "server", "client", "commonlib", "framework",
+        "library", "module", "plugin", "loader", "patcher", "manager", "editor",
+        "config", "configs", "settings", "support", "dll", "exe", "zip", "rar",
+        "json", "unity", "assetbundle", "asset", "bundle", "texture", "textures",
+        "model", "models", "animation", "anims", "sound", "audio", "map", "maps",
+        "item", "items", "weapon", "weapons", "trader", "traders", "quest",
+        "quests", "hideout", "bot", "bots", "fika", "tarkov", "escape", "from",
+        "aki", "eft", "api", "sdk", "ui", "hud", "gui", "modding", "modder",
+        "download", "install", "file", "files", "folder", "option", "options",
+        "feature", "features", "performance", "optimization", "optimizations",
+        "qol", "quality", "life", "visual", "graphics", "shader", "shaders",
+        "effect", "effects", "launcher", "profile", "profiles", "save", "saves",
+        "data", "database", "web", "python", "node", "net", "dotnet", "csharp",
+        "java", "script", "scripts", "code", "source", "open", "free", "paid",
+        "demo", "beta", "alpha", "test", "testing", "universal", "value",
+        "better", "simple", "advanced", "custom", "dynamic", "smart", "fast",
+        "quick", "enhanced", "improved", "realistic", "classic", "modern",
+        "minimal", "lite", "core", "plus", "extended", "ultimate", "ultra",
+    }
+
+    def _generic(self, tok: str) -> bool:
+        return tok in self.GENERIC or tok in self.TECH_GENERIC
 
     def __init__(self, mods: list[dict]):
         self.by_id: dict[int, str] = {}
@@ -237,13 +264,15 @@ class ForgeIndex:
             if len(n) >= 8:
                 phrases.setdefault(n, label)
             nt = n.split()
-            if len(nt) >= 2 and len(" ".join(nt[:2])) >= 8:
+            if (len(nt) >= 2 and len(" ".join(nt[:2])) >= 8
+                    and not any(self._generic(t) for t in nt[:2])):
                 phrases.setdefault(" ".join(nt[:2]), label)
             st = s.split()
-            if len(st) >= 2 and len(" ".join(st[:2])) >= 8:
+            if (len(st) >= 2 and len(" ".join(st[:2])) >= 8
+                    and not any(self._generic(t) for t in st[:2])):
                 phrases.setdefault(" ".join(st[:2]), label)
             for tok in set(nt + st):
-                if tok in self.GENERIC or tok.isdigit():
+                if self._generic(tok) or tok.isdigit():
                     continue
                 # 只收“罕见品牌词”：长词 df<=3，4 字母词 df<=2
                 if (len(tok) >= 5 and df.get(tok, 99) <= 3) or (len(tok) == 4 and df.get(tok, 99) <= 2):
@@ -278,9 +307,13 @@ class ForgeIndex:
             return str(mid), self.by_id.get(mid) or f"sp-mod #{mid}"
         return None
 
-    def match_by_name(self, title: str, content: str) -> tuple[str, str] | None:
+    def _hay(self, title: str, content: str) -> str:
         clean = TAG_STRIP.sub(" ", title or "")
-        hay = norm(clean + " " + (content or ""))
+        return norm(clean + " " + (content or ""))
+
+    def match_phrase(self, title: str, content: str) -> tuple[str, str] | None:
+        """强匹配：出现 Forge mod 的完整名/前两词短语。命中即视为站外已有。"""
+        hay = self._hay(title, content)
         if not hay:
             return None
         if self.phrase_re:
@@ -288,13 +321,27 @@ class ForgeIndex:
             if m:
                 key = m.group(1)
                 return key, self.phrase_map.get(key, "")
-        # 单词特征只做“整词相等”，避免 exfil 命中 sptexfilnow 这类误判
+        return None
+
+    def match_token(self, title: str, content: str) -> tuple[str, str] | None:
+        """弱匹配：只命中了罕见的英文品牌词（如 sentinel）。
+
+        词相同不代表同一个 mod（同作者的新系列、同名词都会撞），只作为提示，
+        不用于剔除，避免把真正的站内原创误判成搬运。
+        """
+        hay = self._hay(title, content)
+        if not hay:
+            return None
         if self.token_re:
             m = self.token_re.search(hay)
             if m:
                 key = m.group(1)
                 return key, self.token_map.get(key, "")
         return None
+
+    def match_by_name(self, title: str, content: str) -> tuple[str, str] | None:
+        """兼容旧调用：短语优先，其次品牌词。"""
+        return self.match_phrase(title, content) or self.match_token(title, content)
 
 
 def strip_html(text: str) -> str:
@@ -320,31 +367,17 @@ def parse_size_bytes(text: str) -> int:
 
 
 def normalize_title(title: str) -> tuple[str, str, str]:
-    """返回（清洗后的名称, 版本, SPT 版本）。"""
-    title = html.unescape(title or "")
-    brackets = re.findall(r"[【\[]([^】\]]*)[】\]]", title)
-    spt = ""
-    for b in brackets:
-        if re.search(r"spt|\bBE\b", b, re.I):
-            m = re.search(r"(\d+\.\d+(?:\.\d+)?(?:\s*BE)?)", b, re.I)
-            if m:
-                spt = m.group(1).replace(" ", "")
-                break
-    core = re.sub(r"\s+", " ", TAG_STRIP.sub(" ", title)).strip(" -–—·|")
+    """返回（清洗后的名称, 模组版本, 展示用 SPT 版本）。
+
+    站点标题格式不统一，版本判断交给 oddba_parse：先找 SPT 版本，再排除它们
+    找模组版本（v 前缀 / 版本字样 / 末尾裸版本）。
+    """
+    raw = html.unescape(title or "")
+    versions = op.detect_spt_versions(raw)
+    core = re.sub(r"\s+", " ", TAG_STRIP.sub(" ", raw)).strip(" -–—·|")
     if not core:
-        core = title
-    version = ""
-    m = re.search(r"[vV]\s?(\d+\.\d+(?:\.\d+)?)", core)
-    if m:
-        version = "v" + m.group(1)
-    else:
-        for m2 in re.finditer(r"(\d+\.\d+(?:\.\d+)?)", core):
-            v = m2.group(1)
-            if spt and v in spt:
-                continue
-            version = "v" + v
-            break
-    return core, version, spt
+        core = re.sub(r"\s+", " ", raw).strip()
+    return core, op.extract_mod_version(raw, versions), op.display_spt(versions)
 
 
 DETAIL_CACHE = CACHE / "oddba_detail"
@@ -354,23 +387,31 @@ def _detail(pid) -> dict | None:
     return read_json(DETAIL_CACHE / f"{pid}.json", None)
 
 
-def _supports41(m: dict) -> tuple[bool, dict | None]:
-    """优先用详情缓存里的版本标记；没有缓存就退回标题/标签/摘要。"""
+def record_versions(m: dict) -> list[str]:
+    """帖子支持的 SPT 版本：优先详情缓存，其次标题/标签/摘要。"""
     d = _detail(m.get("post_id"))
     if d and d.get("versions"):
-        return any(str(v).startswith("4.1") for v in d["versions"]), d
-    hay = " ".join([m.get("title") or "", " ".join(m.get("tags") or []), m.get("snippet") or ""])
-    if re.search(r"5\.0|5\.x", hay, re.I) and not re.search(r"4\.1", hay):
-        return False, d
-    return bool(re.search(r"4\.1", hay)), d
+        return [str(v) for v in d["versions"]]
+    return op.detect_spt_versions(
+        m.get("title") or "", " ".join(m.get("tags") or []), m.get("snippet") or "")
+
+
+def supports_target(m: dict, target: str) -> bool:
+    versions = record_versions(m)
+    if target == "4.1.x":
+        return any(v.startswith("4.1") for v in versions)
+    return op.supports_spt(versions, target)
 
 
 def normalize_record(rec: dict) -> dict:
     """补展示字段：名称、版本、SPT 版本、附件数、总大小。"""
+    versions = op.detect_spt_versions(
+        rec.get("title") or "", " ".join(rec.get("tags") or []), rec.get("snippet") or "")
     name, version, spt = normalize_title(rec.get("title") or "")
     rec["display_name"] = name
     rec["version"] = version
-    rec["spt_version"] = spt
+    rec["spt_versions"] = versions
+    rec["spt_version"] = spt or op.display_spt(versions)
     files = rec.get("files") or []
     rec["file_count"] = len(files)
     rec["size_bytes"] = sum(parse_size_bytes(f.get("size")) for f in files)
@@ -492,7 +533,10 @@ def to_record(item: dict, board: dict) -> dict:
     tags = [t.get("name") for t in (item.get("tag_list") or []) if t.get("name")]
     price = float(item.get("power_price") or 0)
     snippet = strip_html(item.get("content") or "")[:400]
-    has_download = bool(files or netdisk) or bool(DOWNLOAD_HINT.search(snippet))
+    links = op.extract_links(item.get("content") or "")
+    has_download = (bool(files or netdisk or links)
+                    or bool(DOWNLOAD_HINT.search(snippet))
+                    or op.has_download_hint(snippet))
     rec = {
         "post_id": item.get("post_id"),
         "title": html.unescape(item.get("title_text") or strip_html(item.get("title") or "")),
@@ -511,6 +555,7 @@ def to_record(item: dict, board: dict) -> dict:
         "tags": tags,
         "files": files,
         "netdisk": netdisk,
+        "links": links,
         "coins": price,
         "need_login": bool(not item.get("has_access", True) or price > 0),
         "has_download": has_download,
@@ -531,19 +576,22 @@ def main() -> None:
     ap.add_argument("--cookie", default="", help="直接给 Cookie 字符串（也可用 --cookie-file）")
     ap.add_argument("--normalize-only", action="store_true", help="不抓取，只整理已有的 data/oddba_mods.json")
     ap.add_argument("--filter-41", action="store_true", help="只保留支持 SPT 4.1.x 的 mod，并写入简介")
+    ap.add_argument("--filter-spt", default="", help="只保留支持指定 SPT 版本的 mod（如 4.1.6），并写入简介")
+    ap.add_argument("--input", default=str(DATA / "oddba_mods.json"), help="整理/筛选模式的输入文件")
+    ap.add_argument("--out", default=str(DATA / "oddba_mods.json"), help="抓取/筛选结果输出文件")
     ap.add_argument("--cookie-file", default="", help="Cookie 文件路径（可选）")
     ap.add_argument("--list-boards", action="store_true", help="只打印板块清单")
     ap.add_argument("--quiet", action="store_true")
     args = ap.parse_args()
 
     if args.normalize_only:
-        path = DATA / "oddba_mods.json"
-        payload = read_json(path, None)
+        in_path, out_path = Path(args.input), Path(args.out)
+        payload = read_json(in_path, None)
         if not payload:
-            print(f"没有可整理的数据：{path}"); return
+            print(f"没有可整理的数据：{in_path}"); return
         mods = [normalize_record(m) for m in (payload.get("mods") or [])]
         payload["mods"] = mods
-        write_json(path, payload)
+        write_json(out_path, payload)
         nover = sum(1 for m in mods if not m.get("version"))
         nospt = sum(1 for m in mods if not m.get("spt_version"))
         zero = sum(1 for m in mods if not m.get("file_count"))
@@ -552,41 +600,59 @@ def main() -> None:
               f"无附件 {zero}，附件总大小 {total / (1024 ** 3):.1f} GB")
         return
 
-    if args.filter_41:
-        path = DATA / "oddba_mods.json"
-        payload = read_json(path, None)
+    target = args.filter_spt or ("4.1.x" if args.filter_41 else "")
+    if target:
+        in_path, out_path = Path(args.input), Path(args.out)
+        payload = read_json(in_path, None)
         if not payload:
-            print(f"没有可筛选的数据：{path}"); return
-        backup = CACHE / "oddba_all.json"
-        if not backup.exists():
-            write_json(backup, payload)
+            print(f"没有可筛选的数据：{in_path}")
+            return
+        write_json(CACHE / "oddba_all.json", payload)  # 每次筛选前保存一份全量
         kept, dropped = [], []
         for m in payload.get("mods") or []:
-            ok, d = _supports41(m)
-            if not ok:
+            if not supports_target(m, target):
                 dropped.append(m)
                 continue
-            if d:
-                m["versions"] = d.get("versions") or []
-                if d.get("summary"):
-                    m["summary"] = d["summary"]
-                if d.get("files"):
-                    raw = d["files"]
-                    if isinstance(raw, dict):
-                        m["hide_files"] = raw.get("hide") or []
-                coins = float(d.get("coins") or m.get("coins") or 0)
-                if coins > 0:
-                    m["paid"] = bool(d.get("has_access", True))
+            versions = record_versions(m)
+            m["versions"] = versions
+            m["spt_version"] = op.display_spt(versions) or target
+            d = _detail(m.get("post_id")) or {}
+            if d.get("mod_version") and not m.get("version"):
+                m["version"] = d["mod_version"]
+            if d.get("summary") and not m.get("summary"):
+                m["summary"] = d["summary"]
+            if d.get("files"):
+                raw = d["files"]
+                if isinstance(raw, dict) and raw.get("hide"):
+                    m["hide_files"] = raw.get("hide") or []
+            if d.get("links"):
+                m["links"] = d.get("links")
+            coins = float(d.get("coins") or m.get("coins") or 0)
+            if coins > 0:
+                m["paid"] = bool(d.get("has_access", True))
             if not m.get("summary"):
                 m["summary"] = (m.get("snippet") or "").strip()[:130]
-            m["supports_41"] = True
+            m["supports_spt"] = target
             kept.append(m)
+        counts: dict[str, int] = {}
+        for m in kept:
+            slug = m.get("board_slug") or ""
+            counts[slug] = counts.get(slug, 0) + 1
+        for b in payload.get("boards") or []:
+            b["kept"] = counts.get(b.get("slug"), 0)
         payload["mods"] = kept
-        payload["stats"] = {**(payload.get("stats") or {}), "kept_41": len(kept), "dropped_not41": len(dropped)}
-        payload["note"] = "仅保留支持 SPT 4.1.x 的站内 mod，含中文简介"
-        write_json(path, payload)
-        write_json(CACHE / "oddba_not41.json", {"count": len(dropped), "items": dropped})
-        print(f"4.1 筛选完成：保留 {len(kept)} 条，剔除 {len(dropped)} 条（未标 4.1）")
+        stats = payload.get("stats") or {}
+        stats.update({"target": target, "kept_spt": len(kept), "dropped_not_spt": len(dropped)})
+        if target not in ("4.1.x",):
+            exact = sum(1 for m in kept if target in (m.get("versions") or []))
+            stats.update({"kept_exact": exact, "kept_generic": len(kept) - exact})
+        if target == "4.1.x":
+            stats.update({"kept_41": len(kept), "dropped_not41": len(dropped)})
+        payload["stats"] = stats
+        payload["note"] = f"仅保留支持 SPT {target} 的站内 mod，含中文简介"
+        write_json(out_path, payload)
+        write_json(CACHE / "oddba_not41.json", {"target": target, "count": len(dropped), "items": dropped})
+        print(f"筛选完成（SPT {target}）：保留 {len(kept)} 条，剔除 {len(dropped)} 条")
         return
 
     if args.list_boards:
@@ -651,13 +717,19 @@ def main() -> None:
                     pass
             hit = index.match_by_link(rec["snippet"] + " " + rec["title"])
             if not hit:
-                hit = index.match_by_name(rec["title"], rec["snippet"])
+                hit = index.match_phrase(rec["title"], rec["snippet"])
             if hit:
                 rec["forge_match"] = {"key": hit[0], "name": hit[1]}
-            # 交流区/疑难区大量纯讨论帖没有附件，默认丢弃（--keep-no-download 可保留）
+            else:
+                soft = index.match_token(rec["title"], rec["snippet"])
+                if soft:
+                    rec["forge_hint"] = {"key": soft[0], "name": soft[1]}
+            # 交流区/疑难区大量纯讨论帖没有附件，默认丢弃（--keep-no-download 可保留）。
+            # 金币/登录可见帖在列表里看不到附件（hide），保留它们，交给详情与筛选判断。
             if not rec["has_download"] and not args.keep_no_download:
-                sub_nodl += 1
-                continue
+                if not (rec.get("coins") or rec.get("need_login")):
+                    sub_nodl += 1
+                    continue
             # 汉化/移植/改进/重制/续作属于站内衍生内容，保留；只剔除“原名搬运”
             if rec["kind"] != "original":
                 kept.append(rec)
@@ -699,7 +771,8 @@ def main() -> None:
         "boards": board_stats,
         "mods": kept,
     }
-    write_json(DATA / "oddba_mods.json", payload)
+    out_path = Path(args.out)
+    write_json(out_path, payload)
     write_json(CACHE / "oddba_excluded.json", {
         "snapshot": payload["snapshot"],
         "count": len(excluded),
@@ -707,7 +780,7 @@ def main() -> None:
     })
     write_json(CACHE / "oddba_boards.json", board_stats)
 
-    log(f"已生成 {DATA / 'oddba_mods.json'}：站内 mod {len(kept)} 个，剔除原名搬运 {len(excluded)} 个，补查详情 {detail_calls} 次")
+    log(f"已生成 {out_path}：站内 mod {len(kept)} 个，剔除原名搬运 {len(excluded)} 个，补查详情 {detail_calls} 次")
     if excluded[:3]:
         log("剔除示例：" + "；".join(r["title"][:30] for r in excluded[:3]))
 
