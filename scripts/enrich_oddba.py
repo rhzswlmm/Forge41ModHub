@@ -17,7 +17,9 @@ import html as htmllib
 import json
 import re
 import sys
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -39,6 +41,8 @@ UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like 
 RATE = 0.7
 
 _last = 0.0
+_rate_lock = threading.Lock()
+_interval = RATE
 
 
 def log(msg: str) -> None:
@@ -46,11 +50,13 @@ def log(msg: str) -> None:
 
 
 def sleep_rate() -> None:
+    """全局节流：多线程共用，按 workers 数均分请求间隔。"""
     global _last
-    wait = _last + RATE - time.time()
-    if wait > 0:
-        time.sleep(wait)
-    _last = time.time()
+    with _rate_lock:
+        wait = _last + _interval - time.time()
+        if wait > 0:
+            time.sleep(wait)
+        _last = time.time()
 
 
 def post_json(path: str, data: dict, cookie: str, retries: int = 4) -> dict:
@@ -178,7 +184,11 @@ def main() -> None:
     ap.add_argument("--force", action="store_true", help="无视缓存全部重抓")
     ap.add_argument("--input", default=str(DATA / "oddba_mods.json"))
     ap.add_argument("--cookie-file", default=str(DATA / "oddba_cookie.txt"))
+    ap.add_argument("--workers", type=int, default=1, help="并发线程数（默认 1，建议 3–4）")
     args = ap.parse_args()
+
+    global _interval
+    _interval = RATE / max(1, int(args.workers))
 
     cookie = ""
     try:
@@ -220,16 +230,18 @@ def main() -> None:
         if refetch:
             todo.append(m)
 
-    log(f"待补全 {len(todo)} / {len(mods)} 条")
-    done = 0
-    for m in todo:
+    log(f"待补全 {len(todo)} / {len(mods)} 条（workers={args.workers}）")
+    counter = {"n": 0}
+    counter_lock = threading.Lock()
+
+    def process(m: dict) -> None:
         pid = int(m["post_id"])
         out = CACHE / f"{pid}.json"
         try:
             d = post_json("/api/pc/detail/article", {"post_id": pid}, cookie).get("data") or {}
         except Exception as e:  # noqa: BLE001
             log(f"  #{pid} 失败：{e}")
-            continue
+            return
         content = d.get("content") or ""
         text = strip_html(content)
         title = d.get("title_text") or m.get("title") or ""
@@ -255,10 +267,14 @@ def main() -> None:
         with open(tmp, "w", encoding="utf-8") as f:
             json.dump(rec, f, ensure_ascii=False)
         tmp.replace(out)
-        done += 1
-        if done % 50 == 0:
-            log(f"  已完成 {done}/{len(todo)}")
-    log(f"补全结束：{done} 条，缓存目录 {CACHE}")
+        with counter_lock:
+            counter["n"] += 1
+            if counter["n"] % 50 == 0:
+                log(f"  已完成 {counter['n']}/{len(todo)}")
+
+    with ThreadPoolExecutor(max_workers=max(1, int(args.workers))) as ex:
+        list(ex.map(process, todo))
+    log(f"补全结束：{counter['n']} 条，缓存目录 {CACHE}")
 
 
 if __name__ == "__main__":
