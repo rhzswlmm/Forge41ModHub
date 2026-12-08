@@ -77,7 +77,14 @@ SEED_PAIRS = [
     ("Lotus", "SPT Realism Mod"),
     ("Lotus", "Kalashnikov Enhanced Modding"),
     ("Croupier - loadout generator + flea quicksell", "bluehead's AIO Trader"),
+    ("Dynamic Maps", "DynamicMaps Extended"),
 ]
+
+# 手工指定说明的冲突对（键与 SEED_PAIRS 的英文名一致；note 会同时写进两边的 conflicts）
+SEED_NOTES = {
+    ("Dynamic Maps", "DynamicMaps Extended"):
+        "客户端插件元数据声明两者不兼容",
+}
 
 
 def load(path: Path, default):
@@ -316,6 +323,7 @@ def apply_seeds(mods: list[dict], conflicts: dict[int, dict[int, str]]) -> None:
         candidates.sort(key=lambda m: (norm(m.get("name") or "") != n, -(m.get("downloads") or 0)))
         return int(candidates[0]["id"])
 
+    seeded = set()
     for left, right in SEED_PAIRS:
         a = find_seed(left)
         b = find_seed(right)
@@ -323,7 +331,13 @@ def apply_seeds(mods: list[dict], conflicts: dict[int, dict[int, str]]) -> None:
             continue
         a_name = next((m.get("name") for m in mods if int(m["id"]) == a), left)
         b_name = next((m.get("name") for m in mods if int(m["id"]) == b), right)
-        add_pair(conflicts, a, b, f"作者说明中与 {b_name} 不兼容", f"作者说明中与 {a_name} 不兼容")
+        note = SEED_NOTES.get((left, right))
+        if note:
+            add_pair(conflicts, a, b, note, note)
+        else:
+            add_pair(conflicts, a, b, f"作者说明中与 {b_name} 不兼容", f"作者说明中与 {a_name} 不兼容")
+        seeded.add((a, b))
+        seeded.add((b, a))
     # 如果两个 mod 有前置关系，不把这对当作冲突
     dep_pairs = set()
     for m in mods:
@@ -334,7 +348,7 @@ def apply_seeds(mods: list[dict], conflicts: dict[int, dict[int, str]]) -> None:
                 dep_pairs.add((int(d), mid))
     for mid, items in list(conflicts.items()):
         for cid in list(items.keys()):
-            if (mid, cid) in dep_pairs:
+            if (mid, cid) in dep_pairs and (mid, cid) not in seeded:
                 items.pop(cid, None)
 
 
