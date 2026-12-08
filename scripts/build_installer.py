@@ -21,7 +21,7 @@ import zipfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from project_meta import ROOT, load_cfg  # noqa: E402
+from project_meta import RELEASE_DIR, ROOT, load_cfg  # noqa: E402
 
 DIST = ROOT / "dist" / "installer"
 LANG_NAME = "ChineseSimplified.isl"
