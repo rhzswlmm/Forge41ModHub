@@ -106,6 +106,11 @@
     folderBtn: $("#folderBtn"),
     updateBtn: $("#updateBtn"),
     appUpdateBtn: $("#appUpdateBtn"),
+    appUpdateBar: $("#appUpdateBar"),
+    appUpdateGo: $("#appUpdateGo"),
+    appUpdateClose: $("#appUpdateClose"),
+    appUpdateLatest: $("#appUpdateLatest"),
+    appUpdateCurrent: $("#appUpdateCurrent"),
     catList: $("#catList"),
     fikaOnly: $("#fikaOnly"),
     fikaNoOnly: $("#fikaNoOnly"),
@@ -2137,7 +2142,7 @@
   async function openAppUpdateModal() {
     let res;
     try {
-      res = await fetch("/api/app/check", { cache: "no-store" }).then((r) => r.json());
+      res = await fetch("/api/app/check?force=1", { cache: "no-store" }).then((r) => r.json());
     } catch (e) {
       toast("检查更新失败：" + e.message, "err");
       return;
@@ -2167,6 +2172,23 @@
       foot = `<div class="modal-foot"><button class="btn ghost" data-close-modal>取消</button><button class="btn primary" data-app-update>下载并安装</button></div>`;
     }
     openModal(head + body + foot);
+  }
+
+  /* ---------- 打开网站时自动检查新版本 ---------- */
+  async function checkAppVersionOnBoot() {
+    if (!el.appUpdateBar) return;
+    try {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 8000);
+      const res = await fetch("/api/app/check", { cache: "no-store", signal: ctrl.signal });
+      clearTimeout(timer);
+      if (!res.ok) return;
+      const info = await res.json();
+      if (!info || info.ok === false || !info.configured || !info.update_available) return;
+      el.appUpdateLatest.textContent = "v" + (info.latest || "");
+      el.appUpdateCurrent.textContent = info.current ? `（当前 v${info.current}）` : "";
+      el.appUpdateBar.hidden = false;
+    } catch (e) { /* 网络失败/超时：静默，不影响正常使用 */ }
   }
 
   async function startAppUpdate() {
@@ -2359,6 +2381,8 @@
     el.folderBtn.addEventListener("click", openFolderModal);
     el.updateBtn.addEventListener("click", openUpdateModal);
     el.appUpdateBtn.addEventListener("click", openAppUpdateModal);
+    if (el.appUpdateGo) el.appUpdateGo.addEventListener("click", openAppUpdateModal);
+    if (el.appUpdateClose) el.appUpdateClose.addEventListener("click", () => { el.appUpdateBar.hidden = true; });
     el.closeQueue.addEventListener("click", closeQueue);
     if (el.queueOpenBtn) el.queueOpenBtn.addEventListener("click", () => { openQueue(); renderQueue(); });
     if (el.concurrencyInput) {
@@ -2703,6 +2727,7 @@
   syncSelbarHeight();
   if (window.ResizeObserver) new ResizeObserver(syncSelbarHeight).observe(el.selectionbar);
   window.addEventListener("resize", syncSelbarHeight);
+  setTimeout(checkAppVersionOnBoot, 700);
   loadData().catch((e) => {
     el.modList.innerHTML = `<div class="empty">数据加载失败：${esc(e.message)}<br>请确认本地服务已启动。</div>`;
     el.statusText.textContent = "数据加载失败";

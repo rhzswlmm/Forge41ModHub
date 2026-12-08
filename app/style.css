@@ -866,3 +866,15 @@ html[data-theme="light"] .row-side .side-group .side-chip{font-weight:500}
   .statusbar{font-size:10px}
   .status-right span:nth-child(2){display:none}
 }
+
+/* 打开网站时的新版本提示条 */
+.app-update-bar{
+  flex:0 0 auto; display:flex; align-items:center; gap:10px;
+  padding:7px 12px; background:var(--dep-bg); border-bottom:1px solid var(--dep-border);
+  color:var(--text); font-size:12.5px;
+}
+.app-update-bar[hidden]{display:none}
+.app-update-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:0 0 auto}
+.app-update-text{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.app-update-text b{color:var(--dep);font-weight:600}
+.app-update-bar .btn.small{height:24px}

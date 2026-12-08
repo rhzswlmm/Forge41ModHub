@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Forge 4.1 Mod Hub</title>
-<link rel="stylesheet" href="/app/style.css?v=20261207y63">
+<link rel="stylesheet" href="/app/style.css?v=20261207y64">
 </head>
 <body>
 <header class="titlebar">
@@ -41,6 +41,13 @@
     </button>
   </div>
 </header>
+
+<div class="app-update-bar" id="appUpdateBar" hidden>
+  <span class="app-update-dot" aria-hidden="true"></span>
+  <span class="app-update-text">发现新版本 <b id="appUpdateLatest">v—</b><span id="appUpdateCurrent" class="muted"></span></span>
+  <button class="btn primary small" id="appUpdateGo">查看更新</button>
+  <button class="icon-btn" id="appUpdateClose" title="关闭提示" aria-label="关闭提示">✕</button>
+</div>
 
 <div class="workspace">
   <aside class="sidebar" id="sidebar">
@@ -155,6 +162,6 @@
 <div class="modal" id="modal" role="dialog" aria-modal="true"></div>
 <div id="toasts"></div>
 <input type="file" id="listFileInput" accept=".sptmodlist,.json" hidden>
-<script src="/app/app.js?v=20261207y63"></script>
+<script src="/app/app.js?v=20261207y64"></script>
 </body>
 </html>

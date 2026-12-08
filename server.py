@@ -176,6 +176,9 @@ ODDBA_UNLOCK_LOCK = threading.RLock()
 ODDBA_UNLOCKED: set[int] | None = None
 ODDBA_LOGIN_LOCK = threading.RLock()
 ODDBA_LOGIN: dict = {"ts": 0.0, "value": None}
+APP_CHECK_LOCK = threading.RLock()
+APP_CHECK_CACHE: dict = {"ts": 0.0, "version": "", "data": None}
+APP_CHECK_TTL = 300
 
 SEG_LAYOUT_MIN = 4 * 1024 * 1024
 SEG_LAYOUT_MAX = 256 * 1024 * 1024
@@ -325,6 +328,21 @@ def oddba_payload() -> dict:
             ODDBA_MTIME = mt
             log(f"已加载 {len(payload.get('mods') or [])} 条 ODDBA 站内 mod")
         return ODDBA_PAYLOAD
+
+
+def app_version_check(force: bool = False) -> dict:
+    """查询 GitHub Release 最新版本；按 version.json 的版本号缓存 5 分钟，force 时强制刷新。"""
+    cur = str(updater.load_cfg(ROOT).get("version") or "")
+    now = time.time()
+    with APP_CHECK_LOCK:
+        c = APP_CHECK_CACHE
+        if (not force and c["data"] is not None and c["version"] == cur
+                and now - c["ts"] < APP_CHECK_TTL):
+            return c["data"]
+    data = updater.check_latest(ROOT)
+    with APP_CHECK_LOCK:
+        APP_CHECK_CACHE.update({"ts": now, "version": cur, "data": data})
+    return data
 
 
 def safe_name(text: str) -> str:
@@ -2222,7 +2240,9 @@ class Handler(BaseHTTPRequestHandler):
             self._json(200, DOWNLOADER.snapshot())
             return
         if path == "/api/app/check":
-            self._json(200, updater.check_latest(ROOT))
+            q = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
+            force = (q.get("force") or ["0"])[0].lower() in ("1", "true", "yes")
+            self._json(200, app_version_check(force))
             return
         if path == "/api/list":
             self._json(200, list_payload())
@@ -2374,7 +2394,9 @@ class Handler(BaseHTTPRequestHandler):
                 self._json(200, {"ok": True, "running": True})
                 return
             if path == "/api/app/check":
-                self._json(200, updater.check_latest(ROOT))
+                q = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
+                force = (q.get("force") or ["0"])[0].lower() in ("1", "true", "yes")
+                self._json(200, app_version_check(force))
                 return
             if path == "/api/app/apply":
                 try:
